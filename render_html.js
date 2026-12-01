@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 蛋·报 —— 卡片页渲染（对标「GitHub AI 日增星」那套视觉）
+ * egg•BAO —— 卡片页渲染（对标「GitHub AI 日增星」那套视觉）
  * 输出 docs/index.html + docs/<date>.html，供 GitHub Pages 用
  */
 const fs = require('fs');
@@ -170,7 +170,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 const head = (title) => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="蛋·报 · 今日捡鸡蛋了吗？每天一份免费 AI 额度日报">
+<meta name="description" content="egg•BAO · 今日捡鸡蛋了吗？每天一份免费 AI 额度日报">
 <style>${CSS}</style></head><body><div class="wrap">`;
 
 const cardHtml = (it, i) => {
@@ -186,7 +186,7 @@ const cardHtml = (it, i) => {
 };
 
 const page = [];
-page.push(head(`蛋·报 · ${today}`));
+page.push(head(`egg•BAO · ${today}`));
 page.push(`<div class="top"><div><h1>蛋·<span class="accent">报</span></h1>
 <p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">${today} · 抓取 ${now} (UTC+8)</div></div>`);
 
@@ -245,7 +245,7 @@ page.push(`<h2>信息来源</h2><div class="src">
 <span>排除：订阅制、纯付费、OpenCode 系列</span></div>
 </div>`);
 
-page.push(`<div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 每条均附官方链接 · <a href="./index.html">往期</a> · 仓库 <a href="https://github.com/John138168/danbao">danbao</a></div>`);
+page.push(`<div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 每条均附官方链接 · <a href="./index.html">往期</a> · 仓库 <a href="https://github.com/John138168/egg-bao">egg-bao</a></div>`);
 page.push('</div></body></html>');
 
 fs.writeFileSync(path.join(OUT, `${today}.html`), page.join('\n'));
@@ -253,7 +253,7 @@ fs.writeFileSync(path.join(OUT, `${today}.html`), page.join('\n'));
 // index.html：最新一期 + 往期
 const files = fs.readdirSync(OUT).filter(f => /^\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
 const idx = [];
-idx.push(head('蛋·报 · 今日捡鸡蛋了吗？'));
+idx.push(head('egg•BAO · 今日捡鸡蛋了吗？'));
 idx.push(`<div class="top"><div><h1>蛋·<span class="accent">报</span></h1><p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">最新 ${files[0] ? files[0].replace('.html', '') : today}</div></div>`);
 idx.push(`<div class="verdict">每天扫一遍全网免费的 AI 额度：今天有什么新的、什么缩水了、什么悄悄没了。一个模型一条，每条都带官方链接。</div>`);
 if (files.length) {
@@ -264,7 +264,7 @@ files.forEach(f => {
   idx.push(`<div class="row"><div class="t"><b><a href="./${f}" style="color:#dfe7f3;text-decoration:none">${f.replace('.html', '')}</a></b></div><div class="l"><a class="btn" href="./${f}">查看</a></div></div>`);
 });
 idx.push('</div>');
-idx.push(`<div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 仓库 <a href="https://github.com/John138168/danbao">danbao</a></div>`);
+idx.push(`<div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 仓库 <a href="https://github.com/John138168/egg-bao">egg-bao</a></div>`);
 idx.push('</div></body></html>');
 fs.writeFileSync(path.join(OUT, 'index.html'), idx.join('\n'));
 
