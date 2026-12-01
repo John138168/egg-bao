@@ -122,6 +122,16 @@ section('new', '🆕', '新增');
 section('changed', '🔧', '调整');
 // 已结束（过期）的不再输出，避免一堆死信息占版面
 
+// ---------- 榜单外 · 常驻免费额度 ----------
+let EXTRAS = null;
+try { EXTRAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'extras.json'), 'utf8')); } catch (e) {}
+if (EXTRAS && EXTRAS.items && EXTRAS.items.length) {
+  md.push(`## 🧺 榜单外 · 常驻免费额度（${EXTRAS.items.length}）`, '');
+  md.push(`赛博鸡蛋没覆盖的官方源，核验日期 ${EXTRAS.checked || '-'}，额度以官网为准：`, '');
+  EXTRAS.items.forEach(it => md.push(`- [${it.name}](${it.link}) — ${it.quota}${it.note ? `（${it.note}）` : ''}`));
+  md.push('');
+}
+
 // ---------- 官方入口（注册就送额度） ----------
 let SRC = null;
 try { SRC = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources', 'state', `${today}.json`), 'utf8')); } catch (e) {}

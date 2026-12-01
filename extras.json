@@ -1,0 +1,118 @@
+{
+  "_note": "榜单外的常驻免费额度（赛博鸡蛋没覆盖到的官方源）。额度以官网为准，核验日期见 checked。链接必须 200 才留，死了就删。",
+  "checked": "2026-12-01",
+  "items": [
+    {
+      "name": "Mistral La Plateforme",
+      "quota": "免费实验层 + 官方额度活动",
+      "link": "https://console.mistral.ai/",
+      "needKey": true,
+      "note": "免费层有速率限制，够跑个人项目"
+    },
+    {
+      "name": "Wiro AI",
+      "quota": "学生可申请 $200 额度",
+      "link": "https://wiro.ai/",
+      "needKey": true,
+      "note": "学生认证后申请"
+    },
+    {
+      "name": "Capy AI",
+      "quota": "免费调用 DeepSeek",
+      "link": "https://capy.ai/",
+      "needKey": true,
+      "note": "额度以站内为准"
+    },
+    {
+      "name": "Qoder",
+      "quota": "免费匿名模型（qd 系列）",
+      "link": "https://qoder.com/",
+      "needKey": false,
+      "note": "客户端内直接用，匿名模型时常换"
+    },
+    {
+      "name": "阶跃星辰 StepFun",
+      "quota": "step 系列限时免费",
+      "link": "https://platform.stepfun.com/",
+      "needKey": true,
+      "note": "音频/音乐模型长期限时免费"
+    },
+    {
+      "name": "TRAE",
+      "quota": "免费额度 + 学生优惠",
+      "link": "https://www.trae.ai/",
+      "needKey": false,
+      "note": "客户端内免费模型"
+    },
+    {
+      "name": "Zed",
+      "quota": "学生每月 $10 额度",
+      "link": "https://zed.dev/pricing",
+      "needKey": true,
+      "note": "教育认证后发放"
+    },
+    {
+      "name": "LongCat（美团）",
+      "quota": "注册送 token，API 免费尝鲜",
+      "link": "https://longcat.chat/",
+      "needKey": true,
+      "note": "LongCat-2.5，长上下文"
+    },
+    {
+      "name": "ModelScope 魔搭",
+      "quota": "每日 2000 次免费 API 调用",
+      "link": "https://modelscope.cn/",
+      "needKey": true,
+      "note": "绑阿里云账号，模型池很大"
+    },
+    {
+      "name": "Tavily",
+      "quota": "每月 1000 credits 免费",
+      "link": "https://tavily.com/",
+      "needKey": true,
+      "note": "给 Agent 用的搜索 API"
+    },
+    {
+      "name": "Deepgram",
+      "quota": "$200 免费额度",
+      "link": "https://deepgram.com/",
+      "needKey": true,
+      "note": "语音转写/合成，用完转按量"
+    },
+    {
+      "name": "Google AI Studio",
+      "quota": "Gemini 免费层",
+      "link": "https://aistudio.google.com/apikey",
+      "needKey": true,
+      "note": "免费层按分钟/天限流"
+    },
+    {
+      "name": "Groq",
+      "quota": "免费层（每日限额）",
+      "link": "https://console.groq.com/",
+      "needKey": true,
+      "note": "推理速度最快的一档"
+    },
+    {
+      "name": "Cerebras",
+      "quota": "免费层（每日 token 限额）",
+      "link": "https://cloud.cerebras.ai/",
+      "needKey": true,
+      "note": "超快推理，额度按天重置"
+    },
+    {
+      "name": "Cloudflare Workers AI",
+      "quota": "每日免费 neurons 额度",
+      "link": "https://dash.cloudflare.com/profile/api-tokens",
+      "needKey": true,
+      "note": "边缘跑开源模型，按神经元计费"
+    },
+    {
+      "name": "Together AI",
+      "quota": "注册送额度",
+      "link": "https://api.together.xyz/",
+      "needKey": true,
+      "note": "开源模型托管，送完转按量"
+    }
+  ]
+}
