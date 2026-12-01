@@ -120,7 +120,7 @@ const section = (kind, emoji, title) => {
 };
 section('new', '🆕', '新增');
 section('changed', '🔧', '调整');
-section('ended', '💀', '结束');
+// 已结束（过期）的不再输出，避免一堆死信息占版面
 
 // ---------- 官方入口（注册就送额度） ----------
 let SRC = null;

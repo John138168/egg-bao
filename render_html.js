@@ -283,18 +283,19 @@ if (next) {
 }
 
 // 全部变动：横向滚动的卡片带 + 类型筛选
-const cnt = k => all.filter(x => x.kind === k).length;
-page.push(`<h2>今日全部变动（${all.length}）</h2>`);
+// 已结束（过期）的不进列表，只在统计里留个数字
+const live = all.filter(x => x.kind !== 'ended');
+const cnt = k => live.filter(x => x.kind === k).length;
+page.push(`<h2>今日全部变动（${live.length}）</h2>`);
 page.push(`<div class="railtabs">
-  <button class="rtab active" data-f="all">全部 ${all.length}</button>
+  <button class="rtab active" data-f="all">全部 ${live.length}</button>
   <button class="rtab" data-f="new">新增 ${cnt('new')}</button>
   <button class="rtab" data-f="changed">调整 ${cnt('changed')}</button>
-  <button class="rtab" data-f="ended">结束 ${cnt('ended')}</button>
 </div>`);
 page.push(`<div class="cf" id="cf">
 <button class="cf-arrow l" data-dir="-1" aria-label="上一张">‹</button>
 <div class="cf-stage" id="cfstage">`);
-all.forEach(it => {
+live.forEach(it => {
   page.push(`<article class="cf-card" data-kind="${it.kind}" data-key="${esc(it.title)}">
   <div class="rc-top"><span class="tag ${it.cls}">${esc(it.kindName)}</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4>${it.deal ? `<a href="${esc(it.deal)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h4>
@@ -304,7 +305,7 @@ all.forEach(it => {
 });
 page.push(`</div>
 <button class="cf-arrow r" data-dir="1" aria-label="下一张">›</button>
-<div class="cf-count"><b id="cfnow">01</b> / <span id="cftotal">${all.length}</span></div>
+<div class="cf-count"><b id="cfnow">01</b> / <span id="cftotal">${live.length}</span></div>
 </div>`);
 
 // ===== 近 7 期趋势（不足 2 天就不显示） =====
