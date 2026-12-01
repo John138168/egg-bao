@@ -1,0 +1,34 @@
+# 蛋·报
+
+> 今日捡鸡蛋了吗？每天一份免费 AI 额度日报。
+
+每天扫一遍全网免费的 AI 额度：今天有什么新的、什么缩水了、什么悄悄没了。
+
+一个模型一条、每一条都带官方链接，不给「听说」这种货。
+
+## 最新一期 · [2026-12-01](daily/2026-12-01.md)
+
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-01 17:24 (UTC+8)
+
+**一句话**：免费额度**净流出 -8**：0 条新增，8 条结束。
+
+## 🥚 今日 TOP5
+
+| # | 项目 | 一句话 | 状态 | 链接 |
+|---|---|---|---|---|
+| 01 | Today AI：注册领 3 亿 Tokens＋3 个月 Pro，基础版永久免费 | 注册即领 3 亿 Tokens＋3 个月 Pro；额度按模型倍率扣… | 在售 | [站内](https://saibodan.com/deals/today-ai-free-pro) |
+| 02 | 智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens | 每日3亿tokens | 在售 | [站内](https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens) |
+| 03 | 七牛云 Conatus Free：每日 1 亿 Token 免费模型 | 每日 1 亿 Token，实名即用 | 在售 | [站内](https://saibodan.com/deals/qiniu-conatus-free) |
+| 04 | 星火 X2.6 新用户 10 亿 Tokens 体验额度 | 新用户领 10 亿 Tokens 体验额度 | 在售 | [站内](https://saibodan.com/deals/xfyun-free-quota) |
+| 05 | 超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包 | 新客首单 0.1 元秒杀截止日由 11-30 延至 12-15 | 调整 | [站内](https://saibodan.com/deals/scnet-maas-new-user-token-offer) · [官方](https://www.scnet.cn/home/subject/maas/index.html) |
+
+## 🔧 调整（22）
+
+
+## 往期
+
+- [2026-12-01](daily/2026-12-01.md)
+
+## 怎么更新
+
+每天 19:00 由本机计划任务自动抓取 → 渲染 → 提交。数据源脚本在 `../saibodan/`，渲染在 `render.js`。
