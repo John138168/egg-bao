@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# 蛋·报 每日流水线：抓取 → 渲染 → 提交推送
+# 由 Windows 计划任务 DanbaoDaily 每天 09:00 调起
+set -u
+cd "$(dirname "$0")" || exit 1
+LOG="state_cron.log"
+D=$(date +%F)
+
+echo "===== $(date '+%F %T') 开始 $D =====" >> "$LOG"
+
+# 1) 抓取 + 模型探测 + 战报（复用赛博鸡蛋那套）
+( cd ../saibodan && bash run_daily.sh ) >> "$LOG" 2>&1
+
+# 2) 渲染卡片日报
+node render.js "$D" >> "$LOG" 2>&1
+
+# 3) 有变化就提交推送
+if [ -n "$(git status --porcelain)" ]; then
+  git add -A
+  git -c user.name="Alma" -c user.email="alma@local" commit -q -m "chore: 蛋·报 $D"
+  git push -q origin master >> "$LOG" 2>&1 && echo "推送成功" >> "$LOG" || echo "推送失败" >> "$LOG"
+else
+  echo "无变化，跳过提交" >> "$LOG"
+fi
+
+echo "===== $(date '+%F %T') 结束 =====" >> "$LOG"
