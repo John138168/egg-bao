@@ -164,6 +164,19 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .src a{color:#8ee9d8;text-decoration:none;display:block;line-height:1.9}
 .foot{margin-top:44px;color:#5b6675;font-size:12.5px;border-top:1px solid #161d28;padding-top:16px}
 .foot a{color:#7d8798}
+.hint{color:#7d8798;font-size:13px;margin:-6px 0 14px;line-height:1.7}
+.srcchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.schip{padding:6px 12px;border-radius:999px;font-size:12.5px;border:1px solid #1e2735;background:#11161f;color:#8b96ab}
+.schip.ok{border-color:#1f4a3f;background:#0f1f1b;color:#5eead4}
+.schip.miss{border-color:#3a2b1c;background:#1a140e;color:#d3a26a}
+.keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 8px}
+.keyitem{display:flex;flex-direction:column;gap:4px;padding:11px 14px;border:1px solid #1e2735;border-radius:12px;background:#10151d;text-decoration:none;transition:border-color .2s}
+.keyitem:hover{border-color:#2a4a52}
+.keyitem b{color:#dfe7f3;font-size:13.5px;font-weight:600}
+.keyitem i{color:#7d8798;font-size:12px;font-style:normal}
+.keyitem i.ok{color:#5eead4}
+.keyitem i.err{color:#e08a8a}
+.tag.ok{background:#0f1f1b;color:#5eead4;border-color:#1f4a3f}
 .railtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .rtab{background:#11161f;border:1px solid #1d2534;color:#8b96ab;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
 .rtab:hover{color:#c7d2e4}
@@ -255,22 +268,74 @@ all.forEach(it => {
 });
 page.push(`</div><button class="arrow r" data-dir="1">›</button></div>`);
 
+// ===== 官方源头直查（真实抓取，不经赛博鸡蛋） =====
+let SRC = null;
+try { SRC = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources', 'state', `${today}.json`), 'utf8')); } catch (e) {}
+
+const fmtCtx = n => n >= 1000000 ? (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1000 ? Math.round(n / 1000) + 'K' : String(n);
+
+if (SRC) {
+  const or = SRC.openrouter || {}, ca = SRC.coolai || {}, keyed = SRC.keyed || [];
+  const okKeyed = keyed.filter(x => x.status === 'ok').length;
+  page.push(`<h2>官方源头直查（不经过赛博鸡蛋）</h2>`);
+  page.push(`<p class="hint">这部分是每天直接打各家接口拿的，不是二手信息。OpenRouter 定价表公开，无需 key；国内几家要 key 才能列模型。</p>`);
+  page.push(`<div class="srcchips">
+    <span class="schip ${or.status === 'ok' ? 'ok' : 'miss'}">OpenRouter ${or.status === 'ok' ? `零价 ${or.free.length} / 共 ${or.total}` : '抓取失败'}</span>
+    <span class="schip ${ca.status === 'ok' ? 'ok' : 'miss'}">cool-ai-stuff ${ca.status === 'ok' ? ca.total + ' 家服务' : '抓取失败'}</span>
+    <span class="schip ${okKeyed ? 'ok' : 'miss'}">需 key 源头 ${okKeyed}/${keyed.length} 已连通</span>
+  </div>`);
+
+  if (or.status === 'ok' && or.free.length) {
+    page.push(`<h3>OpenRouter 零价模型（${or.free.length}，按上下文排）</h3>`);
+    page.push(`<div class="railwrap"><button class="arrow l" data-dir="-1">‹</button><div class="rail" id="orrail">`);
+    or.free.forEach(m => {
+      page.push(`<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.name)}</a></h4>
+  <p>${esc(m.id)}${m.ctx ? ` · 上下文 ${fmtCtx(m.ctx)}` : ''}</p>
+  <div class="rc-acts"><a class="btn" href="${esc(m.link)}" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>`);
+    });
+    page.push(`</div><button class="arrow r" data-dir="1">›</button></div>`);
+  }
+
+  if (ca.status === 'ok' && ca.list.length) {
+    page.push(`<h3>社区清单 cool-ai-stuff（按用户数）</h3><div class="keygrid">`);
+    ca.list.forEach(s => {
+      page.push(`<a class="keyitem" href="${esc(s.link)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b><i>${s.users ? s.users.toLocaleString() + ' 用户' : '社区服务'}</i></a>`);
+    });
+    page.push(`</div>`);
+  }
+
+  if (keyed.length) {
+    page.push(`<h3>需 key 的源头（${okKeyed}/${keyed.length} 已连通）</h3><div class="keygrid">`);
+    keyed.forEach(s => {
+      const st = s.status === 'ok' ? `<i class="ok">已连通 · ${s.count} 个模型</i>` : s.status === 'error' ? `<i class="err">key 无效/接口变更</i>` : `<i>缺 key</i>`;
+      page.push(`<a class="keyitem" href="${esc(s.signup)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b>${st}</a>`);
+    });
+    page.push(`</div>`);
+  }
+}
+
 page.push(`<h2>信息来源</h2><div class="src">
-<div><h4>官方源头（最准）</h4>
-<a href="https://openrouter.ai/models?max_price=0" target="_blank">OpenRouter 零价模型</a>
-<a href="https://bigmodel.cn/console/modelcenter/square" target="_blank">智谱 BigModel</a>
-<a href="https://cloud.siliconflow.cn/models" target="_blank">硅基流动</a>
+<div><h4>每天真实抓取</h4>
+<a href="https://saibodan.com/" target="_blank">赛博鸡蛋（变动 + 免费榜）</a>
+<a href="https://openrouter.ai/api/v1/models" target="_blank">OpenRouter 定价表 API</a>
+<a href="https://github.com/zukixa/cool-ai-stuff" target="_blank">cool-ai-stuff README</a>
+<span style="color:#5b6675">以上三个每期都实际请求</span></div>
+<div><h4>要 key 才能查</h4>
+<a href="https://open.bigmodel.cn/" target="_blank">智谱 BigModel</a>
+<a href="https://cloud.siliconflow.cn/" target="_blank">硅基流动</a>
 <a href="https://bailian.console.aliyun.com/" target="_blank">阿里百炼</a>
-<a href="https://platform.stepfun.com/" target="_blank">阶跃星辰</a></div>
-<div><h4>聚合与社区</h4>
-<a href="https://saibodan.com/" target="_blank">赛博鸡蛋（每日核验）</a>
-<a href="https://github.com/zukixa/cool-ai-stuff" target="_blank">GitHub cool-ai-stuff</a>
-<a href="https://www.v2ex.com/go/ai" target="_blank">V2EX AI 节点</a>
-<a href="https://linux.do/" target="_blank">Linux.do</a></div>
+<a href="https://console.volcengine.com/ark" target="_blank">火山方舟</a>
+<a href="https://console.bce.baidu.com/qianfan/" target="_blank">百度千帆</a>
+<a href="https://console.groq.com/keys" target="_blank">Groq</a>
+<a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a></div>
 <div><h4>口径</h4>
 <span>窗口：当日 00:00–19:00 (UTC+8)</span><br>
 <span>排序：新鲜度 + 额度量级粗排</span><br>
-<span>排除：订阅制、纯付费、OpenCode 系列</span></div>
+<span>排除：订阅制、纯付费、OpenCode 系列</span><br>
+<span>零价判定：输入/输出价格都 = 0</span></div>
 </div>`);
 
 page.push(`<div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 每条均附官方链接 · <a href="./index.html">往期</a> · 仓库 <a href="https://github.com/John138168/egg-bao">egg-bao</a></div>`);

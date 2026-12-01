@@ -11,6 +11,9 @@ echo "===== $(date '+%F %T') 开始 $D =====" >> "$LOG"
 # 1) 抓取 + 模型探测 + 战报（复用赛博鸡蛋那套）
 ( cd ../saibodan && bash run_daily.sh ) >> "$LOG" 2>&1
 
+# 1.5) 官方源头直查（OpenRouter 定价表 / cool-ai-stuff / 有 key 的国内厂商）
+node sources/fetch_sources.js "$D" >> "$LOG" 2>&1
+
 # 2) 渲染卡片日报
 node render.js "$D" >> "$LOG" 2>&1
 node render_html.js "$D" >> "$LOG" 2>&1

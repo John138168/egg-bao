@@ -53,6 +53,19 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .src a{color:#8ee9d8;text-decoration:none;display:block;line-height:1.9}
 .foot{margin-top:44px;color:#5b6675;font-size:12.5px;border-top:1px solid #161d28;padding-top:16px}
 .foot a{color:#7d8798}
+.hint{color:#7d8798;font-size:13px;margin:-6px 0 14px;line-height:1.7}
+.srcchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.schip{padding:6px 12px;border-radius:999px;font-size:12.5px;border:1px solid #1e2735;background:#11161f;color:#8b96ab}
+.schip.ok{border-color:#1f4a3f;background:#0f1f1b;color:#5eead4}
+.schip.miss{border-color:#3a2b1c;background:#1a140e;color:#d3a26a}
+.keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 8px}
+.keyitem{display:flex;flex-direction:column;gap:4px;padding:11px 14px;border:1px solid #1e2735;border-radius:12px;background:#10151d;text-decoration:none;transition:border-color .2s}
+.keyitem:hover{border-color:#2a4a52}
+.keyitem b{color:#dfe7f3;font-size:13.5px;font-weight:600}
+.keyitem i{color:#7d8798;font-size:12px;font-style:normal}
+.keyitem i.ok{color:#5eead4}
+.keyitem i.err{color:#e08a8a}
+.tag.ok{background:#0f1f1b;color:#5eead4;border-color:#1f4a3f}
 .railtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .rtab{background:#11161f;border:1px solid #1d2534;color:#8b96ab;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
 .rtab:hover{color:#c7d2e4}
@@ -77,7 +90,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 @media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card:first-child{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}}
 </style></head><body><div class="wrap">
 <div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
-<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-01 · 抓取 2026-12-01 17:43 (UTC+8)</div></div>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-01 · 抓取 2026-12-01 17:54 (UTC+8)</div></div>
 <div class="verdict">今天免费额度<b>净流出 -8</b>：0 条新增、8 条结束，另有 22 条口径变动。</div>
 <div class="stats">
 <div class="stat"><div class="k">今日变动</div><div class="v">30</div></div>
@@ -318,22 +331,140 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/gemini-4-carbon-launch-price" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">官方入口</a></div>
 </article>
 </div><button class="arrow r" data-dir="1">›</button></div>
+<h2>官方源头直查（不经过赛博鸡蛋）</h2>
+<p class="hint">这部分是每天直接打各家接口拿的，不是二手信息。OpenRouter 定价表公开，无需 key；国内几家要 key 才能列模型。</p>
+<div class="srcchips">
+    <span class="schip ok">OpenRouter 零价 13 / 共 472</span>
+    <span class="schip ok">cool-ai-stuff 13 家服务</span>
+    <span class="schip miss">需 key 源头 0/11 已连通</span>
+  </div>
+<h3>OpenRouter 零价模型（13，按上下文排）</h3>
+<div class="railwrap"><button class="arrow l" data-dir="-1">‹</button><div class="rail" id="orrail">
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/particle-ai/particle-1:free" target="_blank" rel="noopener">Particle AI: Particle-1 (free)</a></h4>
+  <p>particle-ai/particle-1:free · 上下文 1M</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/particle-ai/particle-1:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/google/lyria-3-pro-preview" target="_blank" rel="noopener">Google: Lyria 3 Pro Preview</a></h4>
+  <p>google/lyria-3-pro-preview · 上下文 1M</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/google/lyria-3-pro-preview" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/google/lyria-3-clip-preview" target="_blank" rel="noopener">Google: Lyria 3 Clip Preview</a></h4>
+  <p>google/lyria-3-clip-preview · 上下文 1M</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/google/lyria-3-clip-preview" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/baidu/ernie-5.5-flash-preview:free" target="_blank" rel="noopener">Baidu: ERNIE-5.5-Flash-Preview (free)</a></h4>
+  <p>baidu/ernie-5.5-flash-preview:free · 上下文 1M</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/baidu/ernie-5.5-flash-preview:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free" target="_blank" rel="noopener">NVIDIA: Nemotron 3.5 Super VL (free)</a></h4>
+  <p>nvidia/nemotron-3.5-super-vl:free · 上下文 1M</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/nvidia/nemotron-3.5-lightning:free" target="_blank" rel="noopener">NVIDIA: Nemotron 3.5 Lightning (free)</a></h4>
+  <p>nvidia/nemotron-3.5-lightning:free · 上下文 1M</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/nvidia/nemotron-3.5-lightning:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free" target="_blank" rel="noopener">NVIDIA: Nemotron 3 Ultra (free)</a></h4>
+  <p>nvidia/nemotron-3-ultra-550b-a55b:free · 上下文 1M</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/liquid/lfm-3-1.7b:free" target="_blank" rel="noopener">LiquidAI: LFM3-1.7B (free)</a></h4>
+  <p>liquid/lfm-3-1.7b:free · 上下文 262K</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/liquid/lfm-3-1.7b:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/recursive/flint-v1.0:free" target="_blank" rel="noopener">Recursive: Flint (free)</a></h4>
+  <p>recursive/flint-v1.0:free · 上下文 262K</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/recursive/flint-v1.0:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/google/gemma-4-26b-a4b-it:free" target="_blank" rel="noopener">Google: Gemma 4 26B A4B  (free)</a></h4>
+  <p>google/gemma-4-26b-a4b-it:free · 上下文 262K</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/google/gemma-4-26b-a4b-it:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/google/gemma-4-31b-it:free" target="_blank" rel="noopener">Google: Gemma 4 31B (free)</a></h4>
+  <p>google/gemma-4-31b-it:free · 上下文 262K</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/google/gemma-4-31b-it:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free" target="_blank" rel="noopener">NVIDIA: Nemotron 3 Nano Omni (free)</a></h4>
+  <p>nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free · 上下文 256K</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+<article class="railcard">
+  <div class="rc-top"><span class="tag ok">零价</span></div>
+  <h4><a href="https://openrouter.ai/openrouter/free" target="_blank" rel="noopener">Free Models Router</a></h4>
+  <p>openrouter/free · 上下文 200K</p>
+  <div class="rc-acts"><a class="btn" href="https://openrouter.ai/openrouter/free" target="_blank" rel="noopener">去 OpenRouter</a></div>
+</article>
+</div><button class="arrow r" data-dir="1">›</button></div>
+<h3>社区清单 cool-ai-stuff（按用户数）</h3><div class="keygrid">
+<a class="keyitem" href="https://discord.gg/DWU2egFnHh" target="_blank" rel="noopener"><b>zukijourney</b><i>8,058 用户</i></a>
+<a class="keyitem" href="https://discord.gg/4xg2TM3mNP" target="_blank" rel="noopener"><b>ElectronHub</b><i>5,898 用户</i></a>
+<a class="keyitem" href="https://discord.gg/8ywEPhnJy4" target="_blank" rel="noopener"><b>NagaAI</b><i>3,582 用户</i></a>
+<a class="keyitem" href="https://discord.gg/466vKB47JH" target="_blank" rel="noopener"><b>HelixMind</b><i>2,651 用户</i></a>
+<a class="keyitem" href="https://discord.gg/2nQwkvFFj6" target="_blank" rel="noopener"><b>VoidAI</b><i>2,089 用户</i></a>
+<a class="keyitem" href="https://discord.gg/WgRsRfH38E" target="_blank" rel="noopener"><b>Kimetsu</b><i>2,014 用户</i></a>
+<a class="keyitem" href="https://discord.gg/8GgUak8KrK" target="_blank" rel="noopener"><b>ZanityAI</b><i>1,690 用户</i></a>
+<a class="keyitem" href="https://discord.gg/ezXZ8wpprc" target="_blank" rel="noopener"><b>NavyAPI</b><i>1,543 用户</i></a>
+<a class="keyitem" href="https://discord.gg/vbb2NQuWdR" target="_blank" rel="noopener"><b>WebraftAI</b><i>1,506 用户</i></a>
+<a class="keyitem" href="https://discord.gg/xKmsCCzUFW" target="_blank" rel="noopener"><b>MNN</b><i>479 用户</i></a>
+<a class="keyitem" href="https://discord.gg/5DfYgqX9DU" target="_blank" rel="noopener"><b>NexeonAI</b><i>409 用户</i></a>
+<a class="keyitem" href="https://discord.gg/Jb8KAVEw4b" target="_blank" rel="noopener"><b>VoltAI</b><i>249 用户</i></a>
+</div>
+<h3>需 key 的源头（0/11 已连通）</h3><div class="keygrid">
+<a class="keyitem" href="https://open.bigmodel.cn/" target="_blank" rel="noopener"><b>智谱 BigModel</b><i>缺 key</i></a>
+<a class="keyitem" href="https://cloud.siliconflow.cn/" target="_blank" rel="noopener"><b>硅基流动</b><i>缺 key</i></a>
+<a class="keyitem" href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener"><b>阿里百炼</b><i>缺 key</i></a>
+<a class="keyitem" href="https://console.volcengine.com/ark" target="_blank" rel="noopener"><b>火山方舟</b><i>缺 key</i></a>
+<a class="keyitem" href="https://console.bce.baidu.com/qianfan/" target="_blank" rel="noopener"><b>百度千帆</b><i>缺 key</i></a>
+<a class="keyitem" href="https://console.xfyun.cn/" target="_blank" rel="noopener"><b>讯飞星辰</b><i>缺 key</i></a>
+<a class="keyitem" href="https://console.groq.com/keys" target="_blank" rel="noopener"><b>Groq</b><i>缺 key</i></a>
+<a class="keyitem" href="https://cloud.cerebras.ai/" target="_blank" rel="noopener"><b>Cerebras</b><i>缺 key</i></a>
+<a class="keyitem" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>Google AI Studio</b><i>缺 key</i></a>
+<a class="keyitem" href="https://api.together.xyz/settings/api-keys" target="_blank" rel="noopener"><b>Together</b><i>缺 key</i></a>
+<a class="keyitem" href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener"><b>Cloudflare Workers AI</b><i>缺 key</i></a>
+</div>
 <h2>信息来源</h2><div class="src">
-<div><h4>官方源头（最准）</h4>
-<a href="https://openrouter.ai/models?max_price=0" target="_blank">OpenRouter 零价模型</a>
-<a href="https://bigmodel.cn/console/modelcenter/square" target="_blank">智谱 BigModel</a>
-<a href="https://cloud.siliconflow.cn/models" target="_blank">硅基流动</a>
+<div><h4>每天真实抓取</h4>
+<a href="https://saibodan.com/" target="_blank">赛博鸡蛋（变动 + 免费榜）</a>
+<a href="https://openrouter.ai/api/v1/models" target="_blank">OpenRouter 定价表 API</a>
+<a href="https://github.com/zukixa/cool-ai-stuff" target="_blank">cool-ai-stuff README</a>
+<span style="color:#5b6675">以上三个每期都实际请求</span></div>
+<div><h4>要 key 才能查</h4>
+<a href="https://open.bigmodel.cn/" target="_blank">智谱 BigModel</a>
+<a href="https://cloud.siliconflow.cn/" target="_blank">硅基流动</a>
 <a href="https://bailian.console.aliyun.com/" target="_blank">阿里百炼</a>
-<a href="https://platform.stepfun.com/" target="_blank">阶跃星辰</a></div>
-<div><h4>聚合与社区</h4>
-<a href="https://saibodan.com/" target="_blank">赛博鸡蛋（每日核验）</a>
-<a href="https://github.com/zukixa/cool-ai-stuff" target="_blank">GitHub cool-ai-stuff</a>
-<a href="https://www.v2ex.com/go/ai" target="_blank">V2EX AI 节点</a>
-<a href="https://linux.do/" target="_blank">Linux.do</a></div>
+<a href="https://console.volcengine.com/ark" target="_blank">火山方舟</a>
+<a href="https://console.bce.baidu.com/qianfan/" target="_blank">百度千帆</a>
+<a href="https://console.groq.com/keys" target="_blank">Groq</a>
+<a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a></div>
 <div><h4>口径</h4>
 <span>窗口：当日 00:00–19:00 (UTC+8)</span><br>
 <span>排序：新鲜度 + 额度量级粗排</span><br>
-<span>排除：订阅制、纯付费、OpenCode 系列</span></div>
+<span>排除：订阅制、纯付费、OpenCode 系列</span><br>
+<span>零价判定：输入/输出价格都 = 0</span></div>
 </div>
 <div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 每条均附官方链接 · <a href="./index.html">往期</a> · 仓库 <a href="https://github.com/John138168/egg-bao">egg-bao</a></div>
 <script>
