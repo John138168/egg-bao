@@ -13,6 +13,7 @@ echo "===== $(date '+%F %T') 开始 $D =====" >> "$LOG"
 
 # 2) 渲染卡片日报
 node render.js "$D" >> "$LOG" 2>&1
+node render_html.js "$D" >> "$LOG" 2>&1
 
 # 3) 有变化就提交推送
 if [ -n "$(git status --porcelain)" ]; then

@@ -1,0 +1,271 @@
+#!/usr/bin/env node
+/**
+ * 蛋·报 —— 卡片页渲染（对标「GitHub AI 日增星」那套视觉）
+ * 输出 docs/index.html + docs/<date>.html，供 GitHub Pages 用
+ */
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = __dirname;
+const STATE_DIR = path.join(ROOT, '..', 'saibodan', 'state');
+const OUT = path.join(ROOT, 'docs');
+fs.mkdirSync(OUT, { recursive: true });
+
+const today = process.argv[2] || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+const src = path.join(STATE_DIR, `${today}.json`);
+if (!fs.existsSync(src)) { console.error('缺 state: ' + src); process.exit(1); }
+const s = JSON.parse(fs.readFileSync(src, 'utf8'));
+
+// ---------- 评分 ----------
+const BIG = /(\d+(\.\d+)?)\s*亿/, WAN = /(\d+(\.\d+)?)\s*万/, USD = /\$\s*\d/;
+function score(item, kind) {
+  let v = 0;
+  const t = `${item.title || item.name || ''} ${item.detail || item.value || ''}`;
+  if (kind === 'new') v += 40; else if (kind === 'changed') v += 15; else v -= 20;
+  const b = t.match(BIG);
+  if (b) v += Math.min(40, 20 + Number(b[1])); else if (WAN.test(t)) v += 12;
+  if (USD.test(t)) v += 8;
+  if (/免费|免单|0\s*元|¥0/.test(t)) v += 10;
+  if (/token/i.test(t)) v += 5;
+  if (/限时|截止|到期/.test(t)) v += 3;
+  return v;
+}
+
+// 额度标签（卡片右上角大字）
+function quotaLabel(it) {
+  const t = `${it.title || it.name || ''} ${it.detail || it.value || ''}`;
+  const b = t.match(/(\d+(?:\.\d+)?)\s*亿\s*(?:Tokens?|token)?/i);
+  if (b) return { big: b[1] + '亿', sub: 'Tokens' };
+  const w = t.match(/(\d+(?:\.\d+)?)\s*万\s*(?:Tokens?|token)?/i);
+  if (w) return { big: w[1] + '万', sub: 'Tokens' };
+  const d = t.match(/\$\s*(\d+)/);
+  if (d) return { big: '$' + d[1], sub: '额度' };
+  if (/每日/.test(t)) return { big: '每日', sub: '刷新' };
+  return { big: '免费', sub: '在售' };
+}
+
+const kindMeta = {
+  new: { name: '新增', cls: 'k-new' },
+  changed: { name: '调整', cls: 'k-chg' },
+  ended: { name: '结束', cls: 'k-end' },
+};
+
+// 官方入口索引：deal 链接 → 官方链接（saibodan/fill_official.js 抓的）
+const OFFICIAL = new Map();
+try {
+  const idx = JSON.parse(fs.readFileSync(path.join(STATE_DIR, 'deals-index.json'), 'utf8'));
+  for (const d of idx) {
+    const u = d.deal || d.url;
+    if (u && d.official) OFFICIAL.set(u.replace(/\/$/, ''), d.official);
+  }
+} catch (e) {}
+const withOfficial = it => {
+  const deal = (it.deal || it.href || '').replace(/\/$/, '');
+  return { ...it, deal, official: it.official || OFFICIAL.get(deal) || '' };
+};
+
+const all = [];
+for (const kind of ['new', 'changed', 'ended']) {
+  for (const it of s.changes[kind] || []) {
+    const o = withOfficial(it);
+    all.push({ ...o, kind, kindName: kindMeta[kind].name, cls: kindMeta[kind].cls, score: score(it, kind) });
+  }
+}
+
+// 可捡池（TOP 榜用）
+const pool = [], seen = new Set();
+const push = (it, kind, label) => {
+  const o = withOfficial(it);
+  const title = o.title || o.name || '';
+  const key = title.replace(/\s+/g, '');
+  if (!key || seen.has(key)) return;
+  const text = `${title} ${o.detail || o.value || ''}`;
+  if (/订阅/.test(text) && !/免费/.test(text)) return;
+  seen.add(key);
+  pool.push({
+    title, detail: o.detail || o.value || '',
+    deal: o.deal || '', official: o.official || '',
+    kind, kindName: label || kindMeta[kind].name,
+    cls: kindMeta[kind].cls,
+    score: score({ title, detail: o.detail || o.value || '' }, kind),
+  });
+};
+for (const it of s.changes.new || []) push(it, 'new');
+for (const it of s.changes.changed || []) push(it, 'changed');
+for (const it of s.freeApis || []) push(it, 'changed', '在售');
+const ranked = pool.sort((a, b) => b.score - a.score);
+const top5 = ranked.slice(0, 5);
+const next = ranked[5];
+
+const nNew = (s.changes.new || []).length;
+const nChg = (s.changes.changed || []).length;
+const nEnd = (s.changes.ended || []).length;
+const net = nNew - nEnd;
+const now = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
+
+const esc = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const trim = (t, n = 96) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n) + '…' : t; };
+
+const linkBtns = it => {
+  const a = [];
+  if (it.deal) a.push(`<a class="btn" href="${esc(it.deal)}" target="_blank" rel="noopener">站内详情</a>`);
+  if (it.official && it.official !== it.deal) a.push(`<a class="btn ghost" href="${esc(it.official)}" target="_blank" rel="noopener">官方入口</a>`);
+  return a.join('');
+};
+
+const CSS = `
+*{box-sizing:border-box}
+body{margin:0;background:#0a0d13;color:#e6ebf5;font:15px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:48px 20px 80px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:44px;line-height:1.05;margin:0;letter-spacing:-1px}
+h1 .accent{background:linear-gradient(92deg,#5eead4,#a3e635);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#8b96ab;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:10px 0 0}
+.date{color:#8b96ab;font-size:14px}
+.verdict{margin:26px 0 22px;padding:16px 18px;border-left:3px solid #5eead4;background:#11161f;border-radius:0 10px 10px 0;color:#c7d2e4}
+.verdict b{color:#5eead4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 34px}
+.stat{background:#11161f;border:1px solid #1d2534;border-radius:12px;padding:14px 16px}
+.stat .k{font-size:11px;color:#7d8798;letter-spacing:.12em;text-transform:uppercase}
+.stat .v{font-size:28px;font-weight:700;margin-top:4px;letter-spacing:-.5px}
+.stat .v.up{color:#5eead4}.stat .v.down{color:#fb7185}
+h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;margin:38px 0 14px;font-weight:600}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:linear-gradient(180deg,#141a24,#10151d);border:1px solid #1e2735;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.card:first-child{grid-column:1/-1;border-color:#2a3b4d}
+.card .rk{position:absolute;top:14px;left:18px;font:600 11px/1 ui-monospace,monospace;color:#0a0d13;background:#5eead4;padding:5px 8px;border-radius:6px;letter-spacing:.08em}
+.card.first .rk{background:#a3e635}
+.card h3{margin:0;font-size:17px;line-height:1.4;padding-left:56px;padding-right:110px}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:#5eead4;text-decoration:underline}
+.card .num{position:absolute;top:12px;right:18px;text-align:right}
+.card .num b{display:block;font-size:26px;line-height:1;color:#5eead4;letter-spacing:-.5px}
+.card .num span{font-size:10px;color:#6b7787;letter-spacing:.1em}
+.card p{margin:0;color:#9aa6ba;font-size:13.5px}
+.card .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:#6b7787}
+.tag{padding:2px 7px;border-radius:5px;border:1px solid #26303f;color:#93a1b5}
+.tag.k-new{color:#5eead4;border-color:#1f4a45}
+.tag.k-chg{color:#fbbf24;border-color:#4a3d1c}
+.tag.k-end{color:#fb7185;border-color:#4a2028}
+.card .acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{font-size:12.5px;padding:6px 11px;border-radius:8px;background:#1b2a33;color:#8ee9d8;text-decoration:none;border:1px solid #24404a}
+.btn.ghost{background:transparent;color:#93a1b5;border-color:#26303f}
+.btn:hover{filter:brightness(1.25)}
+.cand{background:#10151d;border:1px dashed #2a3444;border-radius:12px;padding:13px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:#9aa6ba}
+.list{display:flex;flex-direction:column;gap:0}
+.row{display:flex;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid #161d28}
+.row .t{flex:1;min-width:0}
+.row .t b{font-weight:600;color:#dfe7f3}
+.row .t i{display:block;font-style:normal;color:#7d8798;font-size:12.5px;margin-top:2px}
+.row .l{white-space:nowrap}
+.src{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.src div{background:#11161f;border:1px solid #1d2534;border-radius:12px;padding:14px 16px;font-size:13px;color:#9aa6ba}
+.src h4{margin:0 0 8px;font-size:13px;color:#dfe7f3}
+.src a{color:#8ee9d8;text-decoration:none;display:block;line-height:1.9}
+.foot{margin-top:44px;color:#5b6675;font-size:12.5px;border-top:1px solid #161d28;padding-top:16px}
+.foot a{color:#7d8798}
+@media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card:first-child{grid-column:auto}.src{grid-template-columns:1fr}}
+`;
+
+const head = (title) => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="蛋·报 · 今日捡鸡蛋了吗？每天一份免费 AI 额度日报">
+<style>${CSS}</style></head><body><div class="wrap">`;
+
+const cardHtml = (it, i) => {
+  const q = quotaLabel(it);
+  return `<div class="card${i === 0 ? ' first' : ''}">
+  <span class="rk">#${String(i + 1).padStart(2, '0')}</span>
+  <div class="num"><b>${esc(q.big)}</b><span>${esc(q.sub)}</span></div>
+  <h3>${it.deal ? `<a href="${esc(it.deal)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h3>
+  <p>${esc(trim(it.detail, 120))}</p>
+  <div class="meta"><span class="tag ${it.cls}">${esc(it.kindName)}</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts">${linkBtns(it)}</div>
+</div>`;
+};
+
+const page = [];
+page.push(head(`蛋·报 · ${today}`));
+page.push(`<div class="top"><div><h1>蛋·<span class="accent">报</span></h1>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">${today} · 抓取 ${now} (UTC+8)</div></div>`);
+
+const verdict = net > 0
+  ? `今天免费额度<b>净流入 +${net}</b>：${nNew} 条新增、${nEnd} 条结束，另有 ${nChg} 条口径变动。`
+  : net < 0
+    ? `今天免费额度<b>净流出 ${net}</b>：${nNew} 条新增、${nEnd} 条结束，另有 ${nChg} 条口径变动。`
+    : `今天免费额度<b>进出持平</b>：${nNew} 条新增、${nEnd} 条结束，另有 ${nChg} 条口径变动。`;
+page.push(`<div class="verdict">${verdict}</div>`);
+
+page.push(`<div class="stats">
+<div class="stat"><div class="k">今日变动</div><div class="v">${nNew + nChg + nEnd}</div></div>
+<div class="stat"><div class="k">新增</div><div class="v up">+${nNew}</div></div>
+<div class="stat"><div class="k">结束</div><div class="v down">-${nEnd}</div></div>
+<div class="stat"><div class="k">净流入</div><div class="v ${net >= 0 ? 'up' : 'down'}">${net >= 0 ? '+' : ''}${net}</div></div>
+</div>`);
+
+page.push('<h2>今日 TOP 5 · 按额度量级</h2><div class="cards">');
+top5.forEach((it, i) => page.push(cardHtml(it, i)));
+page.push('</div>');
+
+if (next) {
+  const q = quotaLabel(next);
+  page.push(`<div class="cand"><div><span class="tag">下一顺位</span> &nbsp;<b style="color:#dfe7f3">${esc(next.title)}</b><br><span style="color:#7d8798;font-size:12.5px">${esc(trim(next.detail, 70))}</span></div><div style="color:#5eead4;font-weight:700">${esc(q.big)}</div></div>`);
+}
+
+// 全部变动
+const rows = (kind, title) => {
+  const arr = all.filter(x => x.kind === kind);
+  if (!arr.length) return;
+  page.push(`<h2>${title}（${arr.length}）</h2><div class="list">`);
+  arr.forEach(it => {
+    page.push(`<div class="row"><div class="t"><b>${esc(it.title)}</b><i>${esc(trim(it.detail, 110))}</i></div><div class="l">${linkBtns(it)}</div></div>`);
+  });
+  page.push('</div>');
+};
+rows('new', '🆕 新增');
+rows('changed', '🔧 调整');
+rows('ended', '💀 结束');
+
+page.push(`<h2>信息来源</h2><div class="src">
+<div><h4>官方源头（最准）</h4>
+<a href="https://openrouter.ai/models?max_price=0" target="_blank">OpenRouter 零价模型</a>
+<a href="https://bigmodel.cn/console/modelcenter/square" target="_blank">智谱 BigModel</a>
+<a href="https://cloud.siliconflow.cn/models" target="_blank">硅基流动</a>
+<a href="https://bailian.console.aliyun.com/" target="_blank">阿里百炼</a>
+<a href="https://platform.stepfun.com/" target="_blank">阶跃星辰</a></div>
+<div><h4>聚合与社区</h4>
+<a href="https://saibodan.com/" target="_blank">赛博鸡蛋（每日核验）</a>
+<a href="https://github.com/zukixa/cool-ai-stuff" target="_blank">GitHub cool-ai-stuff</a>
+<a href="https://www.v2ex.com/go/ai" target="_blank">V2EX AI 节点</a>
+<a href="https://linux.do/" target="_blank">Linux.do</a></div>
+<div><h4>口径</h4>
+<span>窗口：当日 00:00–19:00 (UTC+8)</span><br>
+<span>排序：新鲜度 + 额度量级粗排</span><br>
+<span>排除：订阅制、纯付费、OpenCode 系列</span></div>
+</div>`);
+
+page.push(`<div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 每条均附官方链接 · <a href="./index.html">往期</a> · 仓库 <a href="https://github.com/John138168/danbao">danbao</a></div>`);
+page.push('</div></body></html>');
+
+fs.writeFileSync(path.join(OUT, `${today}.html`), page.join('\n'));
+
+// index.html：最新一期 + 往期
+const files = fs.readdirSync(OUT).filter(f => /^\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
+const idx = [];
+idx.push(head('蛋·报 · 今日捡鸡蛋了吗？'));
+idx.push(`<div class="top"><div><h1>蛋·<span class="accent">报</span></h1><p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">最新 ${files[0] ? files[0].replace('.html', '') : today}</div></div>`);
+idx.push(`<div class="verdict">每天扫一遍全网免费的 AI 额度：今天有什么新的、什么缩水了、什么悄悄没了。一个模型一条，每条都带官方链接。</div>`);
+if (files.length) {
+  idx.push(`<h2>最新一期</h2><div class="cand"><div><b style="color:#dfe7f3">${files[0].replace('.html', '')}</b><br><span style="color:#7d8798;font-size:12.5px">点右侧进入今日卡片</span></div><a class="btn" href="./${files[0]}">打开 →</a></div>`);
+}
+idx.push('<h2>往期</h2><div class="list">');
+files.forEach(f => {
+  idx.push(`<div class="row"><div class="t"><b><a href="./${f}" style="color:#dfe7f3;text-decoration:none">${f.replace('.html', '')}</a></b></div><div class="l"><a class="btn" href="./${f}">查看</a></div></div>`);
+});
+idx.push('</div>');
+idx.push(`<div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 仓库 <a href="https://github.com/John138168/danbao">danbao</a></div>`);
+idx.push('</div></body></html>');
+fs.writeFileSync(path.join(OUT, 'index.html'), idx.join('\n'));
+
+console.log(`docs/${today}.html · docs/index.html 已生成（${all.length} 条变动，TOP5 + 下一顺位）`);

@@ -157,6 +157,7 @@ const days = fs.readdirSync(DAILY_DIR).filter(f => /^\d{4}-\d{2}-\d{2}\.md$/.tes
 const readme = [];
 readme.push('# 蛋·报', '');
 readme.push('> 今日捡鸡蛋了吗？每天一份免费 AI 额度日报。', '');
+readme.push('**网页版（卡片）**：https://john138168.github.io/danbao/', '');
 readme.push('每天扫一遍全网免费的 AI 额度：今天有什么新的、什么缩水了、什么悄悄没了。', '');
 readme.push('一个模型一条、每一条都带官方链接，不给「听说」这种货。', '');
 readme.push(`## 最新一期 · [${today}](daily/${today}.md)`, '');
