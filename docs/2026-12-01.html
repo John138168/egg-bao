@@ -116,10 +116,21 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .cf-count{text-align:center;color:#5b6675;font-size:12px;letter-spacing:.12em;margin-top:10px;font-family:ui-monospace,monospace}
 .cf-count b{color:#5eead4}
 .cf-card.cf-off{opacity:0!important;pointer-events:none!important}
+/* 近 7 期趋势 */
+.trend{display:flex;align-items:flex-end;gap:8px;height:132px;margin:6px 0 10px;padding:0 2px}
+.tcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;text-decoration:none;height:100%}
+.tval{font:600 12px/1 ui-monospace,monospace;color:#8b96ab}
+.tval.up{color:#5eead4}.tval.down{color:#e08a8a}.tval.flat{color:#6b7787}
+.tbar{width:100%;max-width:46px;border-radius:6px 6px 2px 2px;background:#243040;transition:filter .2s}
+.tbar.up{background:linear-gradient(180deg,#2fd6b4,#1d7a68)}
+.tbar.down{background:linear-gradient(180deg,#e08a8a,#7a3a3a)}
+.tbar.flat{background:#2a3444}
+.tcol:hover .tbar{filter:brightness(1.25)}
+.tdate{font-size:11px;color:#5b6675;font-family:ui-monospace,monospace}
 @media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card.first{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}.cf{padding:0}.cf-stage{height:300px}.cf-card{width:84vw;margin-left:-42vw;height:auto;min-height:270px}.cf-arrow{display:none}}
 </style></head><body><div class="wrap">
 <div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
-<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-01 · 抓取 2026-12-01 18:29 (UTC+8)</div></div>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-01 · 抓取 2026-12-01 18:32 (UTC+8)</div></div>
 <div class="verdict">今天免费额度<b>净流出 -8</b>：0 条新增、8 条结束，另有 21 条口径变动。</div>
 <div class="stats">
 <div class="stat"><div class="k">今日变动</div><div class="v">29</div></div>
