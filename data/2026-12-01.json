@@ -1,6 +1,6 @@
 {
   "date": "2026-12-01",
-  "generatedAt": "2026-12-01T10:01:49.628Z",
+  "generatedAt": "2026-12-01T10:08:44.494Z",
   "counts": {
     "new": 0,
     "changed": 21,
@@ -9,12 +9,20 @@
   },
   "top5": [
     {
+      "title": "星火 X2.6 新用户 10 亿 Tokens 体验额度",
+      "detail": "新用户领 10 亿 Tokens 体验额度",
+      "deal": "https://saibodan.com/deals/xfyun-free-quota",
+      "official": "",
+      "kindName": "在售",
+      "score": 91
+    },
+    {
       "title": "Today AI：注册领 3 亿 Tokens＋3 个月 Pro，基础版永久免费",
       "detail": "注册即领 3 亿 Tokens＋3 个月 Pro；额度按模型倍率扣，基础版永久免费",
       "deal": "https://saibodan.com/deals/today-ai-free-pro",
       "official": "",
       "kindName": "在售",
-      "score": 53
+      "score": 89.6
     },
     {
       "title": "智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens",
@@ -22,7 +30,7 @@
       "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
       "official": "",
       "kindName": "在售",
-      "score": 53
+      "score": 89.6
     },
     {
       "title": "七牛云 Conatus Free：每日 1 亿 Token 免费模型",
@@ -30,23 +38,15 @@
       "deal": "https://saibodan.com/deals/qiniu-conatus-free",
       "official": "",
       "kindName": "在售",
-      "score": 51
+      "score": 81
     },
     {
-      "title": "星火 X2.6 新用户 10 亿 Tokens 体验额度",
-      "detail": "新用户领 10 亿 Tokens 体验额度",
-      "deal": "https://saibodan.com/deals/xfyun-free-quota",
+      "title": "智谱 AutoClaw 新用户注册领 2 亿 Tokens",
+      "detail": "台账 summary 里记的页面模型介绍由 GLM-5.3-Flash 更新为 GLM-5.4（注册送 2 亿 tokens、价值 120 …",
+      "deal": "https://saibodan.com/deals/zhipu-autoclaw",
       "official": "",
-      "kindName": "在售",
-      "score": 50
-    },
-    {
-      "title": "超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包",
-      "detail": "新客首单 0.1 元秒杀截止日由 11-30 延至 12-15",
-      "deal": "https://saibodan.com/deals/scnet-maas-new-user-token-offer",
-      "official": "https://www.scnet.cn/home/subject/maas/index.html",
       "kindName": "调整",
-      "score": 45
+      "score": 80.4
     }
   ],
   "all": [
@@ -57,7 +57,7 @@
       "official": "https://docs.bigmodel.cn/cn/coding-plan/overview",
       "kind": "changed",
       "kindName": "调整",
-      "score": 15
+      "score": 3
     },
     {
       "title": "智谱 Flash 系列免费模型与 Batch 折扣",
@@ -66,7 +66,7 @@
       "official": "https://bigmodel.cn/console/modelcenter/square",
       "kind": "changed",
       "kindName": "调整",
-      "score": 25
+      "score": 11
     },
     {
       "title": "硅基流动 免费模型与分时段价格",
@@ -75,7 +75,7 @@
       "official": "",
       "kind": "changed",
       "kindName": "调整",
-      "score": 25
+      "score": 9
     },
     {
       "title": "腾讯云 AI 套餐与免费试用活动",
@@ -84,7 +84,7 @@
       "official": "",
       "kind": "changed",
       "kindName": "调整",
-      "score": 25
+      "score": 5
     },
     {
       "title": "学生 12 个月 Google AI Pro 免费试用（美国）+ AI Pro＋YouTube Premium 学生套装",
@@ -93,7 +93,7 @@
       "official": "https://one.google.com/ai-student",
       "kind": "changed",
       "kindName": "调整",
-      "score": 25
+      "score": 5
     },
     {
       "title": "GitHub Copilot 免费档",
@@ -102,7 +102,7 @@
       "official": "",
       "kind": "changed",
       "kindName": "调整",
-      "score": 25
+      "score": 9
     },
     {
       "title": "阿里云 AI 用量加速计划（百炼达量返券）",
@@ -111,7 +111,7 @@
       "official": "",
       "kind": "changed",
       "kindName": "调整",
-      "score": 15
+      "score": 1
     },
     {
       "title": "Grok Build 免费档（原 Cursor）",
@@ -120,7 +120,7 @@
       "official": "",
       "kind": "changed",
       "kindName": "调整",
-      "score": 25
+      "score": 11
     },
     {
       "title": "微信小程序成长计划 AI 资源包",
@@ -129,7 +129,7 @@
       "official": "https://tcb.cloud.tencent.com/",
       "kind": "changed",
       "kindName": "调整",
-      "score": 15
+      "score": 1
     },
     {
       "title": "阿里云秒悟（Meoo）新注册积分与每日登录积分",
@@ -138,7 +138,7 @@
       "official": "https://www.aliyun.com/benefit/scene/meoo",
       "kind": "changed",
       "kindName": "调整",
-      "score": 15
+      "score": 1
     },
     {
       "title": "ElevenLabs Creator 首月 5 折（$11/月）",
@@ -147,7 +147,7 @@
       "official": "",
       "kind": "changed",
       "kindName": "调整",
-      "score": 26
+      "score": 4.2
     },
     {
       "title": "超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包",
@@ -156,7 +156,7 @@
       "official": "https://www.scnet.cn/home/subject/maas/index.html",
       "kind": "changed",
       "kindName": "调整",
-      "score": 45
+      "score": 59
     },
     {
       "title": "fal Seedance 2.5：新账号免费领 5 条视频（登录 2 条 + 绑卡核验 3 条）",
@@ -165,7 +165,7 @@
       "official": "https://fal.ai/flux-3-max",
       "kind": "changed",
       "kindName": "调整",
-      "score": 25
+      "score": 9
     },
     {
       "title": "智谱 AutoClaw 新用户注册领 2 亿 Tokens",
@@ -174,7 +174,7 @@
       "official": "",
       "kind": "changed",
       "kindName": "调整",
-      "score": 42
+      "score": 80.4
     },
     {
       "title": "Powerdrill Bloom 限时 8 折（至 12-05）",
@@ -183,7 +183,7 @@
       "official": "",
       "kind": "changed",
       "kindName": "调整",
-      "score": 18
+      "score": 1
     },
     {
       "title": "LibTV 首页限时活动：MAGI-2 首发价与年卡优惠",
@@ -192,7 +192,7 @@
       "official": "https://libtv.cgref.cn/aibot",
       "kind": "changed",
       "kindName": "调整",
-      "score": 18
+      "score": 1
     },
     {
       "title": "商汤小浣熊 免费版每日 300 积分（¥0 永久）",
@@ -201,7 +201,7 @@
       "official": "",
       "kind": "changed",
       "kindName": "调整",
-      "score": 25
+      "score": 9
     },
     {
       "title": "华为云码道 个人版每日签到领积分（50/100/150）",
@@ -210,7 +210,7 @@
       "official": "https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html",
       "kind": "changed",
       "kindName": "调整",
-      "score": 15
+      "score": 1
     },
     {
       "title": "OpenRouter：HeyGen Voice Turbo 限时免费（至 11-30）",
@@ -219,7 +219,7 @@
       "official": "",
       "kind": "changed",
       "kindName": "调整",
-      "score": 28
+      "score": 5
     },
     {
       "title": "百度秒哒免费版：每日登录送 100 秒点（每月最多 700）",
@@ -228,7 +228,7 @@
       "official": "",
       "kind": "changed",
       "kindName": "调整",
-      "score": 25
+      "score": 9
     },
     {
       "title": "PixVerse 黑五四模型优惠：Nano Banana 不限量、MiniMax H3 免费（至 12-07）",
@@ -237,7 +237,7 @@
       "official": "",
       "kind": "changed",
       "kindName": "调整",
-      "score": 28
+      "score": 5
     },
     {
       "title": "ZCode Weekend Plan（额度待核验）",
@@ -246,7 +246,7 @@
       "official": "",
       "kind": "ended",
       "kindName": "结束",
-      "score": 8
+      "score": -919.4
     },
     {
       "title": "Builders Week 免费周末：GLM 5.3 Flash 全账号免费",
@@ -255,7 +255,7 @@
       "official": "https://bolt.new/builders-week",
       "kind": "ended",
       "kindName": "结束",
-      "score": -10
+      "score": -992
     },
     {
       "title": "Fireworks：Muse Glimmer 30B 的 SFT 训练免费至 11-30",
@@ -264,7 +264,7 @@
       "official": "https://fireworks.ai/blog/train-muse-glimmer-for-free",
       "kind": "ended",
       "kindName": "结束",
-      "score": -10
+      "score": -992
     },
     {
       "title": "Gemini 4 Argon 首发五折：输入 $2、输出 $10 每百万 token（至 11-30）",
@@ -273,7 +273,7 @@
       "official": "https://ai.google.dev/gemini-api/docs/pricing",
       "kind": "ended",
       "kindName": "结束",
-      "score": -7
+      "score": -998
     },
     {
       "title": "智谱 ZCode 邀请好友得 Token Boost（10-12 至 11-13）",
@@ -282,7 +282,7 @@
       "official": "https://x.com/zcode_ai",
       "kind": "ended",
       "kindName": "结束",
-      "score": -15
+      "score": -1000
     },
     {
       "title": "Cursor 企业版客户免费拿 Kilo Enterprise（剩余合约期，最长 12 个月）",
@@ -291,7 +291,7 @@
       "official": "https://kilo.ai/cursor-exodus",
       "kind": "ended",
       "kindName": "结束",
-      "score": -7
+      "score": -996
     },
     {
       "title": "OpenRouter：混元 Hy4 Flash 上线限时五折（至 11-30）",
@@ -300,7 +300,7 @@
       "official": "",
       "kind": "ended",
       "kindName": "结束",
-      "score": -4
+      "score": -999
     },
     {
       "title": "Gemini 4 Carbon 首发价：输入 $2 / 输出 $10 每百万 token（12-01 起翻倍）",
@@ -309,7 +309,7 @@
       "official": "https://ai.google.dev/gemini-api/docs/pricing",
       "kind": "ended",
       "kindName": "结束",
-      "score": -7
+      "score": -998
     }
   ]
 }

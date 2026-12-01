@@ -27,27 +27,9 @@ if (!fs.existsSync(src)) {
 }
 const s = JSON.parse(fs.readFileSync(src, 'utf8'));
 
-// ---------- 评分：新鲜度 + 额度量级 ----------
-const BIG = /(\d+(\.\d+)?)\s*亿/;
-const WAN = /(\d+(\.\d+)?)\s*万/;
-const USD = /\$\s*\d/;
-
-function score(item, kind) {
-  let v = 0;
-  const t = `${item.title || ''} ${item.detail || ''}`;
-  if (kind === 'new') v += 40;
-  else if (kind === 'changed') v += 15;
-  else v -= 20; // 结束
-
-  const b = t.match(BIG);
-  if (b) v += Math.min(40, 20 + Number(b[1]));
-  else if (WAN.test(t)) v += 12;
-  if (USD.test(t)) v += 8;
-  if (/免费|免单|0\s*元|¥0/.test(t)) v += 10;
-  if (/token/i.test(t)) v += 5;
-  if (/限时|截止|到期/.test(t)) v += 3;
-  return v;
-}
+// ---------- 排序：量大 > 不收费 > 大模型多 ----------
+const { rankScore } = require('./lib/rank');
+const score = (item, kind) => rankScore(item, kind).score;
 
 const kindName = { new: '新增', changed: '调整', ended: '结束' };
 const all = [];
@@ -140,32 +122,19 @@ section('new', '🆕', '新增');
 section('changed', '🔧', '调整');
 section('ended', '💀', '结束');
 
-// ---------- 官方源头直查 ----------
+// ---------- 官方入口（注册就送额度） ----------
 let SRC = null;
 try { SRC = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources', 'state', `${today}.json`), 'utf8')); } catch (e) {}
-if (SRC) {
-  const or = SRC.openrouter || {}, ca = SRC.coolai || {}, keyed = SRC.keyed || [];
-  const okKeyed = keyed.filter(x => x.status === 'ok').length;
-  const fctx = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1000 ? Math.round(n / 1000) + 'K' : String(n);
-  md.push('## 🔍 官方源头直查（不经过赛博鸡蛋）', '');
-  if (or.status === 'ok') {
-    md.push(`- **OpenRouter**：${or.total} 个模型里 ${or.free.length} 个零价（输入输出价格都为 0）`);
-    or.free.slice(0, 8).forEach(m => md.push(`  - [${m.name}](${m.link}) — ${m.id}${m.ctx ? ` · 上下文 ${fctx(m.ctx)}` : ''}`));
-    if (or.free.length > 8) md.push(`  - 其余 ${or.free.length - 8} 个见[定价页](https://openrouter.ai/models?max_price=0)`);
-  } else md.push(`- **OpenRouter**：抓取失败（${or.error}）`);
-  if (ca.status === 'ok') {
-    md.push(`- **cool-ai-stuff**：${ca.total} 家免费 API 服务（社区维护）`);
-    ca.list.slice(0, 5).forEach(s => md.push(`  - [${s.name}](${s.link})${s.users ? ` — ${s.users.toLocaleString()} 用户` : ''}`));
-  } else md.push(`- **cool-ai-stuff**：抓取失败（${ca.error}）`);
-  md.push(`- **需 key 的源头**：${okKeyed}/${keyed.length} 已连通`);
-  keyed.forEach(s => md.push(`  - [${s.name}](${s.signup}) — ${s.status === 'ok' ? `已连通，${s.count} 个模型` : s.status === 'error' ? 'key 无效/接口变更' : '缺 key'}`));
+if (SRC && SRC.keyed && SRC.keyed.length) {
+  md.push('## 🏛 官方入口 · 注册就送额度', '');
+  SRC.keyed.forEach(s => md.push(`- [${s.name}](${s.signup}) — ${s.status === 'ok' ? '已连通' : '可注册'}`));
   md.push('');
 }
 
 md.push('## 📏 口径', '');
-md.push('- 来源：赛博鸡蛋（saibodan.com）逐条核验 + OpenRouter 定价表 + cool-ai-stuff 社区清单，官方链接原样保留');
+md.push('- 来源：赛博鸡蛋（saibodan.com）逐条核验，官方链接原样保留');
 md.push('- 窗口：当日 00:00–19:00（UTC+8），以站点当期「新增 / 调整 / 结束」为准');
-md.push('- TOP5 排序：新鲜度（新增 > 调整 > 结束）+ 额度量级（亿/万 tokens、美元额度）粗排，不是精确估值');
+md.push('- TOP5 排序：**额度量级 > 是否免费 > 模型数量**；10 亿 tokens 一定排在 3 亿前面，免费只在同量级时加分');
 md.push('- 排除：OpenCode 系列（委托方指定永久过滤）');
 md.push('');
 

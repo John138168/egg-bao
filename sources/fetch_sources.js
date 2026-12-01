@@ -174,15 +174,10 @@ const keys = loadKeys();
 const out = {
   date: today,
   generatedAt: new Date().toISOString(),
-  openrouter: fetchOpenRouter(),
-  coolai: fetchCoolAiStuff(),
   keyed: fetchKeyed(keys),
 };
 
 fs.writeFileSync(path.join(STATE, `${today}.json`), JSON.stringify(out, null, 2), 'utf8');
 
-const or = out.openrouter, ca = out.coolai;
-console.log(`OpenRouter: ${or.status === 'ok' ? or.free.length + ' 个零价 / ' + or.total + ' 总' : '失败 ' + or.error}`);
-console.log(`cool-ai-stuff: ${ca.status === 'ok' ? ca.total + ' 家服务' : '失败 ' + ca.error}`);
 const ok = out.keyed.filter(x => x.status === 'ok').length;
-console.log(`有 key 源头: ${ok}/${out.keyed.length} 已连通，其余缺 key`);
+console.log(`官方入口: ${out.keyed.length} 家，${ok} 家已连通（其余只需注册）`);

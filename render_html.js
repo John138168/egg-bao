@@ -16,20 +16,9 @@ const src = path.join(STATE_DIR, `${today}.json`);
 if (!fs.existsSync(src)) { console.error('缺 state: ' + src); process.exit(1); }
 const s = JSON.parse(fs.readFileSync(src, 'utf8'));
 
-// ---------- 评分 ----------
-const BIG = /(\d+(\.\d+)?)\s*亿/, WAN = /(\d+(\.\d+)?)\s*万/, USD = /\$\s*\d/;
-function score(item, kind) {
-  let v = 0;
-  const t = `${item.title || item.name || ''} ${item.detail || item.value || ''}`;
-  if (kind === 'new') v += 40; else if (kind === 'changed') v += 15; else v -= 20;
-  const b = t.match(BIG);
-  if (b) v += Math.min(40, 20 + Number(b[1])); else if (WAN.test(t)) v += 12;
-  if (USD.test(t)) v += 8;
-  if (/免费|免单|0\s*元|¥0/.test(t)) v += 10;
-  if (/token/i.test(t)) v += 5;
-  if (/限时|截止|到期/.test(t)) v += 3;
-  return v;
-}
+// ---------- 排序：量大 > 不收费 > 大模型多 ----------
+const { rankScore } = require('./lib/rank');
+const score = (item, kind) => rankScore(item, kind).score;
 
 // 额度标签（卡片右上角大字）
 function quotaLabel(it) {
@@ -98,9 +87,9 @@ const ranked = pool.sort((a, b) => b.score - a.score);
 const top5 = ranked.slice(0, 5);
 const next = ranked[5];
 
-const nNew = (s.changes.new || []).length;
-const nChg = (s.changes.changed || []).length;
-const nEnd = (s.changes.ended || []).length;
+const nNew = all.filter(x => x.kind === 'new').length;
+const nChg = all.filter(x => x.kind === 'changed').length;
+const nEnd = all.filter(x => x.kind === 'ended').length;
 const net = nNew - nEnd;
 const now = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
 
@@ -146,6 +135,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .card .num span{font-size:10px;color:#6b7787;letter-spacing:.1em}
 .card p{margin:0;color:#9aa6ba;font-size:13.5px}
 .card .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:#6b7787}
+.why{color:#6b7787;font-size:11.5px}
 .tag{padding:2px 7px;border-radius:5px;border:1px solid #26303f;color:#93a1b5}
 .tag.k-new{color:#5eead4;border-color:#1f4a45}
 .tag.k-chg{color:#fbbf24;border-color:#4a3d1c}
@@ -229,7 +219,7 @@ const cardHtml = (it, i) => {
   <div class="num"><b>${esc(q.big)}</b><span>${esc(q.sub)}</span></div>
   <h3>${it.deal ? `<a href="${esc(it.deal)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h3>
   <p>${esc(trim(it.detail, 120))}</p>
-  <div class="meta"><span class="tag ${it.cls}">${esc(it.kindName)}</span><span>免费额度 · 自动核验</span></div>
+  <div class="meta"><span class="tag ${it.cls}">${esc(it.kindName)}</span>${(rankScore(it, 'changed').why || []).map(w => `<span class="why">${esc(w)}</span>`).join('')}</div>
   <div class="acts">${linkBtns(it)}</div>
 </div>`;
 };
@@ -257,7 +247,7 @@ page.push(`<div class="hiddenbar" id="hiddenbar"><span>已隐藏 <b class="cnt">
 
 // TOP5 网格 + 10 张替补（隐藏后自动顶上）
 page.push('<h2>今日 TOP 5 · 按额度量级</h2><div class="cards">');
-all.slice(0, 15).forEach((it, i) => page.push(cardHtml(it, i)));
+ranked.slice(0, 15).forEach((it, i) => page.push(cardHtml(it, i)));
 page.push('</div>');
 
 if (next) {
@@ -295,53 +285,21 @@ const fmtCtx = n => n >= 1000000 ? (n / 1000000).toFixed(1).replace(/\.0$/, '') 
 if (SRC) {
   const or = SRC.openrouter || {}, ca = SRC.coolai || {}, keyed = SRC.keyed || [];
   const okKeyed = keyed.filter(x => x.status === 'ok').length;
-  page.push(`<h2>官方源头直查（不经过赛博鸡蛋）</h2>`);
-  page.push(`<p class="hint">这部分是每天直接打各家接口拿的，不是二手信息。OpenRouter 定价表公开，无需 key；国内几家要 key 才能列模型。</p>`);
-  page.push(`<div class="srcchips">
-    <span class="schip ${or.status === 'ok' ? 'ok' : 'miss'}">OpenRouter ${or.status === 'ok' ? `零价 ${or.free.length} / 共 ${or.total}` : '抓取失败'}</span>
-    <span class="schip ${ca.status === 'ok' ? 'ok' : 'miss'}">cool-ai-stuff ${ca.status === 'ok' ? ca.total + ' 家服务' : '抓取失败'}</span>
-    <span class="schip ${okKeyed ? 'ok' : 'miss'}">需 key 源头 ${okKeyed}/${keyed.length} 已连通</span>
-  </div>`);
-
-  if (or.status === 'ok' && or.free.length) {
-    page.push(`<h3>OpenRouter 零价模型（${or.free.length}，按上下文排）</h3>`);
-    page.push(`<div class="railwrap"><button class="arrow l" data-dir="-1">‹</button><div class="rail" id="orrail">`);
-    or.free.forEach(m => {
-      page.push(`<article class="railcard" data-key="or:${esc(m.id)}">
-  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
-  <h4><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.name)}</a></h4>
-  <p>${esc(m.id)}${m.ctx ? ` · 上下文 ${fmtCtx(m.ctx)}` : ''}</p>
-  <div class="rc-acts"><a class="btn" href="${esc(m.link)}" target="_blank" rel="noopener">去 OpenRouter</a></div>
-</article>`);
-    });
-    page.push(`</div><button class="arrow r" data-dir="1">›</button></div>`);
-  }
-
-  if (ca.status === 'ok' && ca.list.length) {
-    page.push(`<h3>社区清单 cool-ai-stuff（按用户数）</h3><div class="keygrid">`);
-    ca.list.forEach(s => {
-      page.push(`<a class="keyitem" href="${esc(s.link)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b><i>${s.users ? s.users.toLocaleString() + ' 用户' : '社区服务'}</i></a>`);
-    });
-    page.push(`</div>`);
-  }
-
-  if (keyed.length) {
-    page.push(`<h3>需 key 的源头（${okKeyed}/${keyed.length} 已连通）</h3><div class="keygrid">`);
-    keyed.forEach(s => {
-      const st = s.status === 'ok' ? `<i class="ok">已连通 · ${s.count} 个模型</i>` : s.status === 'error' ? `<i class="err">key 无效/接口变更</i>` : `<i>缺 key</i>`;
-      page.push(`<a class="keyitem" href="${esc(s.signup)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b>${st}</a>`);
-    });
-    page.push(`</div>`);
-  }
+  page.push(`<h2>官方入口 · 注册就送额度</h2>`);
+  page.push(`<p class="hint">榜单里的额度都是从这些官方站领的。直接点进去注册，不用等我这边。</p>`);
+  page.push(`<div class="keygrid">`);
+  keyed.forEach(s => {
+    const st = s.status === 'ok' ? `<i class="ok">已连通</i>` : s.status === 'error' ? `<i class="err">接口异常</i>` : `<i>可注册</i>`;
+    page.push(`<a class="keyitem" href="${esc(s.signup)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b>${st}</a>`);
+  });
+  page.push(`</div>`);
 }
 
 page.push(`<h2>信息来源</h2><div class="src">
 <div><h4>每天真实抓取</h4>
 <a href="https://saibodan.com/" target="_blank">赛博鸡蛋（变动 + 免费榜）</a>
-<a href="https://openrouter.ai/api/v1/models" target="_blank">OpenRouter 定价表 API</a>
-<a href="https://github.com/zukixa/cool-ai-stuff" target="_blank">cool-ai-stuff README</a>
-<span style="color:#5b6675">以上三个每期都实际请求</span></div>
-<div><h4>要 key 才能查</h4>
+<span style="color:#5b6675">每条额度都回链到官方页面核验</span></div>
+<div><h4>官方注册入口</h4>
 <a href="https://open.bigmodel.cn/" target="_blank">智谱 BigModel</a>
 <a href="https://cloud.siliconflow.cn/" target="_blank">硅基流动</a>
 <a href="https://bailian.console.aliyun.com/" target="_blank">阿里百炼</a>
@@ -351,7 +309,7 @@ page.push(`<h2>信息来源</h2><div class="src">
 <a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a></div>
 <div><h4>口径</h4>
 <span>窗口：当日 00:00–19:00 (UTC+8)</span><br>
-<span>排序：新鲜度 + 额度量级粗排</span><br>
+<span>排序：额度量级 &gt; 是否免费 &gt; 模型数量</span><br>
 <span>排除：订阅制、纯付费、OpenCode 系列</span><br>
 <span>零价判定：输入/输出价格都 = 0</span></div>
 </div>`);
