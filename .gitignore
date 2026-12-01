@@ -1,3 +1,5 @@
 node_modules/
 .DS_Store
 state_cron.log
+sources/keys.json
+sources/state/*.raw.*
