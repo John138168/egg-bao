@@ -201,7 +201,23 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .arrow{position:absolute;top:calc(50% - 8px);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid #2a3444;background:#0f1520cc;color:#8b96ab;font-size:22px;line-height:1;cursor:pointer;z-index:3;backdrop-filter:blur(4px)}
 .arrow:hover{color:#5eead4;border-color:#2a4a52}
 .arrow.l{left:-16px}.arrow.r{right:-16px}
-@media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card.first{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}}
+/* 3D 轮播：中间一张，两边斜叠在后 */
+.cf{position:relative;margin:6px 0 4px;padding:0 52px;overflow:hidden}
+.cf-stage{position:relative;height:322px;perspective:1500px}
+.cf-card{position:absolute;top:0;left:50%;width:440px;margin-left:-220px;height:302px;display:flex;flex-direction:column;gap:10px;padding:16px 20px;border-radius:16px;background:linear-gradient(180deg,#171f2b,#10151d);border:1px solid #22303f;box-shadow:0 22px 48px rgba(0,0,0,.5);transition:transform .55s cubic-bezier(.22,.61,.36,1),opacity .4s;will-change:transform,opacity;backface-visibility:hidden}
+.cf-card h4{margin:0;font-size:16px;line-height:1.45}
+.cf-card h4 a{color:#dfe7f3;text-decoration:none}
+.cf-card h4 a:hover{color:#5eead4;text-decoration:underline}
+.cf-card p{margin:0;color:#8b96ab;font-size:13px;line-height:1.65;flex:1;overflow:hidden}
+.cf-card .rc-acts{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.cf-card .rc-acts .btn{padding:5px 10px;font-size:12px}
+.cf-arrow{position:absolute;top:calc(50% - 12px);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #2a3444;background:#0f1520cc;color:#8b96ab;font-size:24px;line-height:1;cursor:pointer;z-index:50;backdrop-filter:blur(6px);transition:.2s}
+.cf-arrow:hover{color:#5eead4;border-color:#2a4a52;background:#132029}
+.cf-arrow.l{left:0}.cf-arrow.r{right:0}
+.cf-count{text-align:center;color:#5b6675;font-size:12px;letter-spacing:.12em;margin-top:10px;font-family:ui-monospace,monospace}
+.cf-count b{color:#5eead4}
+.cf-card.cf-off{opacity:0!important;pointer-events:none!important}
+@media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card.first{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}.cf{padding:0}.cf-stage{height:300px}.cf-card{width:84vw;margin-left:-42vw;height:auto;min-height:270px}.cf-arrow{display:none}}
 `;
 
 const head = (title) => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
@@ -264,17 +280,21 @@ page.push(`<div class="railtabs">
   <button class="rtab" data-f="changed">调整 ${cnt('changed')}</button>
   <button class="rtab" data-f="ended">结束 ${cnt('ended')}</button>
 </div>`);
-page.push(`<div class="railwrap"><button class="arrow l" data-dir="-1">‹</button>
-<div class="rail" id="mainrail">`);
+page.push(`<div class="cf" id="cf">
+<button class="cf-arrow l" data-dir="-1" aria-label="上一张">‹</button>
+<div class="cf-stage" id="cfstage">`);
 all.forEach(it => {
-  page.push(`<article class="railcard" data-kind="${it.kind}" data-key="${esc(it.title)}">
+  page.push(`<article class="cf-card" data-kind="${it.kind}" data-key="${esc(it.title)}">
   <div class="rc-top"><span class="tag ${it.cls}">${esc(it.kindName)}</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4>${it.deal ? `<a href="${esc(it.deal)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h4>
-  <p>${esc(trim(it.detail, 90))}</p>
+  <p>${esc(trim(it.detail, 120))}</p>
   <div class="rc-acts">${linkBtns(it)}</div>
 </article>`);
 });
-page.push(`</div><button class="arrow r" data-dir="1">›</button></div>`);
+page.push(`</div>
+<button class="cf-arrow r" data-dir="1" aria-label="下一张">›</button>
+<div class="cf-count"><b id="cfnow">01</b> / <span id="cftotal">${all.length}</span></div>
+</div>`);
 
 // ===== 官方源头直查（真实抓取，不经赛博鸡蛋） =====
 let SRC = null;
@@ -366,6 +386,7 @@ const SCRIPT = `<script>
       const c=bar.querySelector('.cnt'); if(c)c.textContent=uniq.size;
     }
     renumber();
+    window.dispatchEvent(new Event('eggbao:relayout'));
   };
   apply();
 
@@ -374,29 +395,84 @@ const SCRIPT = `<script>
       ev.preventDefault(); ev.stopPropagation();
       const el=b.closest('[data-key]'); if(!el) return;
       H[el.dataset.key]=Date.now()+TTL; save(H);
-      el.classList.add('hidden-anim');
-      setTimeout(apply,190);
+      setTimeout(apply,60);
     });
   });
   const r=document.getElementById('restoreall');
   if(r) r.addEventListener('click',()=>{ H={}; save(H); apply(); });
 })();
 
-document.querySelectorAll('.railwrap').forEach(w=>{
-  const rail=w.querySelector('.rail');
-  w.querySelectorAll('.arrow').forEach(b=>b.addEventListener('click',()=>{
-    rail.scrollBy({left:Number(b.dataset.dir)*rail.clientWidth*0.8,behavior:'smooth'});
+// ---- 3D 轮播（中间一张，两边斜叠） ----
+(function(){
+  const cf=document.getElementById('cf'); if(!cf) return;
+  const stage=document.getElementById('cfstage');
+  const cards=[...stage.querySelectorAll('.cf-card')];
+  let active=0, filter='all';
+
+  const vis=()=>cards.filter(c=>!c.classList.contains('gone') && !c.classList.contains('cf-hide'));
+
+  function layout(){
+    const v=vis(), n=v.length;
+    if(!n){ return; }
+    active=Math.max(0,Math.min(active,n-1));
+    // 位移按实际宽度算，窄屏自动收窄
+    const W=stage.clientWidth||900;
+    const cw=(v[0]&&v[0].offsetWidth)||440;
+    const gap1=Math.min(cw*0.62, W*0.30);
+    const gap2=Math.min(cw*0.98, W*0.42);
+    cards.forEach(c=>{ if(!v.includes(c)){ c.classList.add('cf-off'); c.style.transform='translateX(0px) rotateY(0deg) scale(.8)'; c.style.zIndex=1; } });
+    v.forEach((c,i)=>{
+      const off=i-active, abs=Math.abs(off);
+      c.classList.toggle('cf-off', abs>3);
+      let x,ry,sc,op,z;
+      const sg=off>0?1:-1;
+      if(off===0){x=0;ry=0;sc=1;op=1;z=40;}
+      else if(abs===1){x=sg*gap1;ry=-sg*24;sc=.87;op=.92;z=30;}
+      else if(abs===2){x=sg*gap2;ry=-sg*32;sc=.77;op=.55;z=20;}
+      else {x=sg*(W*0.55);ry=-sg*38;sc=.7;op=0;z=10;}
+      c.style.transform='translateX('+x+'px) rotateY('+ry+'deg) scale('+sc+')';
+      c.style.opacity=op;
+      c.style.zIndex=z;
+      c.style.pointerEvents=abs>2?'none':'auto';
+    });
+    const now=document.getElementById('cfnow'); if(now) now.textContent=String(active+1).padStart(2,'0');
+    const tot=document.getElementById('cftotal'); if(tot) tot.textContent=n;
+  }
+
+  const go=d=>{ const n=vis().length; if(!n) return; active=(active+d+n)%n; layout(); };
+  cf.querySelectorAll('.cf-arrow').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); go(Number(b.dataset.dir)); }));
+
+  // 点侧边卡翻到那张
+  cards.forEach(c=>c.addEventListener('click',e=>{
+    if(e.target.closest('a,button')) return;
+    const v=vis(), i=v.indexOf(c);
+    if(i>=0 && i!==active){ active=i; layout(); }
   }));
-});
-document.querySelectorAll('.rtab').forEach(t=>t.addEventListener('click',()=>{
-  document.querySelectorAll('.rtab').forEach(x=>x.classList.remove('active'));
-  t.classList.add('active');
-  const f=t.dataset.f;
-  document.querySelectorAll('#mainrail .railcard').forEach(c=>{
-    c.classList.toggle('hidden', f!=='all' && c.dataset.kind!==f);
+
+  // 键盘 + 触摸滑动
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft') go(-1);
+    else if(e.key==='ArrowRight') go(1);
   });
-  const r=document.getElementById('mainrail'); if(r) r.scrollTo({left:0,behavior:'smooth'});
-}));
+  let sx=0;
+  stage.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true});
+  stage.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>40) go(dx<0?1:-1);
+  },{passive:true});
+
+  // 筛选标签
+  document.querySelectorAll('.rtab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.rtab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    filter=t.dataset.f;
+    cards.forEach(c=>c.classList.toggle('cf-hide', filter!=='all' && c.dataset.kind!==filter));
+    active=0; layout();
+  }));
+
+  window.addEventListener('eggbao:relayout',()=>{ active=Math.min(active, Math.max(0,vis().length-1)); layout(); });
+  layout();
+})();
 </script>`;
 page.push(SCRIPT);
 page.push('</div></body></html>');
