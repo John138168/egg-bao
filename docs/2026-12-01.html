@@ -27,7 +27,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .card h3{margin:0;font-size:17px;line-height:1.4;padding-left:56px;padding-right:110px}
 .card h3 a{color:inherit;text-decoration:none}
 .card h3 a:hover{color:#5eead4;text-decoration:underline}
-.card .num{position:absolute;top:12px;right:18px;text-align:right}
+.card .num{position:absolute;top:44px;right:18px;text-align:right}
 .card .num b{display:block;font-size:26px;line-height:1;color:#5eead4;letter-spacing:-.5px}
 .card .num span{font-size:10px;color:#6b7787;letter-spacing:.1em}
 .card p{margin:0;color:#9aa6ba;font-size:13.5px}
@@ -40,7 +40,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .btn{font-size:12.5px;padding:6px 11px;border-radius:8px;background:#1b2a33;color:#8ee9d8;text-decoration:none;border:1px solid #24404a}
 .btn.ghost{background:transparent;color:#93a1b5;border-color:#26303f}
 .btn:hover{filter:brightness(1.25)}
-.cand{background:#10151d;border:1px dashed #2a3444;border-radius:12px;padding:13px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:#9aa6ba}
+.cand{background:#10151d;border:1px dashed #2a3444;border-radius:12px;padding:13px 76px 13px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:#9aa6ba}
 .list{display:flex;flex-direction:column;gap:0}
 .row{display:flex;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid #161d28}
 .row .t{flex:1;min-width:0}
@@ -66,6 +66,16 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .keyitem i.ok{color:#5eead4}
 .keyitem i.err{color:#e08a8a}
 .tag.ok{background:#0f1f1b;color:#5eead4;border-color:#1f4a3f}
+.card,.cand{position:relative}
+.hidebtn{position:absolute;top:10px;right:10px;z-index:3;border:1px solid #243040;background:#0d1219cc;color:#5b6675;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:.6;transition:all .18s;line-height:1.5}
+.hidebtn:hover{color:#e08a8a;border-color:#4a2a2a;opacity:1;background:#1a1214}
+.hidebtn.static{position:static;margin-left:auto;opacity:.45;flex:0 0 auto}
+.railcard .rc-top{display:flex;align-items:center;gap:8px}
+.hiddenbar{display:none;align-items:center;gap:12px;margin:-6px 0 18px;padding:9px 14px;border:1px dashed #2a3444;border-radius:10px;color:#7d8798;font-size:12.5px}
+.hiddenbar b{color:#dfe7f3}
+.hiddenbar button{border:1px solid #2a3444;background:#11161f;color:#8ee9d8;font-size:12px;padding:3px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
+.hiddenbar button:hover{border-color:#2a4a52}
+.railcard.hidden-anim,.card.hidden-anim,.cand.hidden-anim{opacity:0;transform:scale(.97);transition:opacity .2s,transform .2s}
 .railtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .rtab{background:#11161f;border:1px solid #1d2534;color:#8b96ab;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
 .rtab:hover{color:#c7d2e4}
@@ -90,7 +100,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 @media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card:first-child{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}}
 </style></head><body><div class="wrap">
 <div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
-<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-01 · 抓取 2026-12-01 17:54 (UTC+8)</div></div>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-01 · 抓取 2026-12-01 17:56 (UTC+8)</div></div>
 <div class="verdict">今天免费额度<b>净流出 -8</b>：0 条新增、8 条结束，另有 22 条口径变动。</div>
 <div class="stats">
 <div class="stat"><div class="k">今日变动</div><div class="v">30</div></div>
@@ -98,8 +108,10 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 <div class="stat"><div class="k">结束</div><div class="v down">-8</div></div>
 <div class="stat"><div class="k">净流入</div><div class="v down">-8</div></div>
 </div>
+<div class="hiddenbar" id="hiddenbar"><span>已隐藏 <b class="cnt">0</b> 条，7 天内不再出现</span><button id="restoreall">全部恢复</button></div>
 <h2>今日 TOP 5 · 按额度量级</h2><div class="cards">
-<div class="card first">
+<div class="card first" data-key="Today AI：注册领 3 亿 Tokens＋3 个月 Pro，基础版永久免费">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
   <span class="rk">#01</span>
   <div class="num"><b>3亿</b><span>Tokens</span></div>
   <h3><a href="https://saibodan.com/deals/today-ai-free-pro" target="_blank" rel="noopener">Today AI：注册领 3 亿 Tokens＋3 个月 Pro，基础版永久免费</a></h3>
@@ -107,7 +119,8 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   <div class="meta"><span class="tag k-chg">在售</span><span>免费额度 · 自动核验</span></div>
   <div class="acts"><a class="btn" href="https://saibodan.com/deals/today-ai-free-pro" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://todayai.cn/" target="_blank" rel="noopener">官方入口</a></div>
 </div>
-<div class="card">
+<div class="card" data-key="智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
   <span class="rk">#02</span>
   <div class="num"><b>3亿</b><span>Tokens</span></div>
   <h3><a href="https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens" target="_blank" rel="noopener">智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens</a></h3>
@@ -115,7 +128,8 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   <div class="meta"><span class="tag k-chg">在售</span><span>免费额度 · 自动核验</span></div>
   <div class="acts"><a class="btn" href="https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://x.com/zcode_ai" target="_blank" rel="noopener">官方入口</a></div>
 </div>
-<div class="card">
+<div class="card" data-key="七牛云 Conatus Free：每日 1 亿 Token 免费模型">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
   <span class="rk">#03</span>
   <div class="num"><b>1亿</b><span>Tokens</span></div>
   <h3><a href="https://saibodan.com/deals/qiniu-conatus-free" target="_blank" rel="noopener">七牛云 Conatus Free：每日 1 亿 Token 免费模型</a></h3>
@@ -123,7 +137,8 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   <div class="meta"><span class="tag k-chg">在售</span><span>免费额度 · 自动核验</span></div>
   <div class="acts"><a class="btn" href="https://saibodan.com/deals/qiniu-conatus-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.qiniu.com/ai/free-models/conatus-2026" target="_blank" rel="noopener">官方入口</a></div>
 </div>
-<div class="card">
+<div class="card" data-key="星火 X2.6 新用户 10 亿 Tokens 体验额度">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
   <span class="rk">#04</span>
   <div class="num"><b>10亿</b><span>Tokens</span></div>
   <h3><a href="https://saibodan.com/deals/xfyun-free-quota" target="_blank" rel="noopener">星火 X2.6 新用户 10 亿 Tokens 体验额度</a></h3>
@@ -131,7 +146,8 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   <div class="meta"><span class="tag k-chg">在售</span><span>免费额度 · 自动核验</span></div>
   <div class="acts"><a class="btn" href="https://saibodan.com/deals/xfyun-free-quota" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://maas.xfyun.cn/modelSquare/base/2628905721051136" target="_blank" rel="noopener">官方入口</a></div>
 </div>
-<div class="card">
+<div class="card" data-key="超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
   <span class="rk">#05</span>
   <div class="num"><b>1000万</b><span>Tokens</span></div>
   <h3><a href="https://saibodan.com/deals/scnet-maas-new-user-token-offer" target="_blank" rel="noopener">超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包</a></h3>
@@ -140,7 +156,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   <div class="acts"><a class="btn" href="https://saibodan.com/deals/scnet-maas-new-user-token-offer" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.scnet.cn/home/subject/maas/index.html" target="_blank" rel="noopener">官方入口</a></div>
 </div>
 </div>
-<div class="cand"><div><span class="tag">下一顺位</span> &nbsp;<b style="color:#dfe7f3">智谱 AutoClaw 新用户注册领 2 亿 Tokens</b><br><span style="color:#7d8798;font-size:12.5px">台账 summary 里记的页面模型介绍由 GLM-5.3-Flash 更新为 GLM-5.4（注册送 2 亿 tokens、价值 120 …</span></div><div style="color:#5eead4;font-weight:700">2亿</div></div>
+<div class="cand" data-key="智谱 AutoClaw 新用户注册领 2 亿 Tokens"><button class="hidebtn" title="隐藏 7 天">隐藏</button><div><span class="tag">下一顺位</span> &nbsp;<b style="color:#dfe7f3">智谱 AutoClaw 新用户注册领 2 亿 Tokens</b><br><span style="color:#7d8798;font-size:12.5px">台账 summary 里记的页面模型介绍由 GLM-5.3-Flash 更新为 GLM-5.4（注册送 2 亿 tokens、价值 120 …</span></div><div style="color:#5eead4;font-weight:700">2亿</div></div>
 <h2>今日全部变动（30）</h2>
 <div class="railtabs">
   <button class="rtab active" data-f="all">全部 30</button>
@@ -150,182 +166,182 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 </div>
 <div class="railwrap"><button class="arrow l" data-dir="-1">‹</button>
 <div class="rail" id="mainrail">
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="智谱 GLM Coding Plan">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/zhipu-coding-plan" target="_blank" rel="noopener">智谱 GLM Coding Plan</a></h4>
   <p>新增 GLM-5.4 支持：概览页今日写「所有套餐均支持 GLM-5.4、GLM-5.3、GLM-5.3-Flash」并列出 GLM-5.4…</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/zhipu-coding-plan" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://docs.bigmodel.cn/cn/coding-plan/overview" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="智谱 Flash 系列免费模型与 Batch 折扣">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/zhipu-free-models" target="_blank" rel="noopener">智谱 Flash 系列免费模型与 Batch 折扣</a></h4>
   <p>免费清单变动：GLM-4.5-Flash 从免费清单消失（定价页已不列出）、GLM-4V-Flash 重新标免费、GLM-Z1-Flash …</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/zhipu-free-models" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://bigmodel.cn/console/modelcenter/square" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="硅基流动 免费模型与分时段价格">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/siliconflow-free-models" target="_blank" rel="noopener">硅基流动 免费模型与分时段价格</a></h4>
   <p>台账 value 由「14 个免费模型」更正为 15 个并把 SenseVoiceSmall 列入清单（今日价目页 15 个均标「免费」，与…</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/siliconflow-free-models" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://cloud.siliconflow.cn/models" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="腾讯云 AI 套餐与免费试用活动">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/tencent-cloud-act" target="_blank" rel="noopener">腾讯云 AI 套餐与免费试用活动</a></h4>
   <p>热门活动主卡 endTime 由 2026-11-30 23:59:59 更新为 2026-12-31 23:59:59</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/tencent-cloud-act" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://cloud.tencent.com/act" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="OpenCode Go 低价订阅">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/opencode-go" target="_blank" rel="noopener">OpenCode Go 低价订阅</a></h4>
   <p>Go 页模型清单由 32 个（View all 32 models）降为 31 个（View all 31 models），HungerG …</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/opencode-go" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://opencode.ai/go" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="学生 12 个月 Google AI Pro 免费试用（美国）+ AI Pro＋YouTube Premium 学生套装">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/google-student-ai-pro" target="_blank" rel="noopener">学生 12 个月 Google AI Pro 免费试用（美国）+ AI Pro＋YouTube Premium 学生套装</a></h4>
   <p>原「美国以外学生 12 个月 AI Plus（400 GB）」→ 现仅列「美国学生 12 个月 AI Pro 免费试用 + AI Pro＋Y…</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/google-student-ai-pro" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://one.google.com/ai-student" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="GitHub Copilot 免费档">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/github-copilot-free" target="_blank" rel="noopener">GitHub Copilot 免费档</a></h4>
   <p>删掉「模型由系统自动选择」这句无原文依据的表述，改为页面列出的具体模型与额度</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/github-copilot-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://github.com/settings/copilot" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="阿里云 AI 用量加速计划（百炼达量返券）">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/aliyun-usage-acceleration" target="_blank" rel="noopener">阿里云 AI 用量加速计划（百炼达量返券）</a></h4>
   <p>本期活动时间由 2026-09-01 至 2026-11-30 更新为 2026-12-01 至 2027-03-31</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/aliyun-usage-acceleration" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.aliyun.com/benefit/client/maas" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="Grok Build 免费档（原 Cursor）">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/cursor-hobby-free" target="_blank" rel="noopener">Grok Build 免费档（原 Cursor）</a></h4>
   <p>Cursor 定价页整体切换为 Grok Build：cursor.com/pricing 跳转 grok.com/pricing，免费档 …</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/cursor-hobby-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://grok.com/pricing" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="微信小程序成长计划 AI 资源包">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/cloudbase-miniapp-ai-plan" target="_blank" rel="noopener">微信小程序成长计划 AI 资源包</a></h4>
   <p>新增下线通知：hy3 将于 2026-12-30 0 点下线并自动切至 hy4-flash；生图模型 12-01 下线已生效（接替模型需手动…</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/cloudbase-miniapp-ai-plan" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://tcb.cloud.tencent.com/" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="阿里云秒悟（Meoo）新注册积分与每日登录积分">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/aliyun-meoo-free-credits" target="_blank" rel="noopener">阿里云秒悟（Meoo）新注册积分与每日登录积分</a></h4>
   <p>每日登录赠送由 2,000 积分改为 500 积分起，注册赠送改为 5,000 积分起</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/aliyun-meoo-free-credits" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.aliyun.com/benefit/scene/meoo" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="ElevenLabs Creator 首月 5 折（$11/月）">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/elevenlabs" target="_blank" rel="noopener">ElevenLabs Creator 首月 5 折（$11/月）</a></h4>
   <p>把「截止日看不到」改为今日可见的横幅原文（$1 首月、Ends December 1 的 Black Friday 横幅），价格与额度不变</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/elevenlabs" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://elevenlabs.io/sign-up" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/scnet-maas-new-user-token-offer" target="_blank" rel="noopener">超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包</a></h4>
   <p>新客首单 0.1 元秒杀截止日由 11-30 延至 12-15</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/scnet-maas-new-user-token-offer" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.scnet.cn/home/subject/maas/index.html" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="fal Seedance 2.5：新账号免费领 5 条视频（登录 2 条 + 绑卡核验 3 条）">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/fal-flux-3-max-free-weekend" target="_blank" rel="noopener">fal Seedance 2.5：新账号免费领 5 条视频（登录 2 条 + 绑卡核验 3 条）</a></h4>
   <p>免费口径由「7 天内新账号 2+3=5 条免费视频」改为「订阅后最多 250 条免费视频」</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/fal-flux-3-max-free-weekend" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://fal.ai/flux-3-max" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="智谱 AutoClaw 新用户注册领 2 亿 Tokens">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/zhipu-autoclaw" target="_blank" rel="noopener">智谱 AutoClaw 新用户注册领 2 亿 Tokens</a></h4>
   <p>台账 summary 里记的页面模型介绍由 GLM-5.3-Flash 更新为 GLM-5.4（注册送 2 亿 tokens、价值 120 …</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/zhipu-autoclaw" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://autoclaw.zhipuai.cn/blog/news/M11W2/" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="Powerdrill Bloom 限时 8 折（至 12-05）">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/powerdrill-super-sale-20off" target="_blank" rel="noopener">Powerdrill Bloom 限时 8 折（至 12-05）</a></h4>
   <p>促销横幅截止日：台账 summary 里的 11/21/2026（已过时）改为页面现行 ends 12/5/2026</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/powerdrill-super-sale-20off" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://powerdrill.ai/pricing" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="LibTV 首页限时活动：MAGI-2 首发价与年卡优惠">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/libtv-double11-zero-credit" target="_blank" rel="noopener">LibTV 首页限时活动：MAGI-2 首发价与年卡优惠</a></h4>
   <p>横幅由 MAGI-2 首发改为 SD2.5 Flash 限时低价：月卡 0.24→0.25 元、年卡每秒最低 5 分钱，倒计时改到 2026…</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/libtv-double11-zero-credit" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://libtv.cgref.cn/aibot" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="商汤小浣熊 免费版每日 300 积分（¥0 永久）">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/sensetime-xiaohuanxiong-free-plan" target="_blank" rel="noopener">商汤小浣熊 免费版每日 300 积分（¥0 永久）</a></h4>
   <p>个人升级版今日标 ¥29.9/月起（台账记的双十一 ¥11.11/月起、原价 ¥48 已不在页面）；免费版每日 300 积分不变</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/sensetime-xiaohuanxiong-free-plan" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://xiaohuanxiong.com/pricing" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="华为云码道 个人版每日签到领积分（50/100/150）">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/huawei-codearts-daily-checkin" target="_blank" rel="noopener">华为云码道 个人版每日签到领积分（50/100/150）</a></h4>
   <p>签到积分档位由「100/150/200」更正为页面原文「50/100/150」，并补上活动结束时间与适用用户</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/huawei-codearts-daily-checkin" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="OpenRouter：HeyGen Voice Turbo 限时免费（至 11-30）">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/openrouter-heygen-voice-turbo-free" target="_blank" rel="noopener">OpenRouter：HeyGen Voice Turbo 限时免费（至 11-30）</a></h4>
   <p>免费截止日由「2026-11-30」改为页面未再标注，模型今日仍标 Free</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/openrouter-heygen-voice-turbo-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://openrouter.ai/heygen/heygen-voice-1-turbo:free" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="百度秒哒免费版：每日登录送 100 秒点（每月最多 700）">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/miaoda-free-daily-credits" target="_blank" rel="noopener">百度秒哒免费版：每日登录送 100 秒点（每月最多 700）</a></h4>
   <p>新增「新用户注册 300 秒点、首次登录 App 300 秒点」与「免费秒点 15 天有效」；每日登录 100 秒点与每月 700 上限不变</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/miaoda-free-daily-credits" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.miaoda.cn/" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="changed">
-  <div class="rc-top"><span class="tag k-chg">调整</span></div>
+<article class="railcard" data-kind="changed" data-key="PixVerse 黑五四模型优惠：Nano Banana 不限量、MiniMax H3 免费（至 12-07）">
+  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/pixverse-black-friday-4models" target="_blank" rel="noopener">PixVerse 黑五四模型优惠：Nano Banana 不限量、MiniMax H3 免费（至 12-07）</a></h4>
   <p>四模型优惠截止日由「均截至 2026-11-30」→ 会员模型特惠 2026-11-15～2026-12-07（PST）；四项特惠本身与活动…</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/pixverse-black-friday-4models" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://pixverse.ai/" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="ended">
-  <div class="rc-top"><span class="tag k-end">结束</span></div>
+<article class="railcard" data-kind="ended" data-key="ZCode Weekend Plan（额度待核验）">
+  <div class="rc-top"><span class="tag k-end">结束</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/zai-weekend-plan" target="_blank" rel="noopener">ZCode Weekend Plan（额度待核验）</a></h4>
   <p>ZCode Weekend Plan：机制官方存在，网传赠 3 亿 tokens 无官方出处，待登录核验</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/zai-weekend-plan" target="_blank" rel="noopener">站内详情</a></div>
 </article>
-<article class="railcard" data-kind="ended">
-  <div class="rc-top"><span class="tag k-end">结束</span></div>
+<article class="railcard" data-kind="ended" data-key="Builders Week 免费周末：GLM 5.3 Flash 全账号免费">
+  <div class="rc-top"><span class="tag k-end">结束</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/bolt-builders-week" target="_blank" rel="noopener">Builders Week 免费周末：GLM 5.3 Flash 全账号免费</a></h4>
   <p>Bolt 免费周末：10-18 23:59 PT 前 GLM 5.3 Flash 全账号免费</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/bolt-builders-week" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://bolt.new/builders-week" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="ended">
-  <div class="rc-top"><span class="tag k-end">结束</span></div>
+<article class="railcard" data-kind="ended" data-key="Fireworks：Muse Glimmer 30B 的 SFT 训练免费至 11-30">
+  <div class="rc-top"><span class="tag k-end">结束</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/fireworks-muse-glimmer-sft-free" target="_blank" rel="noopener">Fireworks：Muse Glimmer 30B 的 SFT 训练免费至 11-30</a></h4>
   <p>Fireworks 免费练 Muse Glimmer 30B 的 SFT / DPO / RL 至 11-30，无需信用卡，推理另计费</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/fireworks-muse-glimmer-sft-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://fireworks.ai/blog/train-muse-glimmer-for-free" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="ended">
-  <div class="rc-top"><span class="tag k-end">结束</span></div>
+<article class="railcard" data-kind="ended" data-key="Gemini 4 Argon 首发五折：输入 $2、输出 $10 每百万 token（至 11-30）">
+  <div class="rc-top"><span class="tag k-end">结束</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/gemini-4-argon-launch-price" target="_blank" rel="noopener">Gemini 4 Argon 首发五折：输入 $2、输出 $10 每百万 token（至 11-30）</a></h4>
   <p>Gemini 4 Argon 首发五折：输入 $2、输出 $10 每百万 token，优惠到 11-30</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/gemini-4-argon-launch-price" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="ended">
-  <div class="rc-top"><span class="tag k-end">结束</span></div>
+<article class="railcard" data-kind="ended" data-key="智谱 ZCode 邀请好友得 Token Boost（10-12 至 11-13）">
+  <div class="rc-top"><span class="tag k-end">结束</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/zcode-referral-token-boost" target="_blank" rel="noopener">智谱 ZCode 邀请好友得 Token Boost（10-12 至 11-13）</a></h4>
   <p>ZCode 邀请好友活动 10-12 至 11-13：每次成功邀请得 Token Boost，新用户解锁 welcome gift</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/zcode-referral-token-boost" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://x.com/zcode_ai" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="ended">
-  <div class="rc-top"><span class="tag k-end">结束</span></div>
+<article class="railcard" data-kind="ended" data-key="Cursor 企业版客户免费拿 Kilo Enterprise（剩余合约期，最长 12 个月）">
+  <div class="rc-top"><span class="tag k-end">结束</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/kilo-cursor-exodus-enterprise-free" target="_blank" rel="noopener">Cursor 企业版客户免费拿 Kilo Enterprise（剩余合约期，最长 12 个月）</a></h4>
   <p>Cursor 企业版客户可申请 Kilo Enterprise 免费：席位 1:1、最长 12 个月，AI 用量另计（申请截止 11-30）</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/kilo-cursor-exodus-enterprise-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://kilo.ai/cursor-exodus" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="ended">
-  <div class="rc-top"><span class="tag k-end">结束</span></div>
+<article class="railcard" data-kind="ended" data-key="OpenRouter：混元 Hy4 Flash 上线限时五折（至 11-30）">
+  <div class="rc-top"><span class="tag k-end">结束</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/openrouter-heygen-voice-turbo-free" target="_blank" rel="noopener">OpenRouter：混元 Hy4 Flash 上线限时五折（至 11-30）</a></h4>
   <p>混元 Hy4 Flash 在 OpenRouter 限时五折至 11-30：输入 $0.035、输出 $0.14（每百万 tokens）</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/openrouter-heygen-voice-turbo-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://openrouter.ai/heygen/heygen-voice-1-turbo:free" target="_blank" rel="noopener">官方入口</a></div>
 </article>
-<article class="railcard" data-kind="ended">
-  <div class="rc-top"><span class="tag k-end">结束</span></div>
+<article class="railcard" data-kind="ended" data-key="Gemini 4 Carbon 首发价：输入 $2 / 输出 $10 每百万 token（12-01 起翻倍）">
+  <div class="rc-top"><span class="tag k-end">结束</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://saibodan.com/deals/gemini-4-carbon-launch-price" target="_blank" rel="noopener">Gemini 4 Carbon 首发价：输入 $2 / 输出 $10 每百万 token（12-01 起翻倍）</a></h4>
   <p>Gemini 4 Carbon 首发价：输入 $2、输出 $10 每百万 token，12-01 起翻倍至 $4/$20，Free 层不可用</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/gemini-4-carbon-launch-price" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">官方入口</a></div>
@@ -340,80 +356,80 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   </div>
 <h3>OpenRouter 零价模型（13，按上下文排）</h3>
 <div class="railwrap"><button class="arrow l" data-dir="-1">‹</button><div class="rail" id="orrail">
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:particle-ai/particle-1:free">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/particle-ai/particle-1:free" target="_blank" rel="noopener">Particle AI: Particle-1 (free)</a></h4>
   <p>particle-ai/particle-1:free · 上下文 1M</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/particle-ai/particle-1:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
 </article>
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:google/lyria-3-pro-preview">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/google/lyria-3-pro-preview" target="_blank" rel="noopener">Google: Lyria 3 Pro Preview</a></h4>
   <p>google/lyria-3-pro-preview · 上下文 1M</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/google/lyria-3-pro-preview" target="_blank" rel="noopener">去 OpenRouter</a></div>
 </article>
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:google/lyria-3-clip-preview">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/google/lyria-3-clip-preview" target="_blank" rel="noopener">Google: Lyria 3 Clip Preview</a></h4>
   <p>google/lyria-3-clip-preview · 上下文 1M</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/google/lyria-3-clip-preview" target="_blank" rel="noopener">去 OpenRouter</a></div>
 </article>
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:baidu/ernie-5.5-flash-preview:free">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/baidu/ernie-5.5-flash-preview:free" target="_blank" rel="noopener">Baidu: ERNIE-5.5-Flash-Preview (free)</a></h4>
   <p>baidu/ernie-5.5-flash-preview:free · 上下文 1M</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/baidu/ernie-5.5-flash-preview:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
 </article>
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:nvidia/nemotron-3.5-super-vl:free">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free" target="_blank" rel="noopener">NVIDIA: Nemotron 3.5 Super VL (free)</a></h4>
   <p>nvidia/nemotron-3.5-super-vl:free · 上下文 1M</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/nvidia/nemotron-3.5-super-vl:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
 </article>
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:nvidia/nemotron-3.5-lightning:free">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/nvidia/nemotron-3.5-lightning:free" target="_blank" rel="noopener">NVIDIA: Nemotron 3.5 Lightning (free)</a></h4>
   <p>nvidia/nemotron-3.5-lightning:free · 上下文 1M</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/nvidia/nemotron-3.5-lightning:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
 </article>
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:nvidia/nemotron-3-ultra-550b-a55b:free">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free" target="_blank" rel="noopener">NVIDIA: Nemotron 3 Ultra (free)</a></h4>
   <p>nvidia/nemotron-3-ultra-550b-a55b:free · 上下文 1M</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
 </article>
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:liquid/lfm-3-1.7b:free">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/liquid/lfm-3-1.7b:free" target="_blank" rel="noopener">LiquidAI: LFM3-1.7B (free)</a></h4>
   <p>liquid/lfm-3-1.7b:free · 上下文 262K</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/liquid/lfm-3-1.7b:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
 </article>
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:recursive/flint-v1.0:free">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/recursive/flint-v1.0:free" target="_blank" rel="noopener">Recursive: Flint (free)</a></h4>
   <p>recursive/flint-v1.0:free · 上下文 262K</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/recursive/flint-v1.0:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
 </article>
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:google/gemma-4-26b-a4b-it:free">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/google/gemma-4-26b-a4b-it:free" target="_blank" rel="noopener">Google: Gemma 4 26B A4B  (free)</a></h4>
   <p>google/gemma-4-26b-a4b-it:free · 上下文 262K</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/google/gemma-4-26b-a4b-it:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
 </article>
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:google/gemma-4-31b-it:free">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/google/gemma-4-31b-it:free" target="_blank" rel="noopener">Google: Gemma 4 31B (free)</a></h4>
   <p>google/gemma-4-31b-it:free · 上下文 262K</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/google/gemma-4-31b-it:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
 </article>
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free" target="_blank" rel="noopener">NVIDIA: Nemotron 3 Nano Omni (free)</a></h4>
   <p>nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free · 上下文 256K</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free" target="_blank" rel="noopener">去 OpenRouter</a></div>
 </article>
-<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+<article class="railcard" data-key="or:openrouter/free">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="https://openrouter.ai/openrouter/free" target="_blank" rel="noopener">Free Models Router</a></h4>
   <p>openrouter/free · 上下文 200K</p>
   <div class="rc-acts"><a class="btn" href="https://openrouter.ai/openrouter/free" target="_blank" rel="noopener">去 OpenRouter</a></div>
@@ -468,6 +484,41 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 </div>
 <div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 每条均附官方链接 · <a href="./index.html">往期</a> · 仓库 <a href="https://github.com/John138168/egg-bao">egg-bao</a></div>
 <script>
+// ---- 隐藏 7 天 ----
+(function(){
+  const KEY='eggbao:hidden:v1', TTL=7*24*3600*1000;
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
+  const save=m=>{try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}};
+  let H=load();
+  let dirty=false;
+  Object.keys(H).forEach(k=>{ if(!(H[k]>Date.now())){ delete H[k]; dirty=true; } });
+  if(dirty) save(H);
+
+  const apply=()=>{
+    let n=0;
+    document.querySelectorAll('[data-key]').forEach(el=>{
+      const hid=H[el.dataset.key]&&H[el.dataset.key]>Date.now();
+      el.style.display=hid?'none':'';
+      if(hid)n++;
+    });
+    const bar=document.getElementById('hiddenbar');
+    if(bar){ bar.style.display=n?'flex':'none'; const c=bar.querySelector('.cnt'); if(c)c.textContent=n; }
+  };
+  apply();
+
+  document.querySelectorAll('.hidebtn').forEach(b=>{
+    b.addEventListener('click',ev=>{
+      ev.preventDefault(); ev.stopPropagation();
+      const el=b.closest('[data-key]'); if(!el) return;
+      H[el.dataset.key]=Date.now()+TTL; save(H);
+      el.classList.add('hidden-anim');
+      setTimeout(apply,190);
+    });
+  });
+  const r=document.getElementById('restoreall');
+  if(r) r.addEventListener('click',()=>{ H={}; save(H); apply(); });
+})();
+
 document.querySelectorAll('.railwrap').forEach(w=>{
   const rail=w.querySelector('.rail');
   w.querySelectorAll('.arrow').forEach(b=>b.addEventListener('click',()=>{

@@ -138,7 +138,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .card h3{margin:0;font-size:17px;line-height:1.4;padding-left:56px;padding-right:110px}
 .card h3 a{color:inherit;text-decoration:none}
 .card h3 a:hover{color:#5eead4;text-decoration:underline}
-.card .num{position:absolute;top:12px;right:18px;text-align:right}
+.card .num{position:absolute;top:44px;right:18px;text-align:right}
 .card .num b{display:block;font-size:26px;line-height:1;color:#5eead4;letter-spacing:-.5px}
 .card .num span{font-size:10px;color:#6b7787;letter-spacing:.1em}
 .card p{margin:0;color:#9aa6ba;font-size:13.5px}
@@ -151,7 +151,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .btn{font-size:12.5px;padding:6px 11px;border-radius:8px;background:#1b2a33;color:#8ee9d8;text-decoration:none;border:1px solid #24404a}
 .btn.ghost{background:transparent;color:#93a1b5;border-color:#26303f}
 .btn:hover{filter:brightness(1.25)}
-.cand{background:#10151d;border:1px dashed #2a3444;border-radius:12px;padding:13px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:#9aa6ba}
+.cand{background:#10151d;border:1px dashed #2a3444;border-radius:12px;padding:13px 76px 13px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:#9aa6ba}
 .list{display:flex;flex-direction:column;gap:0}
 .row{display:flex;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid #161d28}
 .row .t{flex:1;min-width:0}
@@ -177,6 +177,16 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .keyitem i.ok{color:#5eead4}
 .keyitem i.err{color:#e08a8a}
 .tag.ok{background:#0f1f1b;color:#5eead4;border-color:#1f4a3f}
+.card,.cand{position:relative}
+.hidebtn{position:absolute;top:10px;right:10px;z-index:3;border:1px solid #243040;background:#0d1219cc;color:#5b6675;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:.6;transition:all .18s;line-height:1.5}
+.hidebtn:hover{color:#e08a8a;border-color:#4a2a2a;opacity:1;background:#1a1214}
+.hidebtn.static{position:static;margin-left:auto;opacity:.45;flex:0 0 auto}
+.railcard .rc-top{display:flex;align-items:center;gap:8px}
+.hiddenbar{display:none;align-items:center;gap:12px;margin:-6px 0 18px;padding:9px 14px;border:1px dashed #2a3444;border-radius:10px;color:#7d8798;font-size:12.5px}
+.hiddenbar b{color:#dfe7f3}
+.hiddenbar button{border:1px solid #2a3444;background:#11161f;color:#8ee9d8;font-size:12px;padding:3px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
+.hiddenbar button:hover{border-color:#2a4a52}
+.railcard.hidden-anim,.card.hidden-anim,.cand.hidden-anim{opacity:0;transform:scale(.97);transition:opacity .2s,transform .2s}
 .railtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .rtab{background:#11161f;border:1px solid #1d2534;color:#8b96ab;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
 .rtab:hover{color:#c7d2e4}
@@ -209,7 +219,8 @@ const head = (title) => `<!doctype html><html lang="zh-CN"><head><meta charset="
 
 const cardHtml = (it, i) => {
   const q = quotaLabel(it);
-  return `<div class="card${i === 0 ? ' first' : ''}">
+  return `<div class="card${i === 0 ? ' first' : ''}" data-key="${esc(it.title)}">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
   <span class="rk">#${String(i + 1).padStart(2, '0')}</span>
   <div class="num"><b>${esc(q.big)}</b><span>${esc(q.sub)}</span></div>
   <h3>${it.deal ? `<a href="${esc(it.deal)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h3>
@@ -238,13 +249,15 @@ page.push(`<div class="stats">
 <div class="stat"><div class="k">净流入</div><div class="v ${net >= 0 ? 'up' : 'down'}">${net >= 0 ? '+' : ''}${net}</div></div>
 </div>`);
 
+page.push(`<div class="hiddenbar" id="hiddenbar"><span>已隐藏 <b class="cnt">0</b> 条，7 天内不再出现</span><button id="restoreall">全部恢复</button></div>`);
+
 page.push('<h2>今日 TOP 5 · 按额度量级</h2><div class="cards">');
 top5.forEach((it, i) => page.push(cardHtml(it, i)));
 page.push('</div>');
 
 if (next) {
   const q = quotaLabel(next);
-  page.push(`<div class="cand"><div><span class="tag">下一顺位</span> &nbsp;<b style="color:#dfe7f3">${esc(next.title)}</b><br><span style="color:#7d8798;font-size:12.5px">${esc(trim(next.detail, 70))}</span></div><div style="color:#5eead4;font-weight:700">${esc(q.big)}</div></div>`);
+  page.push(`<div class="cand" data-key="${esc(next.title)}"><button class="hidebtn" title="隐藏 7 天">隐藏</button><div><span class="tag">下一顺位</span> &nbsp;<b style="color:#dfe7f3">${esc(next.title)}</b><br><span style="color:#7d8798;font-size:12.5px">${esc(trim(next.detail, 70))}</span></div><div style="color:#5eead4;font-weight:700">${esc(q.big)}</div></div>`);
 }
 
 // 全部变动：横向滚动的卡片带 + 类型筛选
@@ -259,8 +272,8 @@ page.push(`<div class="railtabs">
 page.push(`<div class="railwrap"><button class="arrow l" data-dir="-1">‹</button>
 <div class="rail" id="mainrail">`);
 all.forEach(it => {
-  page.push(`<article class="railcard" data-kind="${it.kind}">
-  <div class="rc-top"><span class="tag ${it.cls}">${esc(it.kindName)}</span></div>
+  page.push(`<article class="railcard" data-kind="${it.kind}" data-key="${esc(it.title)}">
+  <div class="rc-top"><span class="tag ${it.cls}">${esc(it.kindName)}</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4>${it.deal ? `<a href="${esc(it.deal)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h4>
   <p>${esc(trim(it.detail, 90))}</p>
   <div class="rc-acts">${linkBtns(it)}</div>
@@ -289,8 +302,8 @@ if (SRC) {
     page.push(`<h3>OpenRouter 零价模型（${or.free.length}，按上下文排）</h3>`);
     page.push(`<div class="railwrap"><button class="arrow l" data-dir="-1">‹</button><div class="rail" id="orrail">`);
     or.free.forEach(m => {
-      page.push(`<article class="railcard">
-  <div class="rc-top"><span class="tag ok">零价</span></div>
+      page.push(`<article class="railcard" data-key="or:${esc(m.id)}">
+  <div class="rc-top"><span class="tag ok">零价</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.name)}</a></h4>
   <p>${esc(m.id)}${m.ctx ? ` · 上下文 ${fmtCtx(m.ctx)}` : ''}</p>
   <div class="rc-acts"><a class="btn" href="${esc(m.link)}" target="_blank" rel="noopener">去 OpenRouter</a></div>
@@ -340,6 +353,41 @@ page.push(`<h2>信息来源</h2><div class="src">
 
 page.push(`<div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 每条均附官方链接 · <a href="./index.html">往期</a> · 仓库 <a href="https://github.com/John138168/egg-bao">egg-bao</a></div>`);
 const SCRIPT = `<script>
+// ---- 隐藏 7 天 ----
+(function(){
+  const KEY='eggbao:hidden:v1', TTL=7*24*3600*1000;
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
+  const save=m=>{try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}};
+  let H=load();
+  let dirty=false;
+  Object.keys(H).forEach(k=>{ if(!(H[k]>Date.now())){ delete H[k]; dirty=true; } });
+  if(dirty) save(H);
+
+  const apply=()=>{
+    let n=0;
+    document.querySelectorAll('[data-key]').forEach(el=>{
+      const hid=H[el.dataset.key]&&H[el.dataset.key]>Date.now();
+      el.style.display=hid?'none':'';
+      if(hid)n++;
+    });
+    const bar=document.getElementById('hiddenbar');
+    if(bar){ bar.style.display=n?'flex':'none'; const c=bar.querySelector('.cnt'); if(c)c.textContent=n; }
+  };
+  apply();
+
+  document.querySelectorAll('.hidebtn').forEach(b=>{
+    b.addEventListener('click',ev=>{
+      ev.preventDefault(); ev.stopPropagation();
+      const el=b.closest('[data-key]'); if(!el) return;
+      H[el.dataset.key]=Date.now()+TTL; save(H);
+      el.classList.add('hidden-anim');
+      setTimeout(apply,190);
+    });
+  });
+  const r=document.getElementById('restoreall');
+  if(r) r.addEventListener('click',()=>{ H={}; save(H); apply(); });
+})();
+
 document.querySelectorAll('.railwrap').forEach(w=>{
   const rail=w.querySelector('.rail');
   w.querySelectorAll('.arrow').forEach(b=>b.addEventListener('click',()=>{
