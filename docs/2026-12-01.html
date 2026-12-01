@@ -69,6 +69,16 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .keyitem i.ok{color:#5eead4}
 .keyitem i.err{color:#e08a8a}
 .keyitem i.quota{color:#8ee9d8;font-size:12.5px;font-weight:600}
+/* 榜单外：左右滑动 */
+.exwrap{position:relative;margin:0 -6px}
+.exarrows{position:absolute;top:-42px;right:4px;display:flex;gap:6px;z-index:3}
+.exarr{width:30px;height:30px;border-radius:50%;border:1px solid #2a3444;background:#11161f;color:#8b96ab;font-size:18px;line-height:1;cursor:pointer}
+.exarr:hover{color:#5eead4;border-color:#2a4a52;background:#132029}
+.exrail{display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:2px 6px 14px}
+.exrail::-webkit-scrollbar{height:8px}
+.exrail::-webkit-scrollbar-track{background:#0f1520;border-radius:4px}
+.exrail::-webkit-scrollbar-thumb{background:#243040;border-radius:4px}
+.exrail .keyitem{flex:0 0 264px;scroll-snap-align:start;min-height:118px}
 .tag.ok{background:#0f1f1b;color:#5eead4;border-color:#1f4a3f}
 .card,.cand{position:relative}
 .hidebtn{position:absolute;top:10px;right:10px;z-index:3;border:1px solid #243040;background:#0d1219cc;color:#5b6675;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:.6;transition:all .18s;line-height:1.5}
@@ -131,7 +141,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 @media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card.first{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}.cf{padding:0}.cf-stage{height:300px}.cf-card{width:84vw;margin-left:-42vw;height:auto;min-height:270px}.cf-arrow{display:none}}
 </style></head><body><div class="wrap">
 <div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
-<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-01 · 抓取 2026-12-01 19:10 (UTC+8)</div></div>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-01 · 抓取 2026-12-02 00:00 (UTC+8)</div></div>
 <div class="verdict">今天免费额度<b>净流出 -8</b>：0 条新增、8 条结束，另有 21 条口径变动。</div>
 <div class="stats">
 <div class="stat"><div class="k">今日变动</div><div class="v">29</div></div>
@@ -419,7 +429,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 </div>
 <h2>榜单外 · 常驻免费额度（16）</h2>
 <p class="hint">赛博鸡蛋没覆盖到的官方源，长期有效那种。额度以官网为准，核验日期 2026-12-01。</p>
-<div class="keygrid">
+<div class="exwrap"><div class="exarrows"><button class="exarr" data-dir="-1" aria-label="向左">‹</button><button class="exarr" data-dir="1" aria-label="向右">›</button></div><div class="exrail" id="exrail">
 <a class="keyitem" href="https://console.mistral.ai/" target="_blank" rel="noopener">
   <b>Mistral La Plateforme</b>
   <i class="quota">免费实验层 + 官方额度活动</i>
@@ -500,7 +510,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   <i class="quota">注册送额度</i>
   <i>开源模型托管，送完转按量 · 要注册</i>
 </a>
-</div>
+</div></div>
 <h2>官方入口 · 注册就送额度</h2>
 <p class="hint">榜单里的额度都是从这些官方站领的。直接点进去注册，不用等我这边。</p>
 <div class="keygrid">
@@ -641,6 +651,15 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 
   const go=d=>{ const n=vis().length; if(!n) return; active=(active+d+n)%n; layout(); };
   cf.querySelectorAll('.cf-arrow').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); go(Number(b.dataset.dir)); }));
+
+  // 榜单外：左右滑动
+  const ex=document.getElementById('exrail');
+  if(ex){
+    document.querySelectorAll('.exarr').forEach(b=>b.addEventListener('click',e=>{
+      e.preventDefault();
+      ex.scrollBy({left:Number(b.dataset.dir)*(ex.clientWidth*0.8),behavior:'smooth'});
+    }));
+  }
 
   // 点侧边卡翻到那张
   cards.forEach(c=>c.addEventListener('click',e=>{

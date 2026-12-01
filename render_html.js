@@ -170,6 +170,16 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .keyitem i.ok{color:#5eead4}
 .keyitem i.err{color:#e08a8a}
 .keyitem i.quota{color:#8ee9d8;font-size:12.5px;font-weight:600}
+/* 榜单外：左右滑动 */
+.exwrap{position:relative;margin:0 -6px}
+.exarrows{position:absolute;top:-42px;right:4px;display:flex;gap:6px;z-index:3}
+.exarr{width:30px;height:30px;border-radius:50%;border:1px solid #2a3444;background:#11161f;color:#8b96ab;font-size:18px;line-height:1;cursor:pointer}
+.exarr:hover{color:#5eead4;border-color:#2a4a52;background:#132029}
+.exrail{display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:2px 6px 14px}
+.exrail::-webkit-scrollbar{height:8px}
+.exrail::-webkit-scrollbar-track{background:#0f1520;border-radius:4px}
+.exrail::-webkit-scrollbar-thumb{background:#243040;border-radius:4px}
+.exrail .keyitem{flex:0 0 264px;scroll-snap-align:start;min-height:118px}
 .tag.ok{background:#0f1f1b;color:#5eead4;border-color:#1f4a3f}
 .card,.cand{position:relative}
 .hidebtn{position:absolute;top:10px;right:10px;z-index:3;border:1px solid #243040;background:#0d1219cc;color:#5b6675;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:.6;transition:all .18s;line-height:1.5}
@@ -315,7 +325,7 @@ try { EXTRAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'extras.json'), '
 if (EXTRAS && EXTRAS.items && EXTRAS.items.length) {
   page.push(`<h2>榜单外 · 常驻免费额度（${EXTRAS.items.length}）</h2>`);
   page.push(`<p class="hint">赛博鸡蛋没覆盖到的官方源，长期有效那种。额度以官网为准，核验日期 ${esc(EXTRAS.checked || '')}。</p>`);
-  page.push(`<div class="keygrid">`);
+  page.push(`<div class="exwrap"><div class="exarrows"><button class="exarr" data-dir="-1" aria-label="向左">‹</button><button class="exarr" data-dir="1" aria-label="向右">›</button></div><div class="exrail" id="exrail">`);
   EXTRAS.items.forEach(it => {
     page.push(`<a class="keyitem" href="${esc(it.link)}" target="_blank" rel="noopener">
   <b>${esc(it.name)}</b>
@@ -323,7 +333,7 @@ if (EXTRAS && EXTRAS.items && EXTRAS.items.length) {
   <i>${esc(it.note || '')}${it.needKey ? ' · 要注册' : ' · 免注册'}</i>
 </a>`);
   });
-  page.push(`</div>`);
+  page.push(`</div></div>`);
 }
 
 // ===== 近 7 期趋势（不足 2 天就不显示） =====
@@ -500,6 +510,15 @@ const SCRIPT = `<script>
 
   const go=d=>{ const n=vis().length; if(!n) return; active=(active+d+n)%n; layout(); };
   cf.querySelectorAll('.cf-arrow').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); go(Number(b.dataset.dir)); }));
+
+  // 榜单外：左右滑动
+  const ex=document.getElementById('exrail');
+  if(ex){
+    document.querySelectorAll('.exarr').forEach(b=>b.addEventListener('click',e=>{
+      e.preventDefault();
+      ex.scrollBy({left:Number(b.dataset.dir)*(ex.clientWidth*0.8),behavior:'smooth'});
+    }));
+  }
 
   // 点侧边卡翻到那张
   cards.forEach(c=>c.addEventListener('click',e=>{
