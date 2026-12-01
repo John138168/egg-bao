@@ -164,7 +164,28 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .src a{color:#8ee9d8;text-decoration:none;display:block;line-height:1.9}
 .foot{margin-top:44px;color:#5b6675;font-size:12.5px;border-top:1px solid #161d28;padding-top:16px}
 .foot a{color:#7d8798}
-@media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card:first-child{grid-column:auto}.src{grid-template-columns:1fr}}
+.railtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.rtab{background:#11161f;border:1px solid #1d2534;color:#8b96ab;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.rtab:hover{color:#c7d2e4}
+.rtab.active{background:#1b2a33;color:#5eead4;border-color:#2a4a52}
+.railwrap{position:relative;margin:0 -6px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 6px 16px;scroll-behavior:smooth}
+.rail::-webkit-scrollbar{height:8px}
+.rail::-webkit-scrollbar-track{background:#0f1520;border-radius:4px}
+.rail::-webkit-scrollbar-thumb{background:#243040;border-radius:4px}
+.railcard{flex:0 0 300px;scroll-snap-align:start;background:linear-gradient(180deg,#141a24,#10151d);border:1px solid #1e2735;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
+.railcard:hover{border-color:#2a4a52}
+.railcard h4{margin:0;font-size:15px;line-height:1.45}
+.railcard h4 a{color:#dfe7f3;text-decoration:none}
+.railcard h4 a:hover{color:#5eead4;text-decoration:underline}
+.railcard p{margin:0;color:#8b96ab;font-size:12.5px;line-height:1.6}
+.railcard .rc-acts{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.railcard .btn{padding:5px 9px;font-size:12px}
+.railcard.hidden{display:none}
+.arrow{position:absolute;top:calc(50% - 8px);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid #2a3444;background:#0f1520cc;color:#8b96ab;font-size:22px;line-height:1;cursor:pointer;z-index:3;backdrop-filter:blur(4px)}
+.arrow:hover{color:#5eead4;border-color:#2a4a52}
+.arrow.l{left:-16px}.arrow.r{right:-16px}
+@media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card:first-child{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}}
 `;
 
 const head = (title) => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
@@ -187,7 +208,7 @@ const cardHtml = (it, i) => {
 
 const page = [];
 page.push(head(`egg•BAO · ${today}`));
-page.push(`<div class="top"><div><h1>蛋·<span class="accent">报</span></h1>
+page.push(`<div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
 <p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">${today} · 抓取 ${now} (UTC+8)</div></div>`);
 
 const verdict = net > 0
@@ -213,19 +234,26 @@ if (next) {
   page.push(`<div class="cand"><div><span class="tag">下一顺位</span> &nbsp;<b style="color:#dfe7f3">${esc(next.title)}</b><br><span style="color:#7d8798;font-size:12.5px">${esc(trim(next.detail, 70))}</span></div><div style="color:#5eead4;font-weight:700">${esc(q.big)}</div></div>`);
 }
 
-// 全部变动
-const rows = (kind, title) => {
-  const arr = all.filter(x => x.kind === kind);
-  if (!arr.length) return;
-  page.push(`<h2>${title}（${arr.length}）</h2><div class="list">`);
-  arr.forEach(it => {
-    page.push(`<div class="row"><div class="t"><b>${esc(it.title)}</b><i>${esc(trim(it.detail, 110))}</i></div><div class="l">${linkBtns(it)}</div></div>`);
-  });
-  page.push('</div>');
-};
-rows('new', '🆕 新增');
-rows('changed', '🔧 调整');
-rows('ended', '💀 结束');
+// 全部变动：横向滚动的卡片带 + 类型筛选
+const cnt = k => all.filter(x => x.kind === k).length;
+page.push(`<h2>今日全部变动（${all.length}）</h2>`);
+page.push(`<div class="railtabs">
+  <button class="rtab active" data-f="all">全部 ${all.length}</button>
+  <button class="rtab" data-f="new">新增 ${cnt('new')}</button>
+  <button class="rtab" data-f="changed">调整 ${cnt('changed')}</button>
+  <button class="rtab" data-f="ended">结束 ${cnt('ended')}</button>
+</div>`);
+page.push(`<div class="railwrap"><button class="arrow l" data-dir="-1">‹</button>
+<div class="rail" id="mainrail">`);
+all.forEach(it => {
+  page.push(`<article class="railcard" data-kind="${it.kind}">
+  <div class="rc-top"><span class="tag ${it.cls}">${esc(it.kindName)}</span></div>
+  <h4>${it.deal ? `<a href="${esc(it.deal)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h4>
+  <p>${esc(trim(it.detail, 90))}</p>
+  <div class="rc-acts">${linkBtns(it)}</div>
+</article>`);
+});
+page.push(`</div><button class="arrow r" data-dir="1">›</button></div>`);
 
 page.push(`<h2>信息来源</h2><div class="src">
 <div><h4>官方源头（最准）</h4>
@@ -246,6 +274,24 @@ page.push(`<h2>信息来源</h2><div class="src">
 </div>`);
 
 page.push(`<div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 每条均附官方链接 · <a href="./index.html">往期</a> · 仓库 <a href="https://github.com/John138168/egg-bao">egg-bao</a></div>`);
+const SCRIPT = `<script>
+document.querySelectorAll('.railwrap').forEach(w=>{
+  const rail=w.querySelector('.rail');
+  w.querySelectorAll('.arrow').forEach(b=>b.addEventListener('click',()=>{
+    rail.scrollBy({left:Number(b.dataset.dir)*rail.clientWidth*0.8,behavior:'smooth'});
+  }));
+});
+document.querySelectorAll('.rtab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.rtab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');
+  const f=t.dataset.f;
+  document.querySelectorAll('#mainrail .railcard').forEach(c=>{
+    c.classList.toggle('hidden', f!=='all' && c.dataset.kind!==f);
+  });
+  const r=document.getElementById('mainrail'); if(r) r.scrollTo({left:0,behavior:'smooth'});
+}));
+</script>`;
+page.push(SCRIPT);
 page.push('</div></body></html>');
 
 fs.writeFileSync(path.join(OUT, `${today}.html`), page.join('\n'));
@@ -254,7 +300,7 @@ fs.writeFileSync(path.join(OUT, `${today}.html`), page.join('\n'));
 const files = fs.readdirSync(OUT).filter(f => /^\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
 const idx = [];
 idx.push(head('egg•BAO · 今日捡鸡蛋了吗？'));
-idx.push(`<div class="top"><div><h1>蛋·<span class="accent">报</span></h1><p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">最新 ${files[0] ? files[0].replace('.html', '') : today}</div></div>`);
+idx.push(`<div class="top"><div><h1>egg<span class="accent">•BAO</span></h1><p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">最新 ${files[0] ? files[0].replace('.html', '') : today}</div></div>`);
 idx.push(`<div class="verdict">每天扫一遍全网免费的 AI 额度：今天有什么新的、什么缩水了、什么悄悄没了。一个模型一条，每条都带官方链接。</div>`);
 if (files.length) {
   idx.push(`<h2>最新一期</h2><div class="cand"><div><b style="color:#dfe7f3">${files[0].replace('.html', '')}</b><br><span style="color:#7d8798;font-size:12.5px">点右侧进入今日卡片</span></div><a class="btn" href="./${files[0]}">打开 →</a></div>`);
