@@ -21,7 +21,9 @@ h1 .accent{background:linear-gradient(92deg,#5eead4,#a3e635);-webkit-background-
 h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;margin:38px 0 14px;font-weight:600}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{background:linear-gradient(180deg,#141a24,#10151d);border:1px solid #1e2735;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
-.card:first-child{grid-column:1/-1;border-color:#2a3b4d}
+.card.first{grid-column:1/-1;border-color:#2a3b4d}
+.card.pool{display:none}
+[data-key].gone{display:none!important}
 .card .rk{position:absolute;top:14px;left:18px;font:600 11px/1 ui-monospace,monospace;color:#0a0d13;background:#5eead4;padding:5px 8px;border-radius:6px;letter-spacing:.08em}
 .card.first .rk{background:#a3e635}
 .card h3{margin:0;font-size:17px;line-height:1.4;padding-left:56px;padding-right:110px}
@@ -97,10 +99,10 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .arrow{position:absolute;top:calc(50% - 8px);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid #2a3444;background:#0f1520cc;color:#8b96ab;font-size:22px;line-height:1;cursor:pointer;z-index:3;backdrop-filter:blur(4px)}
 .arrow:hover{color:#5eead4;border-color:#2a4a52}
 .arrow.l{left:-16px}.arrow.r{right:-16px}
-@media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card:first-child{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}}
+@media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card.first{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}}
 </style></head><body><div class="wrap">
 <div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
-<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-01 · 抓取 2026-12-01 17:56 (UTC+8)</div></div>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-01 · 抓取 2026-12-01 18:02 (UTC+8)</div></div>
 <div class="verdict">今天免费额度<b>净流出 -8</b>：0 条新增、8 条结束，另有 22 条口径变动。</div>
 <div class="stats">
 <div class="stat"><div class="k">今日变动</div><div class="v">30</div></div>
@@ -110,58 +112,148 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 </div>
 <div class="hiddenbar" id="hiddenbar"><span>已隐藏 <b class="cnt">0</b> 条，7 天内不再出现</span><button id="restoreall">全部恢复</button></div>
 <h2>今日 TOP 5 · 按额度量级</h2><div class="cards">
-<div class="card first" data-key="Today AI：注册领 3 亿 Tokens＋3 个月 Pro，基础版永久免费">
+<div class="card first" data-key="智谱 GLM Coding Plan" data-title="智谱 GLM Coding Plan" data-detail="新增 GLM-5.4 支持：概览页今日写「所有套餐均支持 GLM-5.4、GLM-5.3、GLM-5.3-Flash」并列出 GLM-5.4…" data-quota="免费">
   <button class="hidebtn" title="隐藏 7 天">隐藏</button>
   <span class="rk">#01</span>
-  <div class="num"><b>3亿</b><span>Tokens</span></div>
-  <h3><a href="https://saibodan.com/deals/today-ai-free-pro" target="_blank" rel="noopener">Today AI：注册领 3 亿 Tokens＋3 个月 Pro，基础版永久免费</a></h3>
-  <p>注册即领 3 亿 Tokens＋3 个月 Pro；额度按模型倍率扣，基础版永久免费</p>
-  <div class="meta"><span class="tag k-chg">在售</span><span>免费额度 · 自动核验</span></div>
-  <div class="acts"><a class="btn" href="https://saibodan.com/deals/today-ai-free-pro" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://todayai.cn/" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/zhipu-coding-plan" target="_blank" rel="noopener">智谱 GLM Coding Plan</a></h3>
+  <p>新增 GLM-5.4 支持：概览页今日写「所有套餐均支持 GLM-5.4、GLM-5.3、GLM-5.3-Flash」并列出 GLM-5.4…</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/zhipu-coding-plan" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://docs.bigmodel.cn/cn/coding-plan/overview" target="_blank" rel="noopener">官方入口</a></div>
 </div>
-<div class="card" data-key="智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens">
+<div class="card" data-key="智谱 Flash 系列免费模型与 Batch 折扣" data-title="智谱 Flash 系列免费模型与 Batch 折扣" data-detail="免费清单变动：GLM-4.5-Flash 从免费清单消失（定价页已不列出）、GLM-4V-Flash 重新标免费、GLM-Z1-Flash …" data-quota="免费">
   <button class="hidebtn" title="隐藏 7 天">隐藏</button>
   <span class="rk">#02</span>
-  <div class="num"><b>3亿</b><span>Tokens</span></div>
-  <h3><a href="https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens" target="_blank" rel="noopener">智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens</a></h3>
-  <p>每日3亿tokens</p>
-  <div class="meta"><span class="tag k-chg">在售</span><span>免费额度 · 自动核验</span></div>
-  <div class="acts"><a class="btn" href="https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://x.com/zcode_ai" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/zhipu-free-models" target="_blank" rel="noopener">智谱 Flash 系列免费模型与 Batch 折扣</a></h3>
+  <p>免费清单变动：GLM-4.5-Flash 从免费清单消失（定价页已不列出）、GLM-4V-Flash 重新标免费、GLM-Z1-Flash …</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/zhipu-free-models" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://bigmodel.cn/console/modelcenter/square" target="_blank" rel="noopener">官方入口</a></div>
 </div>
-<div class="card" data-key="七牛云 Conatus Free：每日 1 亿 Token 免费模型">
+<div class="card" data-key="硅基流动 免费模型与分时段价格" data-title="硅基流动 免费模型与分时段价格" data-detail="台账 value 由「14 个免费模型」更正为 15 个并把 SenseVoiceSmall 列入清单（今日价目页 15 个均标「免费」，与…" data-quota="免费">
   <button class="hidebtn" title="隐藏 7 天">隐藏</button>
   <span class="rk">#03</span>
-  <div class="num"><b>1亿</b><span>Tokens</span></div>
-  <h3><a href="https://saibodan.com/deals/qiniu-conatus-free" target="_blank" rel="noopener">七牛云 Conatus Free：每日 1 亿 Token 免费模型</a></h3>
-  <p>每日 1 亿 Token，实名即用</p>
-  <div class="meta"><span class="tag k-chg">在售</span><span>免费额度 · 自动核验</span></div>
-  <div class="acts"><a class="btn" href="https://saibodan.com/deals/qiniu-conatus-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.qiniu.com/ai/free-models/conatus-2026" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/siliconflow-free-models" target="_blank" rel="noopener">硅基流动 免费模型与分时段价格</a></h3>
+  <p>台账 value 由「14 个免费模型」更正为 15 个并把 SenseVoiceSmall 列入清单（今日价目页 15 个均标「免费」，与…</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/siliconflow-free-models" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://cloud.siliconflow.cn/models" target="_blank" rel="noopener">官方入口</a></div>
 </div>
-<div class="card" data-key="星火 X2.6 新用户 10 亿 Tokens 体验额度">
+<div class="card" data-key="腾讯云 AI 套餐与免费试用活动" data-title="腾讯云 AI 套餐与免费试用活动" data-detail="热门活动主卡 endTime 由 2026-11-30 23:59:59 更新为 2026-12-31 23:59:59" data-quota="免费">
   <button class="hidebtn" title="隐藏 7 天">隐藏</button>
   <span class="rk">#04</span>
-  <div class="num"><b>10亿</b><span>Tokens</span></div>
-  <h3><a href="https://saibodan.com/deals/xfyun-free-quota" target="_blank" rel="noopener">星火 X2.6 新用户 10 亿 Tokens 体验额度</a></h3>
-  <p>新用户领 10 亿 Tokens 体验额度</p>
-  <div class="meta"><span class="tag k-chg">在售</span><span>免费额度 · 自动核验</span></div>
-  <div class="acts"><a class="btn" href="https://saibodan.com/deals/xfyun-free-quota" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://maas.xfyun.cn/modelSquare/base/2628905721051136" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/tencent-cloud-act" target="_blank" rel="noopener">腾讯云 AI 套餐与免费试用活动</a></h3>
+  <p>热门活动主卡 endTime 由 2026-11-30 23:59:59 更新为 2026-12-31 23:59:59</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/tencent-cloud-act" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://cloud.tencent.com/act" target="_blank" rel="noopener">官方入口</a></div>
 </div>
-<div class="card" data-key="超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包">
+<div class="card" data-key="学生 12 个月 Google AI Pro 免费试用（美国）+ AI Pro＋YouTube Premium 学生套装" data-title="学生 12 个月 Google AI Pro 免费试用（美国）+ AI Pro＋YouTube Premium 学生套装" data-detail="原「美国以外学生 12 个月 AI Plus（400 GB）」→ 现仅列「美国学生 12 个月 AI Pro 免费试用 + AI Pro＋Y…" data-quota="免费">
   <button class="hidebtn" title="隐藏 7 天">隐藏</button>
   <span class="rk">#05</span>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/google-student-ai-pro" target="_blank" rel="noopener">学生 12 个月 Google AI Pro 免费试用（美国）+ AI Pro＋YouTube Premium 学生套装</a></h3>
+  <p>原「美国以外学生 12 个月 AI Plus（400 GB）」→ 现仅列「美国学生 12 个月 AI Pro 免费试用 + AI Pro＋Y…</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/google-student-ai-pro" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://one.google.com/ai-student" target="_blank" rel="noopener">官方入口</a></div>
+</div>
+<div class="card pool" data-key="GitHub Copilot 免费档" data-title="GitHub Copilot 免费档" data-detail="删掉「模型由系统自动选择」这句无原文依据的表述，改为页面列出的具体模型与额度" data-quota="免费">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#06</span>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/github-copilot-free" target="_blank" rel="noopener">GitHub Copilot 免费档</a></h3>
+  <p>删掉「模型由系统自动选择」这句无原文依据的表述，改为页面列出的具体模型与额度</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/github-copilot-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://github.com/settings/copilot" target="_blank" rel="noopener">官方入口</a></div>
+</div>
+<div class="card pool" data-key="阿里云 AI 用量加速计划（百炼达量返券）" data-title="阿里云 AI 用量加速计划（百炼达量返券）" data-detail="本期活动时间由 2026-09-01 至 2026-11-30 更新为 2026-12-01 至 2027-03-31" data-quota="免费">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#07</span>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/aliyun-usage-acceleration" target="_blank" rel="noopener">阿里云 AI 用量加速计划（百炼达量返券）</a></h3>
+  <p>本期活动时间由 2026-09-01 至 2026-11-30 更新为 2026-12-01 至 2027-03-31</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/aliyun-usage-acceleration" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.aliyun.com/benefit/client/maas" target="_blank" rel="noopener">官方入口</a></div>
+</div>
+<div class="card pool" data-key="Grok Build 免费档（原 Cursor）" data-title="Grok Build 免费档（原 Cursor）" data-detail="Cursor 定价页整体切换为 Grok Build：cursor.com/pricing 跳转 grok.com/pricing，免费档 …" data-quota="免费">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#08</span>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/cursor-hobby-free" target="_blank" rel="noopener">Grok Build 免费档（原 Cursor）</a></h3>
+  <p>Cursor 定价页整体切换为 Grok Build：cursor.com/pricing 跳转 grok.com/pricing，免费档 …</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/cursor-hobby-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://grok.com/pricing" target="_blank" rel="noopener">官方入口</a></div>
+</div>
+<div class="card pool" data-key="微信小程序成长计划 AI 资源包" data-title="微信小程序成长计划 AI 资源包" data-detail="新增下线通知：hy3 将于 2026-12-30 0 点下线并自动切至 hy4-flash；生图模型 12-01 下线已生效（接替模型需手动…" data-quota="免费">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#09</span>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/cloudbase-miniapp-ai-plan" target="_blank" rel="noopener">微信小程序成长计划 AI 资源包</a></h3>
+  <p>新增下线通知：hy3 将于 2026-12-30 0 点下线并自动切至 hy4-flash；生图模型 12-01 下线已生效（接替模型需手动…</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/cloudbase-miniapp-ai-plan" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://tcb.cloud.tencent.com/" target="_blank" rel="noopener">官方入口</a></div>
+</div>
+<div class="card pool" data-key="阿里云秒悟（Meoo）新注册积分与每日登录积分" data-title="阿里云秒悟（Meoo）新注册积分与每日登录积分" data-detail="每日登录赠送由 2,000 积分改为 500 积分起，注册赠送改为 5,000 积分起" data-quota="每日">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#10</span>
+  <div class="num"><b>每日</b><span>刷新</span></div>
+  <h3><a href="https://saibodan.com/deals/aliyun-meoo-free-credits" target="_blank" rel="noopener">阿里云秒悟（Meoo）新注册积分与每日登录积分</a></h3>
+  <p>每日登录赠送由 2,000 积分改为 500 积分起，注册赠送改为 5,000 积分起</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/aliyun-meoo-free-credits" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.aliyun.com/benefit/scene/meoo" target="_blank" rel="noopener">官方入口</a></div>
+</div>
+<div class="card pool" data-key="ElevenLabs Creator 首月 5 折（$11/月）" data-title="ElevenLabs Creator 首月 5 折（$11/月）" data-detail="把「截止日看不到」改为今日可见的横幅原文（$1 首月、Ends December 1 的 Black Friday 横幅），价格与额度不变" data-quota="$11">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#11</span>
+  <div class="num"><b>$11</b><span>额度</span></div>
+  <h3><a href="https://saibodan.com/deals/elevenlabs" target="_blank" rel="noopener">ElevenLabs Creator 首月 5 折（$11/月）</a></h3>
+  <p>把「截止日看不到」改为今日可见的横幅原文（$1 首月、Ends December 1 的 Black Friday 横幅），价格与额度不变</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/elevenlabs" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://elevenlabs.io/sign-up" target="_blank" rel="noopener">官方入口</a></div>
+</div>
+<div class="card pool" data-key="超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包" data-title="超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包" data-detail="新客首单 0.1 元秒杀截止日由 11-30 延至 12-15" data-quota="1000万">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#12</span>
   <div class="num"><b>1000万</b><span>Tokens</span></div>
   <h3><a href="https://saibodan.com/deals/scnet-maas-new-user-token-offer" target="_blank" rel="noopener">超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包</a></h3>
   <p>新客首单 0.1 元秒杀截止日由 11-30 延至 12-15</p>
   <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
   <div class="acts"><a class="btn" href="https://saibodan.com/deals/scnet-maas-new-user-token-offer" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.scnet.cn/home/subject/maas/index.html" target="_blank" rel="noopener">官方入口</a></div>
 </div>
+<div class="card pool" data-key="fal Seedance 2.5：新账号免费领 5 条视频（登录 2 条 + 绑卡核验 3 条）" data-title="fal Seedance 2.5：新账号免费领 5 条视频（登录 2 条 + 绑卡核验 3 条）" data-detail="免费口径由「7 天内新账号 2+3=5 条免费视频」改为「订阅后最多 250 条免费视频」" data-quota="免费">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#13</span>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/fal-flux-3-max-free-weekend" target="_blank" rel="noopener">fal Seedance 2.5：新账号免费领 5 条视频（登录 2 条 + 绑卡核验 3 条）</a></h3>
+  <p>免费口径由「7 天内新账号 2+3=5 条免费视频」改为「订阅后最多 250 条免费视频」</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/fal-flux-3-max-free-weekend" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://fal.ai/flux-3-max" target="_blank" rel="noopener">官方入口</a></div>
 </div>
-<div class="cand" data-key="智谱 AutoClaw 新用户注册领 2 亿 Tokens"><button class="hidebtn" title="隐藏 7 天">隐藏</button><div><span class="tag">下一顺位</span> &nbsp;<b style="color:#dfe7f3">智谱 AutoClaw 新用户注册领 2 亿 Tokens</b><br><span style="color:#7d8798;font-size:12.5px">台账 summary 里记的页面模型介绍由 GLM-5.3-Flash 更新为 GLM-5.4（注册送 2 亿 tokens、价值 120 …</span></div><div style="color:#5eead4;font-weight:700">2亿</div></div>
-<h2>今日全部变动（30）</h2>
+<div class="card pool" data-key="智谱 AutoClaw 新用户注册领 2 亿 Tokens" data-title="智谱 AutoClaw 新用户注册领 2 亿 Tokens" data-detail="台账 summary 里记的页面模型介绍由 GLM-5.3-Flash 更新为 GLM-5.4（注册送 2 亿 tokens、价值 120 …" data-quota="2亿">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#14</span>
+  <div class="num"><b>2亿</b><span>Tokens</span></div>
+  <h3><a href="https://saibodan.com/deals/zhipu-autoclaw" target="_blank" rel="noopener">智谱 AutoClaw 新用户注册领 2 亿 Tokens</a></h3>
+  <p>台账 summary 里记的页面模型介绍由 GLM-5.3-Flash 更新为 GLM-5.4（注册送 2 亿 tokens、价值 120 …</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/zhipu-autoclaw" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://autoclaw.zhipuai.cn/blog/news/M11W2/" target="_blank" rel="noopener">官方入口</a></div>
+</div>
+<div class="card pool" data-key="Powerdrill Bloom 限时 8 折（至 12-05）" data-title="Powerdrill Bloom 限时 8 折（至 12-05）" data-detail="促销横幅截止日：台账 summary 里的 11/21/2026（已过时）改为页面现行 ends 12/5/2026" data-quota="免费">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#15</span>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/powerdrill-super-sale-20off" target="_blank" rel="noopener">Powerdrill Bloom 限时 8 折（至 12-05）</a></h3>
+  <p>促销横幅截止日：台账 summary 里的 11/21/2026（已过时）改为页面现行 ends 12/5/2026</p>
+  <div class="meta"><span class="tag k-chg">调整</span><span>免费额度 · 自动核验</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/powerdrill-super-sale-20off" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://powerdrill.ai/pricing" target="_blank" rel="noopener">官方入口</a></div>
+</div>
+</div>
+<div class="cand" id="candstrip" data-key="智谱 AutoClaw 新用户注册领 2 亿 Tokens"><button class="hidebtn" title="隐藏 7 天">隐藏</button><div><span class="tag">下一顺位</span> &nbsp;<b class="candtitle" style="color:#dfe7f3">智谱 AutoClaw 新用户注册领 2 亿 Tokens</b><br><span class="canddetail" style="color:#7d8798;font-size:12.5px">台账 summary 里记的页面模型介绍由 GLM-5.3-Flash 更新为 GLM-5.4（注册送 2 亿 tokens、价值 120 …</span></div><div class="candquota" style="color:#5eead4;font-weight:700">2亿</div></div>
+<h2>今日全部变动（29）</h2>
 <div class="railtabs">
-  <button class="rtab active" data-f="all">全部 30</button>
+  <button class="rtab active" data-f="all">全部 29</button>
   <button class="rtab" data-f="new">新增 0</button>
-  <button class="rtab" data-f="changed">调整 22</button>
+  <button class="rtab" data-f="changed">调整 21</button>
   <button class="rtab" data-f="ended">结束 8</button>
 </div>
 <div class="railwrap"><button class="arrow l" data-dir="-1">‹</button>
@@ -189,12 +281,6 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   <h4><a href="https://saibodan.com/deals/tencent-cloud-act" target="_blank" rel="noopener">腾讯云 AI 套餐与免费试用活动</a></h4>
   <p>热门活动主卡 endTime 由 2026-11-30 23:59:59 更新为 2026-12-31 23:59:59</p>
   <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/tencent-cloud-act" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://cloud.tencent.com/act" target="_blank" rel="noopener">官方入口</a></div>
-</article>
-<article class="railcard" data-kind="changed" data-key="OpenCode Go 低价订阅">
-  <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
-  <h4><a href="https://saibodan.com/deals/opencode-go" target="_blank" rel="noopener">OpenCode Go 低价订阅</a></h4>
-  <p>Go 页模型清单由 32 个（View all 32 models）降为 31 个（View all 31 models），HungerG …</p>
-  <div class="rc-acts"><a class="btn" href="https://saibodan.com/deals/opencode-go" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://opencode.ai/go" target="_blank" rel="noopener">官方入口</a></div>
 </article>
 <article class="railcard" data-kind="changed" data-key="学生 12 个月 Google AI Pro 免费试用（美国）+ AI Pro＋YouTube Premium 学生套装">
   <div class="rc-top"><span class="tag k-chg">调整</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
@@ -494,15 +580,46 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   Object.keys(H).forEach(k=>{ if(!(H[k]>Date.now())){ delete H[k]; dirty=true; } });
   if(dirty) save(H);
 
+  // TOP5 网格：隐藏后由替补顶上，并重排编号
+  const renumber=()=>{
+    const grid=document.querySelector('.cards'); if(!grid) return;
+    const cards=[...grid.querySelectorAll('.card')].filter(c=>!c.classList.contains('gone'));
+    let shown=0;
+    cards.forEach(c=>{
+      if(shown<5){
+        c.classList.remove('pool'); c.classList.toggle('first', shown===0);
+        const rk=c.querySelector('.rk'); if(rk) rk.textContent='#'+String(shown+1).padStart(2,'0');
+        shown++;
+      } else c.classList.add('pool');
+    });
+    const cand=document.getElementById('candstrip');
+    const np=cards.find(c=>c.classList.contains('pool'));
+    if(cand){
+      if(np){
+        cand.classList.remove('gone');
+        cand.dataset.key=np.dataset.key;
+        const t=cand.querySelector('.candtitle'), d=cand.querySelector('.canddetail'), q=cand.querySelector('.candquota');
+        if(t) t.textContent=np.dataset.title||'';
+        if(d) d.textContent=np.dataset.detail||'';
+        if(q) q.textContent=np.dataset.quota||'';
+      } else cand.classList.add('gone');
+    }
+  };
+
   const apply=()=>{
     let n=0;
     document.querySelectorAll('[data-key]').forEach(el=>{
       const hid=H[el.dataset.key]&&H[el.dataset.key]>Date.now();
-      el.style.display=hid?'none':'';
+      el.classList.toggle('gone', !!hid);
       if(hid)n++;
     });
     const bar=document.getElementById('hiddenbar');
-    if(bar){ bar.style.display=n?'flex':'none'; const c=bar.querySelector('.cnt'); if(c)c.textContent=n; }
+    if(bar){
+      const uniq=new Set(); document.querySelectorAll('[data-key].gone').forEach(e=>uniq.add(e.dataset.key));
+      bar.style.display=uniq.size?'flex':'none';
+      const c=bar.querySelector('.cnt'); if(c)c.textContent=uniq.size;
+    }
+    renumber();
   };
   apply();
 

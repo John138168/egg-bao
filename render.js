@@ -53,6 +53,8 @@ const kindName = { new: '新增', changed: '调整', ended: '结束' };
 const all = [];
 for (const kind of ['new', 'changed', 'ended']) {
   for (const it of s.changes[kind] || []) {
+    const _t = (it.title || '') + ' ' + (it.detail || '');
+    if (/opencode/i.test(_t)) continue; // OpenCode 永久过滤
     all.push({ ...it, kind, kindName: kindName[kind], score: score(it, kind) });
   }
 }
@@ -64,6 +66,8 @@ const push = (it, kind, extra) => {
   const key = (it.title || it.name || '').replace(/\s+/g, '');
   if (!key || seen.has(key)) return;
   const text = `${it.title || it.name || ''} ${it.detail || it.value || ''}`;
+  // OpenCode 永久过滤（委托方指定）
+  if (/opencode/i.test(text)) return;
   // 订阅制、纯付费的蛋不算「捡」
   if (/订阅/.test(text) && !/免费/.test(text)) return;
   seen.add(key);
@@ -82,9 +86,9 @@ for (const it of s.freeApis || []) push(it, 'changed', '在售');
 const top5 = pool.sort((a, b) => b.score - a.score).slice(0, 5);
 
 // ---------- 一句话趋势 ----------
-const nNew = (s.changes.new || []).length;
-const nChg = (s.changes.changed || []).length;
-const nEnd = (s.changes.ended || []).length;
+const nNew = all.filter(x => x.kind === 'new').length;
+const nChg = all.filter(x => x.kind === 'changed').length;
+const nEnd = all.filter(x => x.kind === 'ended').length;
 const net = nNew - nEnd;
 const trend =
   net > 0 ? `免费额度**净流入 +${net}**：${nNew} 条新增，${nEnd} 条结束`

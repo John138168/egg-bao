@@ -67,6 +67,7 @@ const withOfficial = it => {
 const all = [];
 for (const kind of ['new', 'changed', 'ended']) {
   for (const it of s.changes[kind] || []) {
+    if (/opencode/i.test((it.title || '') + ' ' + (it.detail || ''))) continue; // OpenCode 永久过滤
     const o = withOfficial(it);
     all.push({ ...o, kind, kindName: kindMeta[kind].name, cls: kindMeta[kind].cls, score: score(it, kind) });
   }
@@ -132,7 +133,9 @@ h1 .accent{background:linear-gradient(92deg,#5eead4,#a3e635);-webkit-background-
 h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;margin:38px 0 14px;font-weight:600}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{background:linear-gradient(180deg,#141a24,#10151d);border:1px solid #1e2735;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
-.card:first-child{grid-column:1/-1;border-color:#2a3b4d}
+.card.first{grid-column:1/-1;border-color:#2a3b4d}
+.card.pool{display:none}
+[data-key].gone{display:none!important}
 .card .rk{position:absolute;top:14px;left:18px;font:600 11px/1 ui-monospace,monospace;color:#0a0d13;background:#5eead4;padding:5px 8px;border-radius:6px;letter-spacing:.08em}
 .card.first .rk{background:#a3e635}
 .card h3{margin:0;font-size:17px;line-height:1.4;padding-left:56px;padding-right:110px}
@@ -208,7 +211,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .arrow{position:absolute;top:calc(50% - 8px);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid #2a3444;background:#0f1520cc;color:#8b96ab;font-size:22px;line-height:1;cursor:pointer;z-index:3;backdrop-filter:blur(4px)}
 .arrow:hover{color:#5eead4;border-color:#2a4a52}
 .arrow.l{left:-16px}.arrow.r{right:-16px}
-@media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card:first-child{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}}
+@media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card.first{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}}
 `;
 
 const head = (title) => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
@@ -219,7 +222,8 @@ const head = (title) => `<!doctype html><html lang="zh-CN"><head><meta charset="
 
 const cardHtml = (it, i) => {
   const q = quotaLabel(it);
-  return `<div class="card${i === 0 ? ' first' : ''}" data-key="${esc(it.title)}">
+  const pool = i >= 5 ? ' pool' : '';
+  return `<div class="card${i === 0 ? ' first' : ''}${pool}" data-key="${esc(it.title)}" data-title="${esc(it.title)}" data-detail="${esc(trim(it.detail, 70))}" data-quota="${esc(q.big)}">
   <button class="hidebtn" title="隐藏 7 天">隐藏</button>
   <span class="rk">#${String(i + 1).padStart(2, '0')}</span>
   <div class="num"><b>${esc(q.big)}</b><span>${esc(q.sub)}</span></div>
@@ -251,13 +255,14 @@ page.push(`<div class="stats">
 
 page.push(`<div class="hiddenbar" id="hiddenbar"><span>已隐藏 <b class="cnt">0</b> 条，7 天内不再出现</span><button id="restoreall">全部恢复</button></div>`);
 
+// TOP5 网格 + 10 张替补（隐藏后自动顶上）
 page.push('<h2>今日 TOP 5 · 按额度量级</h2><div class="cards">');
-top5.forEach((it, i) => page.push(cardHtml(it, i)));
+all.slice(0, 15).forEach((it, i) => page.push(cardHtml(it, i)));
 page.push('</div>');
 
 if (next) {
   const q = quotaLabel(next);
-  page.push(`<div class="cand" data-key="${esc(next.title)}"><button class="hidebtn" title="隐藏 7 天">隐藏</button><div><span class="tag">下一顺位</span> &nbsp;<b style="color:#dfe7f3">${esc(next.title)}</b><br><span style="color:#7d8798;font-size:12.5px">${esc(trim(next.detail, 70))}</span></div><div style="color:#5eead4;font-weight:700">${esc(q.big)}</div></div>`);
+  page.push(`<div class="cand" id="candstrip" data-key="${esc(next.title)}"><button class="hidebtn" title="隐藏 7 天">隐藏</button><div><span class="tag">下一顺位</span> &nbsp;<b class="candtitle" style="color:#dfe7f3">${esc(next.title)}</b><br><span class="canddetail" style="color:#7d8798;font-size:12.5px">${esc(trim(next.detail, 70))}</span></div><div class="candquota" style="color:#5eead4;font-weight:700">${esc(q.big)}</div></div>`);
 }
 
 // 全部变动：横向滚动的卡片带 + 类型筛选
@@ -363,15 +368,46 @@ const SCRIPT = `<script>
   Object.keys(H).forEach(k=>{ if(!(H[k]>Date.now())){ delete H[k]; dirty=true; } });
   if(dirty) save(H);
 
+  // TOP5 网格：隐藏后由替补顶上，并重排编号
+  const renumber=()=>{
+    const grid=document.querySelector('.cards'); if(!grid) return;
+    const cards=[...grid.querySelectorAll('.card')].filter(c=>!c.classList.contains('gone'));
+    let shown=0;
+    cards.forEach(c=>{
+      if(shown<5){
+        c.classList.remove('pool'); c.classList.toggle('first', shown===0);
+        const rk=c.querySelector('.rk'); if(rk) rk.textContent='#'+String(shown+1).padStart(2,'0');
+        shown++;
+      } else c.classList.add('pool');
+    });
+    const cand=document.getElementById('candstrip');
+    const np=cards.find(c=>c.classList.contains('pool'));
+    if(cand){
+      if(np){
+        cand.classList.remove('gone');
+        cand.dataset.key=np.dataset.key;
+        const t=cand.querySelector('.candtitle'), d=cand.querySelector('.canddetail'), q=cand.querySelector('.candquota');
+        if(t) t.textContent=np.dataset.title||'';
+        if(d) d.textContent=np.dataset.detail||'';
+        if(q) q.textContent=np.dataset.quota||'';
+      } else cand.classList.add('gone');
+    }
+  };
+
   const apply=()=>{
     let n=0;
     document.querySelectorAll('[data-key]').forEach(el=>{
       const hid=H[el.dataset.key]&&H[el.dataset.key]>Date.now();
-      el.style.display=hid?'none':'';
+      el.classList.toggle('gone', !!hid);
       if(hid)n++;
     });
     const bar=document.getElementById('hiddenbar');
-    if(bar){ bar.style.display=n?'flex':'none'; const c=bar.querySelector('.cnt'); if(c)c.textContent=n; }
+    if(bar){
+      const uniq=new Set(); document.querySelectorAll('[data-key].gone').forEach(e=>uniq.add(e.dataset.key));
+      bar.style.display=uniq.size?'flex':'none';
+      const c=bar.querySelector('.cnt'); if(c)c.textContent=uniq.size;
+    }
+    renumber();
   };
   apply();
 
