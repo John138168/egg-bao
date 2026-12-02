@@ -127,21 +127,10 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .cf-count{text-align:center;color:#5b6675;font-size:12px;letter-spacing:.12em;margin-top:10px;font-family:ui-monospace,monospace}
 .cf-count b{color:#5eead4}
 .cf-card.cf-off{opacity:0!important;pointer-events:none!important}
-/* 近 7 期趋势 */
-.trend{display:flex;align-items:flex-end;gap:8px;height:132px;margin:6px 0 10px;padding:0 2px}
-.tcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;text-decoration:none;height:100%}
-.tval{font:600 12px/1 ui-monospace,monospace;color:#8b96ab}
-.tval.up{color:#5eead4}.tval.down{color:#e08a8a}.tval.flat{color:#6b7787}
-.tbar{width:100%;max-width:46px;border-radius:6px 6px 2px 2px;background:#243040;transition:filter .2s}
-.tbar.up{background:linear-gradient(180deg,#2fd6b4,#1d7a68)}
-.tbar.down{background:linear-gradient(180deg,#e08a8a,#7a3a3a)}
-.tbar.flat{background:#2a3444}
-.tcol:hover .tbar{filter:brightness(1.25)}
-.tdate{font-size:11px;color:#5b6675;font-family:ui-monospace,monospace}
 @media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card.first{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}.cf{padding:0}.cf-stage{height:300px}.cf-card{width:84vw;margin-left:-42vw;height:auto;min-height:270px}.cf-arrow{display:none}}
 </style></head><body><div class="wrap">
 <div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
-<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-02 · 抓取 2026-12-02 09:01 (UTC+8)</div></div>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-02 · 抓取 2026-12-02 22:14 (UTC+8)</div></div>
 <div class="verdict">今天免费额度<b>净流出 -6</b>：0 条新增、6 条结束，另有 8 条口径变动。</div>
 <div class="stats">
 <div class="stat"><div class="k">今日变动</div><div class="v">14</div></div>
@@ -433,19 +422,6 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   <i>开源模型托管，送完转按量 · 要注册</i>
 </a>
 </div></div>
-<h2>近 2 期 · 净流入</h2>
-<div class="trend">
-<a class="tcol" href="./2026-12-01.html" title="2026-12-01 · 29 条变动">
-  <span class="tval down">-8</span>
-  <span class="tbar down" style="height:100%"></span>
-  <span class="tdate">12-01</span>
-</a>
-<a class="tcol" href="./2026-12-02.html" title="2026-12-02 · 14 条变动">
-  <span class="tval down">-6</span>
-  <span class="tbar down" style="height:75%"></span>
-  <span class="tdate">12-02</span>
-</a>
-</div>
 <h2>官方入口 · 注册就送额度</h2>
 <p class="hint">榜单里的额度都是从这些官方站领的。直接点进去注册，不用等我这边。</p>
 <div class="keygrid">
@@ -486,7 +462,9 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   const KEY='eggbao:hidden:v1', TTL=7*24*3600*1000;
   const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
   const save=m=>{try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}};
-  let H=load();
+  // 仓库清单优先，本地记录叠加；本地可临时恢复（写入过期时间戳覆盖）
+  const SERVER = {"星火 X2.6 新用户 10 亿 Tokens 体验额度":1796763600000};
+  let H=Object.assign({}, SERVER, load());
   let dirty=false;
   Object.keys(H).forEach(k=>{ if(!(H[k]>Date.now())){ delete H[k]; dirty=true; } });
   if(dirty) save(H);
@@ -544,7 +522,10 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
     });
   });
   const r=document.getElementById('restoreall');
-  if(r) r.addEventListener('click',()=>{ H={}; save(H); apply(); });
+  if(r) r.addEventListener('click',()=>{
+    H={}; Object.keys(SERVER).forEach(k=>{ H[k]=Date.now()-1; }); // 本地覆盖仓库清单
+    save(H); apply();
+  });
 })();
 
 // ---- 3D 轮播（中间一张，两边斜叠） ----

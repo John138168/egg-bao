@@ -228,17 +228,6 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .cf-count{text-align:center;color:#5b6675;font-size:12px;letter-spacing:.12em;margin-top:10px;font-family:ui-monospace,monospace}
 .cf-count b{color:#5eead4}
 .cf-card.cf-off{opacity:0!important;pointer-events:none!important}
-/* 近 7 期趋势 */
-.trend{display:flex;align-items:flex-end;gap:8px;height:132px;margin:6px 0 10px;padding:0 2px}
-.tcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;text-decoration:none;height:100%}
-.tval{font:600 12px/1 ui-monospace,monospace;color:#8b96ab}
-.tval.up{color:#5eead4}.tval.down{color:#e08a8a}.tval.flat{color:#6b7787}
-.tbar{width:100%;max-width:46px;border-radius:6px 6px 2px 2px;background:#243040;transition:filter .2s}
-.tbar.up{background:linear-gradient(180deg,#2fd6b4,#1d7a68)}
-.tbar.down{background:linear-gradient(180deg,#e08a8a,#7a3a3a)}
-.tbar.flat{background:#2a3444}
-.tcol:hover .tbar{filter:brightness(1.25)}
-.tdate{font-size:11px;color:#5b6675;font-family:ui-monospace,monospace}
 @media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card.first{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}.cf{padding:0}.cf-stage{height:300px}.cf-card{width:84vw;margin-left:-42vw;height:auto;min-height:270px}.cf-arrow{display:none}}
 `;
 
@@ -261,6 +250,10 @@ const cardHtml = (it, i) => {
   <div class="acts">${linkBtns(it)}</div>
 </div>`;
 };
+
+// 跨浏览器隐藏清单（仓库内维护，不受 localStorage 限制）
+let SERVER_HIDDEN = {};
+try { SERVER_HIDDEN = (JSON.parse(fs.readFileSync(path.join(__dirname, 'hidden.json'), 'utf8')).items) || {}; } catch (e) {}
 
 const page = [];
 page.push(head(`egg•BAO · ${today}`));
@@ -336,35 +329,6 @@ if (EXTRAS && EXTRAS.items && EXTRAS.items.length) {
   page.push(`</div></div>`);
 }
 
-// ===== 近 7 期趋势（不足 2 天就不显示） =====
-let hist = [];
-try {
-  hist = fs.readdirSync(path.join(ROOT, 'data'))
-    .filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
-    .sort().slice(-7)
-    .map(f => {
-      const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
-      const c = j.counts || {};
-      return { date: f.slice(0, 10), net: c.net || 0, total: (c.new || 0) + (c.changed || 0) + (c.ended || 0) };
-    });
-} catch (e) {}
-
-if (hist.length >= 2) {
-  const maxAbs = Math.max(1, ...hist.map(h => Math.abs(h.net)));
-  page.push(`<h2>近 ${hist.length} 期 · 净流入</h2>`);
-  page.push(`<div class="trend">`);
-  hist.forEach(h => {
-    const pct = Math.round(Math.abs(h.net) / maxAbs * 100);
-    const cls = h.net > 0 ? 'up' : h.net < 0 ? 'down' : 'flat';
-    page.push(`<a class="tcol" href="./${h.date}.html" title="${h.date} · ${h.total} 条变动">
-  <span class="tval ${cls}">${h.net > 0 ? '+' : ''}${h.net}</span>
-  <span class="tbar ${cls}" style="height:${Math.max(6, pct)}%"></span>
-  <span class="tdate">${h.date.slice(5)}</span>
-</a>`);
-  });
-  page.push(`</div>`);
-}
-
 // ===== 官方源头直查（真实抓取，不经赛博鸡蛋） =====
 let SRC = null;
 try { SRC = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources', 'state', `${today}.json`), 'utf8')); } catch (e) {}
@@ -410,7 +374,9 @@ const SCRIPT = `<script>
   const KEY='eggbao:hidden:v1', TTL=7*24*3600*1000;
   const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
   const save=m=>{try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}};
-  let H=load();
+  // 仓库清单优先，本地记录叠加；本地可临时恢复（写入过期时间戳覆盖）
+  const SERVER = ${JSON.stringify(SERVER_HIDDEN)};
+  let H=Object.assign({}, SERVER, load());
   let dirty=false;
   Object.keys(H).forEach(k=>{ if(!(H[k]>Date.now())){ delete H[k]; dirty=true; } });
   if(dirty) save(H);
@@ -468,7 +434,10 @@ const SCRIPT = `<script>
     });
   });
   const r=document.getElementById('restoreall');
-  if(r) r.addEventListener('click',()=>{ H={}; save(H); apply(); });
+  if(r) r.addEventListener('click',()=>{
+    H={}; Object.keys(SERVER).forEach(k=>{ H[k]=Date.now()-1; }); // 本地覆盖仓库清单
+    save(H); apply();
+  });
 })();
 
 // ---- 3D 轮播（中间一张，两边斜叠） ----
