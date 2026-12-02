@@ -8,11 +8,11 @@
 
 一个模型一条、每一条都带官方链接，不给「听说」这种货。
 
-## 最新一期 · [2026-12-01](daily/2026-12-01.md)
+## 最新一期 · [2026-12-02](daily/2026-12-02.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-01 19:10 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-02 09:01 (UTC+8)
 
-**一句话**：免费额度**净流出 -8**：0 条新增，8 条结束。
+**一句话**：免费额度**净流出 -6**：0 条新增，6 条结束。
 
 ## 🥚 今日 TOP5
 
@@ -22,13 +22,14 @@
 | 02 | Today AI：注册领 3 亿 Tokens＋3 个月 Pro，基础版永久免费 | 注册即领 3 亿 Tokens＋3 个月 Pro；额度按模型倍率扣… | 在售 | [站内](https://saibodan.com/deals/today-ai-free-pro) |
 | 03 | 智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens | 每日3亿tokens | 在售 | [站内](https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens) |
 | 04 | 七牛云 Conatus Free：每日 1 亿 Token 免费模型 | 每日 1 亿 Token，实名即用 | 在售 | [站内](https://saibodan.com/deals/qiniu-conatus-free) |
-| 05 | 智谱 AutoClaw 新用户注册领 2 亿 Tokens | 台账 summary 里记的页面模型介绍由 GLM-5.3-Flash 更新为… | 调整 | [站内](https://saibodan.com/deals/zhipu-autoclaw) |
+| 05 | 智谱 AutoClaw 新用户注册领 2 亿 Tokens | 新用户注册领 2 亿 Tokens；另有每周登录领 1 亿 Tokens 与… | 在售 | [站内](https://saibodan.com/deals/zhipu-autoclaw) |
 
-## 🔧 调整（22）
+## 🔧 调整（10）
 
 
 ## 往期
 
+- [2026-12-02](daily/2026-12-02.md)
 - [2026-12-01](daily/2026-12-01.md)
 
 ## 怎么更新

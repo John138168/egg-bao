@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T01:01:59.043Z",
+  "counts": {
+    "new": 0,
+    "changed": 8,
+    "ended": 6,
+    "net": -6
+  },
+  "top5": [
+    {
+      "title": "星火 X2.6 新用户 10 亿 Tokens 体验额度",
+      "detail": "新用户领 10 亿 Tokens 体验额度",
+      "deal": "https://saibodan.com/deals/xfyun-free-quota",
+      "official": "",
+      "kindName": "在售",
+      "score": 91
+    },
+    {
+      "title": "Today AI：注册领 3 亿 Tokens＋3 个月 Pro，基础版永久免费",
+      "detail": "注册即领 3 亿 Tokens＋3 个月 Pro；额度按模型倍率扣，基础版永久免费",
+      "deal": "https://saibodan.com/deals/today-ai-free-pro",
+      "official": "",
+      "kindName": "在售",
+      "score": 89.6
+    },
+    {
+      "title": "智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens",
+      "detail": "每日3亿tokens",
+      "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+      "official": "",
+      "kindName": "在售",
+      "score": 89.6
+    },
+    {
+      "title": "七牛云 Conatus Free：每日 1 亿 Token 免费模型",
+      "detail": "每日 1 亿 Token，实名即用",
+      "deal": "https://saibodan.com/deals/qiniu-conatus-free",
+      "official": "",
+      "kindName": "在售",
+      "score": 81
+    },
+    {
+      "title": "智谱 AutoClaw 新用户注册领 2 亿 Tokens",
+      "detail": "新用户注册领 2 亿 Tokens；另有每周登录领 1 亿 Tokens 与 Coding Plan 每月登录领积分",
+      "deal": "https://saibodan.com/deals/zhipu-autoclaw",
+      "official": "",
+      "kindName": "在售",
+      "score": 78.4
+    }
+  ],
+  "all": [
+    {
+      "title": "硅基流动 免费模型与分时段价格",
+      "detail": "摘要记 14 个免费模型→今日价目页 15 个，新增 Xing4.1-Preview（输入/输出/缓存均标免费）",
+      "deal": "https://saibodan.com/deals/siliconflow-free-models",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "OpenAI 部分模型限时促销价",
+      "detail": "促销名单收敛为 7 个模型至少至 12-31；GPT-5.6 Sol 至 11-30 的促销已从页面移除",
+      "deal": "https://saibodan.com/deals/openai-promo-price",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 7
+    },
+    {
+      "title": "OpenRouter 免费模型与免费档限速",
+      "detail": ":free 名单换人，particle-ai/particle-1:free 下线、新增 scaledown/toolcall:free，总…",
+      "deal": "https://saibodan.com/deals/openrouter-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "ElevenLabs Creator 首月 5 折（$11/月）",
+      "detail": "Starter 首月 $1 截止日由 2026-12-01 延到 2026-12-15",
+      "deal": "https://saibodan.com/deals/elevenlabs",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 4.2
+    },
+    {
+      "title": "Supermaven Free Tier 永久免费代码补全",
+      "detail": "删去官网未载明的「无需绑定信用卡」表述，保留 Free Tier 免费与 7 天数据保留口径",
+      "deal": "https://saibodan.com/deals/supermaven-free-tier",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "fal Seedance 2.5：订阅后最多赠 250 条免费视频",
+      "detail": "名称口径由「新账号免费周末 5 条免费视频（至 11-22 PST）」改为页面现行「订阅后最多 250 条免费视频」；value/condi…",
+      "deal": "https://saibodan.com/deals/fal-flux-3-max-free-weekend",
+      "official": "https://fal.ai/flux-3-max",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "LibTV 首页限时活动：MAGI-2 首发价与年卡优惠",
+      "detail": "横幅新增「零积分畅用最高 14 天」，倒计时截止由 2026-12-01 改为 2026-12-03",
+      "deal": "https://saibodan.com/deals/libtv-double11-zero-credit",
+      "official": "https://libtv.cgref.cn/aibot",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "Zoom AI Launchpad：AI 初创最高领 15 万美元 Zoom AI Services 额度",
+      "detail": "档位名由 Launch/Scale/Propel 改为官网当前 Seed/Growth/Scale（条款页仍称 Tier 1 – Launc…",
+      "deal": "https://saibodan.com/deals/zoom-ai-launchpad-startup-credits",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 22.2
+    },
+    {
+      "title": "阶跃星辰 音频与音乐生成模型限时免费",
+      "detail": "StepAudio 3 系列（实时语音、语音合成、音频生成、音乐生成、语音识别）限时免费至 11-23，11-23 中午起正式计费",
+      "deal": "https://saibodan.com/deals/stepfun-free-models",
+      "official": "https://platform.stepfun.com/",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -996
+    },
+    {
+      "title": "Hugging Face 每月免费推理额度",
+      "detail": "免费账号每月有推理额度，PRO 档更高",
+      "deal": "https://saibodan.com/deals/hf-inference-credit",
+      "official": "https://huggingface.co/settings/tokens",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992
+    },
+    {
+      "title": "华为小艺 Work 上线（福利未核验）",
+      "detail": "华为小艺 Work 上线：面向办公、代码与设计的 AI 工作助理，支持手机、平板与电脑跨端协同（免费 AI 点待官方确认）",
+      "deal": "https://saibodan.com/deals/huawei-xiaoyi-work",
+      "official": "https://xiaoyi.huawei.com/work",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992
+    },
+    {
+      "title": "Claude 工件使用推广：会话限额少用 50%（至 10-15）",
+      "detail": "Claude 工件推广：创作工件后会话限额少用 50%（含免费计划），10-15 结束",
+      "deal": "https://saibodan.com/deals/claude-artifact-usage-promo",
+      "official": "https://claude.ai/",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992
+    },
+    {
+      "title": "华为云码道：每日 1,000 万免费 Token",
+      "detail": "华为云码道每日 1,000 万免费 Token，登录即用、当日 0 点清零，仅限码道内",
+      "deal": "https://saibodan.com/deals/huawei-codearts-daily-free-tokens",
+      "official": "https://activity.huaweicloud.com/",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992
+    },
+    {
+      "title": "Runway：Kling 4.0 生成 25% 折扣（至 11-30）",
+      "detail": "Runway 全用户 Kling 4.0 生成 25% 折扣至 11-30，仅 App 内生成，API 与开发者平台不适用",
+      "deal": "https://saibodan.com/deals/runway-kling4-25off",
+      "official": "https://runway.com/kling-4-terms",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -1000
+    }
+  ]
+}
