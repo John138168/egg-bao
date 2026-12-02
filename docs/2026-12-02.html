@@ -79,6 +79,20 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .exrail::-webkit-scrollbar-track{background:#0f1520;border-radius:4px}
 .exrail::-webkit-scrollbar-thumb{background:#243040;border-radius:4px}
 .exrail .keyitem{flex:0 0 264px;scroll-snap-align:start;min-height:118px}
+/* 底部往期历史 */
+.hist{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
+.hrow{display:grid;grid-template-columns:118px 96px 1fr 1.2fr;gap:12px;align-items:center;padding:11px 14px;border:1px solid #1e2735;border-radius:12px;background:#10151d;text-decoration:none;transition:border-color .2s,background .2s}
+.hrow:hover{border-color:#2a4a52;background:#131b25}
+.hrow.now{border-color:#2a4a52;background:#0f1f1b}
+.hdate{color:#dfe7f3;font-size:13.5px;font-family:ui-monospace,monospace}
+.hdate i{font-style:normal;color:#5eead4;font-size:11px;margin-left:6px}
+.hnum{display:flex;align-items:baseline;gap:6px}
+.hnum b{font-size:16px;font-family:ui-monospace,monospace}
+.hnum b.up{color:#5eead4}.hnum b.down{color:#e08a8a}.hnum b.flat{color:#7d8798}
+.hnum i{font-style:normal;color:#5b6675;font-size:11px}
+.hcount{color:#8b96ab;font-size:12.5px}
+.htop{color:#7d8798;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){.hrow{grid-template-columns:1fr 88px;gap:6px 10px}.hcount,.htop{grid-column:1/-1}}
 .tag.ok{background:#0f1f1b;color:#5eead4;border-color:#1f4a3f}
 .card,.cand{position:relative}
 .hidebtn{position:absolute;top:10px;right:10px;z-index:3;border:1px solid #243040;background:#0d1219cc;color:#5b6675;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:.6;transition:all .18s;line-height:1.5}
@@ -130,7 +144,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 @media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card.first{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}.cf{padding:0}.cf-stage{height:300px}.cf-card{width:84vw;margin-left:-42vw;height:auto;min-height:270px}.cf-arrow{display:none}}
 </style></head><body><div class="wrap">
 <div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
-<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-02 · 抓取 2026-12-02 22:14 (UTC+8)</div></div>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-02 · 抓取 2026-12-03 03:03 (UTC+8)</div></div>
 <div class="verdict">今天免费额度<b>净流出 -6</b>：0 条新增、6 条结束，另有 8 条口径变动。</div>
 <div class="stats">
 <div class="stat"><div class="k">今日变动</div><div class="v">14</div></div>
@@ -454,6 +468,28 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 <span>排序：额度量级 &gt; 是否免费 &gt; 模型数量</span><br>
 <span>排除：订阅制、纯付费、OpenCode 系列</span><br>
 <span>零价判定：输入/输出价格都 = 0</span></div>
+</div>
+<h2>往期 · 一共 3 期</h2>
+<p class="hint">点日期看那天的卡片。净流入的数字是「新增 − 结束」，正数说明那天有新的免费额度进来。</p>
+<div class="hist">
+<a class="hrow" href="./2026-12-03.html">
+  <span class="hdate">2026-12-03</span>
+  <span class="hnum"><b class="flat">0</b><i>净流入</i></span>
+  <span class="hcount">新增 0 · 调整 0 · 结束 0</span>
+  <span class="htop">星火 X2.6 新用户 10 亿 Tokens 体验额度</span>
+</a>
+<a class="hrow now" href="./2026-12-02.html">
+  <span class="hdate">2026-12-02<i>今天</i></span>
+  <span class="hnum"><b class="down">-6</b><i>净流入</i></span>
+  <span class="hcount">新增 0 · 调整 8 · 结束 6</span>
+  <span class="htop">星火 X2.6 新用户 10 亿 Tokens 体验额度</span>
+</a>
+<a class="hrow" href="./2026-12-01.html">
+  <span class="hdate">2026-12-01</span>
+  <span class="hnum"><b class="down">-8</b><i>净流入</i></span>
+  <span class="hcount">新增 0 · 调整 21 · 结束 8</span>
+  <span class="htop">星火 X2.6 新用户 10 亿 Tokens 体验额度</span>
+</a>
 </div>
 <div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 每条均附官方链接 · <a href="./index.html">往期</a> · 仓库 <a href="https://github.com/John138168/egg-bao">egg-bao</a></div>
 <script>

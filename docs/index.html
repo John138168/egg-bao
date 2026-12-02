@@ -79,6 +79,20 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .exrail::-webkit-scrollbar-track{background:#0f1520;border-radius:4px}
 .exrail::-webkit-scrollbar-thumb{background:#243040;border-radius:4px}
 .exrail .keyitem{flex:0 0 264px;scroll-snap-align:start;min-height:118px}
+/* 底部往期历史 */
+.hist{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
+.hrow{display:grid;grid-template-columns:118px 96px 1fr 1.2fr;gap:12px;align-items:center;padding:11px 14px;border:1px solid #1e2735;border-radius:12px;background:#10151d;text-decoration:none;transition:border-color .2s,background .2s}
+.hrow:hover{border-color:#2a4a52;background:#131b25}
+.hrow.now{border-color:#2a4a52;background:#0f1f1b}
+.hdate{color:#dfe7f3;font-size:13.5px;font-family:ui-monospace,monospace}
+.hdate i{font-style:normal;color:#5eead4;font-size:11px;margin-left:6px}
+.hnum{display:flex;align-items:baseline;gap:6px}
+.hnum b{font-size:16px;font-family:ui-monospace,monospace}
+.hnum b.up{color:#5eead4}.hnum b.down{color:#e08a8a}.hnum b.flat{color:#7d8798}
+.hnum i{font-style:normal;color:#5b6675;font-size:11px}
+.hcount{color:#8b96ab;font-size:12.5px}
+.htop{color:#7d8798;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){.hrow{grid-template-columns:1fr 88px;gap:6px 10px}.hcount,.htop{grid-column:1/-1}}
 .tag.ok{background:#0f1f1b;color:#5eead4;border-color:#1f4a3f}
 .card,.cand{position:relative}
 .hidebtn{position:absolute;top:10px;right:10px;z-index:3;border:1px solid #243040;background:#0d1219cc;color:#5b6675;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:.6;transition:all .18s;line-height:1.5}

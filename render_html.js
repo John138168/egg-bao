@@ -180,6 +180,20 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .exrail::-webkit-scrollbar-track{background:#0f1520;border-radius:4px}
 .exrail::-webkit-scrollbar-thumb{background:#243040;border-radius:4px}
 .exrail .keyitem{flex:0 0 264px;scroll-snap-align:start;min-height:118px}
+/* 底部往期历史 */
+.hist{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
+.hrow{display:grid;grid-template-columns:118px 96px 1fr 1.2fr;gap:12px;align-items:center;padding:11px 14px;border:1px solid #1e2735;border-radius:12px;background:#10151d;text-decoration:none;transition:border-color .2s,background .2s}
+.hrow:hover{border-color:#2a4a52;background:#131b25}
+.hrow.now{border-color:#2a4a52;background:#0f1f1b}
+.hdate{color:#dfe7f3;font-size:13.5px;font-family:ui-monospace,monospace}
+.hdate i{font-style:normal;color:#5eead4;font-size:11px;margin-left:6px}
+.hnum{display:flex;align-items:baseline;gap:6px}
+.hnum b{font-size:16px;font-family:ui-monospace,monospace}
+.hnum b.up{color:#5eead4}.hnum b.down{color:#e08a8a}.hnum b.flat{color:#7d8798}
+.hnum i{font-style:normal;color:#5b6675;font-size:11px}
+.hcount{color:#8b96ab;font-size:12.5px}
+.htop{color:#7d8798;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){.hrow{grid-template-columns:1fr 88px;gap:6px 10px}.hcount,.htop{grid-column:1/-1}}
 .tag.ok{background:#0f1f1b;color:#5eead4;border-color:#1f4a3f}
 .card,.cand{position:relative}
 .hidebtn{position:absolute;top:10px;right:10px;z-index:3;border:1px solid #243040;background:#0d1219cc;color:#5b6675;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:.6;transition:all .18s;line-height:1.5}
@@ -366,6 +380,36 @@ page.push(`<h2>信息来源</h2><div class="src">
 <span>排除：订阅制、纯付费、OpenCode 系列</span><br>
 <span>零价判定：输入/输出价格都 = 0</span></div>
 </div>`);
+
+// ===== 底部：往期历史（看有没有错过） =====
+let HIST = [];
+try {
+  HIST = fs.readdirSync(path.join(ROOT, 'data'))
+    .filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .sort().reverse()
+    .map(f => {
+      const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f), 'utf8'));
+      const c = j.counts || {};
+      return { date: f.slice(0, 10), n: c.new || 0, ch: c.changed || 0, e: c.ended || 0, net: c.net || 0, top: (j.top5 && j.top5[0] && j.top5[0].title) || '' };
+    });
+} catch (e) {}
+
+if (HIST.length) {
+  page.push(`<h2>往期 · 一共 ${HIST.length} 期</h2>`);
+  page.push(`<p class="hint">点日期看那天的卡片。净流入的数字是「新增 − 结束」，正数说明那天有新的免费额度进来。</p>`);
+  page.push(`<div class="hist">`);
+  HIST.forEach(h => {
+    const cls = h.net > 0 ? 'up' : h.net < 0 ? 'down' : 'flat';
+    const isToday = h.date === today;
+    page.push(`<a class="hrow${isToday ? ' now' : ''}" href="./${h.date}.html">
+  <span class="hdate">${h.date}${isToday ? '<i>今天</i>' : ''}</span>
+  <span class="hnum"><b class="${cls}">${h.net > 0 ? '+' : ''}${h.net}</b><i>净流入</i></span>
+  <span class="hcount">新增 ${h.n} · 调整 ${h.ch} · 结束 ${h.e}</span>
+  <span class="htop">${esc(trim(h.top, 34))}</span>
+</a>`);
+  });
+  page.push(`</div>`);
+}
 
 page.push(`<div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 每条均附官方链接 · <a href="./index.html">往期</a> · 仓库 <a href="https://github.com/John138168/egg-bao">egg-bao</a></div>`);
 const SCRIPT = `<script>
