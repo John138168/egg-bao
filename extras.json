@@ -295,6 +295,48 @@
       "link": "https://aws.amazon.com/bedrock/",
       "needKey": true,
       "note": "新账户 30 天免费试用"
+    },
+    {
+      "name": "OrcaRouter",
+      "quota": "免费 AI API credits + 学生额度 + hackathon 赞助",
+      "link": "https://www.orcarouter.ai/offers",
+      "needKey": false,
+      "note": "免注册浏览，live voucher drops"
+    },
+    {
+      "name": "火山引擎（方舟）",
+      "quota": "每日 200 万 Tokens 免费",
+      "link": "https://console.volcengine.com/ark",
+      "needKey": true,
+      "note": "豆包系列模型，每日重置"
+    },
+    {
+      "name": "百度千帆",
+      "quota": "新用户 9000 万 Tokens（Ernie 4.5 系列）",
+      "link": "https://console.bce.baidu.com/qianfan/",
+      "needKey": true,
+      "note": "每模型 100 万 Token，3 个月有效"
+    },
+    {
+      "name": "阿里百炼",
+      "quota": "每模型 100 万 Token，永久有效",
+      "link": "https://bailian.console.aliyun.com/",
+      "needKey": true,
+      "note": "通义千问全系列"
+    },
+    {
+      "name": "腾讯混元",
+      "quota": "所有语言模型各 100 万 Tokens/年",
+      "link": "https://cloud.tencent.com/product/hunyuan",
+      "needKey": true,
+      "note": "视频/3D 模型另有积分额度"
+    },
+    {
+      "name": "智谱 GLM",
+      "quota": "新用户 2000 万 Tokens 体验包",
+      "link": "https://open.bigmodel.cn/",
+      "needKey": true,
+      "note": "GLM-4-Flash / GLM-Z1 等百万上下文模型免费调用"
     }
   ]
 }
