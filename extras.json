@@ -477,6 +477,13 @@
       "link": "https://fal.ai/",
       "needKey": true,
       "note": "图像/视频 AI 模型"
+    },
+    {
+      "name": "Molili",
+      "quota": "每日 2000 免费积分",
+      "link": "https://www.molili.com.cn/",
+      "needKey": false,
+      "note": "国产 AI Agent 平台，OpenClaw 兼容，微信/钉钉远程指令"
     }
   ]
 }
