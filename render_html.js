@@ -18,7 +18,7 @@ const s = JSON.parse(fs.readFileSync(src, 'utf8'));
 
 // ---------- 排序：量大 > 不收费 > 大模型多 ----------
 const { rankScore } = require('./lib/rank');
-const { keepItem, filterList, modelsFor } = require('./lib/filter'); // 主流模型白名单闸门
+const { keepItem, filterList, modelsFor, isPureFree } = require('./lib/filter'); // 主流模型白名单闸门
 const { isMajor } = require('./lib/vendor'); // 大厂 / 中小厂
 const score = (item, kind) => rankScore(item, kind).score;
 
@@ -75,6 +75,7 @@ const push = (it, kind, label) => {
   const text = `${title} ${o.detail || o.value || ''}`;
   if (/订阅/.test(text) && !/免费/.test(text)) return;
   if (!keepItem(it)) return; // 主流模型白名单闸门
+  if (!isPureFree(it)) return; // 纯白嫖：剔订阅/付费档/折扣
   seen.add(key);
   pool.push({
     title, detail: o.detail || o.value || '',
@@ -339,6 +340,7 @@ for (const it of s.freeApis || []) {
   const txt = `${nm} ${it.value || ''}`;
   if (/订阅/.test(txt) && !/免费/.test(txt)) continue;
   if (!keepItem(it)) continue;
+  if (!isPureFree(it)) continue; // 纯白嫖
   const k = nm.replace(/\s+/g, '');
   if (seenFree.has(k)) continue;
   seenFree.add(k);
