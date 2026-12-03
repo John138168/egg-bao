@@ -400,6 +400,41 @@
       "link": "https://xinghuo.xfyun.cn/",
       "needKey": true,
       "note": "星火 Ultra/Max/Pro，含 128K 长文本版"
+    },
+    {
+      "name": "Aion Labs",
+      "quota": "永久免费层，15 RPM，20K tokens/天",
+      "link": "https://www.aionlabs.ai/app/api-keys/",
+      "needKey": true,
+      "note": "角色扮演/故事专用，需验卡但不扣费"
+    },
+    {
+      "name": "AxForge",
+      "quota": "300 万 tokens/30 天（共享）",
+      "link": "https://console.axforge.ai/",
+      "needKey": true,
+      "note": "EU 托管，需验卡不扣费，OpenAI 兼容"
+    },
+    {
+      "name": "Kilo Code",
+      "quota": "免费模型池，200 req/hr",
+      "link": "https://app.kilo.ai/profile",
+      "needKey": false,
+      "note": "免卡免 Key，自动路由免费模型"
+    },
+    {
+      "name": "LLM7.io",
+      "quota": "turbo 模型免 Key免账号",
+      "link": "https://token.llm7.io",
+      "needKey": false,
+      "note": "gpt-oss:20b / codestral，随时可能变"
+    },
+    {
+      "name": "Runcrate",
+      "quota": "5 个开源模型免费，每周额度",
+      "link": "https://www.runcrate.ai/dashboard/api-keys",
+      "needKey": true,
+      "note": "GitHub 登录免卡，DeepSeek/GLM/Qwen/gpt-oss"
     }
   ]
 }
