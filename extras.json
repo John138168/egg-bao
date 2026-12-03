@@ -484,6 +484,27 @@
       "link": "https://www.molili.com.cn/",
       "needKey": false,
       "note": "国产 AI Agent 平台，OpenClaw 兼容，微信/钉钉远程指令"
+    },
+    {
+      "name": "TokenHub",
+      "quota": "统一 LLM 网关试用层",
+      "link": "https://tokenhub.ai/",
+      "needKey": true,
+      "note": "一个 key 调 Kimi/GLM/DeepSeek/Qwen/混元"
+    },
+    {
+      "name": "RunPod",
+      "quota": "$25K 创业额度",
+      "link": "https://runpod.io/",
+      "needKey": true,
+      "note": "GPU 云，创业计划"
+    },
+    {
+      "name": "联通云",
+      "quota": "免费 API 额度",
+      "link": "https://www.cucloud.cn/",
+      "needKey": true,
+      "note": "国内运营商 AI 平台"
     }
   ]
 }
