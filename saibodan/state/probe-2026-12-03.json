@@ -1,6 +1,6 @@
 [
-{"model":"zcode/GLM-5.3-Flash","http":"429","secs":"1.614127","snippet":"{\"error\":{\"code\":null,\"message\":\"ZCode: exceed quota limit\",\"param\":null,\"type\":\"rate_limit_error\"}}"},
-{"model":"zcode/GLM-5.4","http":"429","secs":"0.102911","snippet":"{\"error\":{\"code\":null,\"message\":\"ZCode: exceed quota limit\",\"param\":null,\"type\":\"rate_limit_error\"}}"},
-{"model":"xfyun-maas/spark-x2.6","http":"404","secs":"0.010194","snippet":"{\"error\":{\"code\":null,\"message\":\"讯飞星辰 MaaS is switched off in Magpie, so \\\"xfyun-maas/spark-x2.6\\\" is not served; switch it on again in Magpie's Provide"},
-{"model":"sensenova/sensenova-6.8-flash-lite","http":"200","secs":"1.730775","snippet":"{\"id\":\"5feff4c6481d4676bb2a1f12a1bd5eb1\",\"created\":1796295617,\"model\":\"sensenova/sensenova-6.8-flash-lite\",\"object\":\"chat.completion\",\"choices\":[{\"index\":0,\"mes"},
-{"model":"tokenrhythm/xing4.1-preview","http":"200","secs":"0.824081","snippet":"{\"id\":\"chatcmpl-044ff3da-cad7-9322-8865-bc50e848f70b\",\"created\":1796295620,\"model\":\"tokenrhythm/xing4.1-preview\",\"object\":\"chat.completion\",\"choices\":[{\"finish_"}]
+{"model":"zcode/GLM-5.3-Flash","http":"000","secs":"0.000139","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"},
+{"model":"zcode/GLM-5.4","http":"000","secs":"0.000182","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"},
+{"model":"xfyun-maas/spark-x2.6","http":"000","secs":"0.000116","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"},
+{"model":"sensenova/sensenova-6.8-flash-lite","http":"000","secs":"0.000142","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"},
+{"model":"tokenrhythm/xing4.1-preview","http":"000","secs":"0.000159","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"}]
