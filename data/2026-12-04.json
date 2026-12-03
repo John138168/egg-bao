@@ -1,6 +1,6 @@
 {
   "date": "2026-12-04",
-  "generatedAt": "2026-12-03T17:34:03.140Z",
+  "generatedAt": "2026-12-03T18:00:06.466Z",
   "counts": {
     "new": 0,
     "changed": 0,
@@ -17,28 +17,36 @@
       "score": 89.6
     },
     {
-      "title": "Notion 会员 3 个月，原生用 Opus 5.5 ¥11.25",
-      "detail": "3 个月会员方案，绑定自有账号；官方 20 美元/月",
-      "deal": "https://docs.saibodan.com/notion/",
+      "title": "七牛云 Conatus Free：每日 1 亿 Token 免费模型",
+      "detail": "每日 1 亿 Token，实名即用",
+      "deal": "https://saibodan.com/deals/qiniu-conatus-free",
       "official": "",
       "kindName": "在售",
-      "score": 4.6
+      "score": 81
     },
     {
-      "title": "百度千帆 Token Plan 个人版",
-      "detail": "DeepSeek V4.1 Flash、GLM-5.3 等模型可用，按 Token Plan 计费",
-      "deal": "https://saibodan.com/deals/qianfan-token-plan",
+      "title": "智谱 AutoClaw 新用户注册领 2 亿 Tokens",
+      "detail": "新用户注册领 2 亿 Tokens；另有每周登录领 1 亿 Tokens 与 Coding Plan 每月登录领积分",
+      "deal": "https://saibodan.com/deals/zhipu-autoclaw",
       "official": "",
       "kindName": "在售",
-      "score": 3
+      "score": 78.4
     },
     {
-      "title": "火山引擎方舟 Coding Plan",
-      "detail": "DeepSeek V4.1 Flash 系列可用，按 Coding Plan 计费",
-      "deal": "https://saibodan.com/deals/ark-coding-plan",
+      "title": "移动云 MoMA 新用户 2,500 万 Tokens 试用",
+      "detail": "2,500 万 tokens，领取后 30 天内有效，活动期至 12-31",
+      "deal": "https://saibodan.com/deals/yidong-moma-25m-free-tokens",
       "official": "",
       "kindName": "在售",
-      "score": 1
+      "score": 49.6
+    },
+    {
+      "title": "商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）",
+      "detail": "12万积分/5h·120万/周",
+      "deal": "https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta",
+      "official": "",
+      "kindName": "在售",
+      "score": 42.4
     }
   ],
   "all": []

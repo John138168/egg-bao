@@ -29,7 +29,7 @@ const s = JSON.parse(fs.readFileSync(src, 'utf8'));
 
 // ---------- 排序：量大 > 不收费 > 大模型多 ----------
 const { rankScore } = require('./lib/rank');
-const { keepItem, filterList } = require('./lib/filter'); // 主流模型白名单闸门
+const { keepItem, filterList, modelsFor } = require('./lib/filter'); // 主流模型白名单闸门
 const score = (item, kind) => rankScore(item, kind).score;
 
 const kindName = { new: '新增', changed: '调整', ended: '结束' };
@@ -109,6 +109,31 @@ top5.forEach((it, i) => {
   md.push(`| ${String(i + 1).padStart(2, '0')} | ${it.title} | ${one} | ${it.kindName} | ${link(it)} |`);
 });
 md.push('');
+
+// ---------- 🎁 主流模型 · 全部免费额度（不截断，只留主流模型） ----------
+const seenFree = new Set();
+const freeAll = [];
+for (const it of s.freeApis || []) {
+  const nm = it.name || it.title || '';
+  if (!nm || /opencode/i.test(nm)) continue;
+  const txt = `${nm} ${it.value || ''}`;
+  if (/订阅/.test(txt) && !/免费/.test(txt)) continue; // 纯订阅/付费的不算免费额度
+  if (!keepItem(it)) continue;
+  const k = nm.replace(/\s+/g, '');
+  if (seenFree.has(k)) continue;
+  seenFree.add(k);
+  freeAll.push(it);
+}
+if (freeAll.length) {
+  md.push(`## 🎁 主流模型 · 全部免费额度（${freeAll.length}）`, '');
+  md.push('赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，全部铺开：', '');
+  freeAll.forEach(it => {
+    const models = modelsFor(it).join('、');
+    const deal = it.deal || it.href || '';
+    md.push(`- [${it.name}](${deal}) — ${it.value || ''}　可跑：${models}`);
+  });
+  md.push('');
+}
 
 const section = (kind, emoji, title) => {
   const arr = s.changes[kind] || [];
