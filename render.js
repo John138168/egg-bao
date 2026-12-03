@@ -29,6 +29,7 @@ const s = JSON.parse(fs.readFileSync(src, 'utf8'));
 
 // ---------- 排序：量大 > 不收费 > 大模型多 ----------
 const { rankScore } = require('./lib/rank');
+const { keepItem, filterList } = require('./lib/filter'); // 主流模型白名单闸门
 const score = (item, kind) => rankScore(item, kind).score;
 
 const kindName = { new: '新增', changed: '调整', ended: '结束' };
@@ -37,6 +38,7 @@ for (const kind of ['new', 'changed', 'ended']) {
   for (const it of s.changes[kind] || []) {
     const _t = (it.title || '') + ' ' + (it.detail || '');
     if (/opencode/i.test(_t)) continue; // OpenCode 永久过滤
+    if (!keepItem(it)) continue; // 主流模型白名单闸门：非 DeepSeek4.1/GLM5.3/Opus5.5/GPT6/Hy4 一律不显示
     all.push({ ...it, kind, kindName: kindName[kind], score: score(it, kind) });
   }
 }
@@ -50,6 +52,7 @@ const push = (it, kind, extra) => {
   const text = `${it.title || it.name || ''} ${it.detail || it.value || ''}`;
   // OpenCode 永久过滤（委托方指定）
   if (/opencode/i.test(text)) return;
+  if (!keepItem(it)) return; // 主流模型白名单闸门
   // 订阅制、纯付费的蛋不算「捡」
   if (/订阅/.test(text) && !/免费/.test(text)) return;
   seen.add(key);
@@ -125,29 +128,32 @@ section('changed', '🔧', '调整');
 // ---------- 榜单外 · 常驻免费额度 ----------
 let EXTRAS = null;
 try { EXTRAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'extras.json'), 'utf8')); } catch (e) {}
-if (EXTRAS && EXTRAS.items && EXTRAS.items.length) {
-  md.push(`## 🧺 榜单外 · 常驻免费额度（${EXTRAS.items.length}）`, '');
+const exItems = EXTRAS && EXTRAS.items ? filterList(EXTRAS.items) : [];
+if (exItems.length) {
+  md.push(`## 🧺 榜单外 · 常驻免费额度（${exItems.length}）`, '');
   md.push(`赛博鸡蛋没覆盖的官方源，核验日期 ${EXTRAS.checked || '-'}，额度以官网为准：`, '');
-  EXTRAS.items.forEach(it => md.push(`- [${it.name}](${it.link}) — ${it.quota}${it.note ? `（${it.note}）` : ''}`));
+  exItems.forEach(it => md.push(`- [${it.name}](${it.link}) — ${it.quota}${it.note ? `（${it.note}）` : ''}`));
   md.push('');
 }
 
 // ---------- 官方入口（注册就送额度） ----------
 let SRC = null;
 try { SRC = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources', 'state', `${today}.json`), 'utf8')); } catch (e) {}
-if (SRC && SRC.keyed && SRC.keyed.length) {
+const keyedItems = SRC && SRC.keyed ? filterList(SRC.keyed) : [];
+if (keyedItems.length) {
   md.push('## 🏛 官方入口 · 注册就送额度', '');
-  SRC.keyed.forEach(s => md.push(`- [${s.name}](${s.signup}) — ${s.status === 'ok' ? '已连通' : '可注册'}`));
+  keyedItems.forEach(s => md.push(`- [${s.name}](${s.signup}) — ${s.status === 'ok' ? '已连通' : '可注册'}`));
   md.push('');
 }
 
 // ---------- AIHOT 补充信源 ----------
 let AIHOT = null;
 try { AIHOT = JSON.parse(fs.readFileSync(path.join(__dirname, 'aihot', `${today}.json`), 'utf8')); } catch (e) {}
-if (AIHOT && AIHOT.length) {
-  md.push(`## 🎯 AIHOT 补充 · 全网免费额度（${AIHOT.length}）`, '');
+const aihotItems = AIHOT ? filterList(AIHOT) : [];
+if (aihotItems.length) {
+  md.push(`## 🎯 AIHOT 补充 · 全网免费额度（${aihotItems.length}）`, '');
   md.push('赛博鸡蛋没覆盖的平台（GetAI Perks / AI Hive 等），登录/认证即用、不充钱：', '');
-  AIHOT.forEach(it => {
+  aihotItems.forEach(it => {
     const one = (it.title || '').replace(/\s+/g, ' ').trim();
     md.push(`- [${one}](${it.url}) — 来源：${it.source}`);
   });
@@ -159,6 +165,7 @@ md.push('- 来源：赛博鸡蛋（saibodan.com）逐条核验，官方链接原
 md.push('- 窗口：当日 00:00–19:00（UTC+8），以站点当期「新增 / 调整 / 结束」为准');
 md.push('- TOP5 排序：**额度量级 > 是否免费 > 模型数量**；10 亿 tokens 一定排在 3 亿前面，免费只在同量级时加分');
 md.push('- 排除：OpenCode 系列（委托方指定永久过滤）');
+md.push('- **只收主流大模型**：DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4（混元 4），其余模型一律不显示');
 md.push('');
 
 const dailyFile = path.join(DAILY_DIR, `${today}.md`);

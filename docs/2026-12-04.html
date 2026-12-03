@@ -1,0 +1,408 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>egg•BAO · 2026-12-04</title>
+<meta name="description" content="egg•BAO · 今日捡鸡蛋了吗？每天一份免费 AI 额度日报">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0d13;color:#e6ebf5;font:15px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:48px 20px 80px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+h1{font-size:44px;line-height:1.05;margin:0;letter-spacing:-1px}
+h1 .accent{background:linear-gradient(92deg,#5eead4,#a3e635);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#8b96ab;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:10px 0 0}
+.date{color:#8b96ab;font-size:14px}
+.verdict{margin:26px 0 22px;padding:16px 18px;border-left:3px solid #5eead4;background:#11161f;border-radius:0 10px 10px 0;color:#c7d2e4}
+.verdict b{color:#5eead4}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 34px}
+.stat{background:#11161f;border:1px solid #1d2534;border-radius:12px;padding:14px 16px}
+.stat .k{font-size:11px;color:#7d8798;letter-spacing:.12em;text-transform:uppercase}
+.stat .v{font-size:28px;font-weight:700;margin-top:4px;letter-spacing:-.5px}
+.stat .v.up{color:#5eead4}.stat .v.down{color:#fb7185}
+h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;margin:38px 0 14px;font-weight:600}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:linear-gradient(180deg,#141a24,#10151d);border:1px solid #1e2735;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.card.first{grid-column:1/-1;border-color:#2a3b4d}
+.card.pool{display:none}
+[data-key].gone{display:none!important}
+.card .rk{position:absolute;top:14px;left:18px;font:600 11px/1 ui-monospace,monospace;color:#0a0d13;background:#5eead4;padding:5px 8px;border-radius:6px;letter-spacing:.08em}
+.card.first .rk{background:#a3e635}
+.card h3{margin:0;font-size:17px;line-height:1.4;padding-left:56px;padding-right:110px}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{color:#5eead4;text-decoration:underline}
+.card .num{position:absolute;top:44px;right:18px;text-align:right}
+.card .num b{display:block;font-size:26px;line-height:1;color:#5eead4;letter-spacing:-.5px}
+.card .num span{font-size:10px;color:#6b7787;letter-spacing:.1em}
+.card p{margin:0;color:#9aa6ba;font-size:13.5px}
+.card .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11.5px;color:#6b7787}
+.why{color:#6b7787;font-size:11.5px}
+.tag{padding:2px 7px;border-radius:5px;border:1px solid #26303f;color:#93a1b5}
+.tag.k-new{color:#5eead4;border-color:#1f4a45}
+.tag.k-chg{color:#fbbf24;border-color:#4a3d1c}
+.tag.k-end{color:#fb7185;border-color:#4a2028}
+.card .acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{font-size:12.5px;padding:6px 11px;border-radius:8px;background:#1b2a33;color:#8ee9d8;text-decoration:none;border:1px solid #24404a}
+.btn.ghost{background:transparent;color:#93a1b5;border-color:#26303f}
+.btn:hover{filter:brightness(1.25)}
+.cand{background:#10151d;border:1px dashed #2a3444;border-radius:12px;padding:13px 76px 13px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:#9aa6ba}
+.list{display:flex;flex-direction:column;gap:0}
+.row{display:flex;gap:12px;align-items:baseline;padding:11px 4px;border-bottom:1px solid #161d28}
+.row .t{flex:1;min-width:0}
+.row .t b{font-weight:600;color:#dfe7f3}
+.row .t i{display:block;font-style:normal;color:#7d8798;font-size:12.5px;margin-top:2px}
+.row .l{white-space:nowrap}
+.src{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.src div{background:#11161f;border:1px solid #1d2534;border-radius:12px;padding:14px 16px;font-size:13px;color:#9aa6ba}
+.src h4{margin:0 0 8px;font-size:13px;color:#dfe7f3}
+.src a{color:#8ee9d8;text-decoration:none;display:block;line-height:1.9}
+.foot{margin-top:44px;color:#5b6675;font-size:12.5px;border-top:1px solid #161d28;padding-top:16px}
+.foot a{color:#7d8798}
+.hint{color:#7d8798;font-size:13px;margin:-6px 0 14px;line-height:1.7}
+.srcchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.schip{padding:6px 12px;border-radius:999px;font-size:12.5px;border:1px solid #1e2735;background:#11161f;color:#8b96ab}
+.schip.ok{border-color:#1f4a3f;background:#0f1f1b;color:#5eead4}
+.schip.miss{border-color:#3a2b1c;background:#1a140e;color:#d3a26a}
+.keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 8px}
+.keyitem{display:flex;flex-direction:column;gap:4px;padding:11px 14px;border:1px solid #1e2735;border-radius:12px;background:#10151d;text-decoration:none;transition:border-color .2s}
+.keyitem:hover{border-color:#2a4a52}
+.keyitem b{color:#dfe7f3;font-size:13.5px;font-weight:600}
+.keyitem i{color:#7d8798;font-size:12px;font-style:normal}
+.keyitem i.ok{color:#5eead4}
+.keyitem i.err{color:#e08a8a}
+.keyitem i.quota{color:#8ee9d8;font-size:12.5px;font-weight:600}
+/* 榜单外：左右滑动 */
+.exwrap{position:relative;margin:0 -6px}
+.exarrows{position:absolute;top:-42px;right:4px;display:flex;gap:6px;z-index:3}
+.exarr{width:30px;height:30px;border-radius:50%;border:1px solid #2a3444;background:#11161f;color:#8b96ab;font-size:18px;line-height:1;cursor:pointer}
+.exarr:hover{color:#5eead4;border-color:#2a4a52;background:#132029}
+.exrail{display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:2px 6px 14px}
+.exrail::-webkit-scrollbar{height:8px}
+.exrail::-webkit-scrollbar-track{background:#0f1520;border-radius:4px}
+.exrail::-webkit-scrollbar-thumb{background:#243040;border-radius:4px}
+.exrail .keyitem{flex:0 0 264px;scroll-snap-align:start;min-height:118px}
+/* 底部往期历史 */
+.hist{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
+.hrow{display:grid;grid-template-columns:118px 96px 1fr 1.2fr;gap:12px;align-items:center;padding:11px 14px;border:1px solid #1e2735;border-radius:12px;background:#10151d;text-decoration:none;transition:border-color .2s,background .2s}
+.hrow:hover{border-color:#2a4a52;background:#131b25}
+.hrow.now{border-color:#2a4a52;background:#0f1f1b}
+.hdate{color:#dfe7f3;font-size:13.5px;font-family:ui-monospace,monospace}
+.hdate i{font-style:normal;color:#5eead4;font-size:11px;margin-left:6px}
+.hnum{display:flex;align-items:baseline;gap:6px}
+.hnum b{font-size:16px;font-family:ui-monospace,monospace}
+.hnum b.up{color:#5eead4}.hnum b.down{color:#e08a8a}.hnum b.flat{color:#7d8798}
+.hnum i{font-style:normal;color:#5b6675;font-size:11px}
+.hcount{color:#8b96ab;font-size:12.5px}
+.htop{color:#7d8798;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){.hrow{grid-template-columns:1fr 88px;gap:6px 10px}.hcount,.htop{grid-column:1/-1}}
+.tag.ok{background:#0f1f1b;color:#5eead4;border-color:#1f4a3f}
+.card,.cand{position:relative}
+.hidebtn{position:absolute;top:10px;right:10px;z-index:3;border:1px solid #243040;background:#0d1219cc;color:#5b6675;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:.6;transition:all .18s;line-height:1.5}
+.hidebtn:hover{color:#e08a8a;border-color:#4a2a2a;opacity:1;background:#1a1214}
+.hidebtn.static{position:static;margin-left:auto;opacity:.45;flex:0 0 auto}
+.railcard .rc-top{display:flex;align-items:center;gap:8px}
+.hiddenbar{display:none;align-items:center;gap:12px;margin:-6px 0 18px;padding:9px 14px;border:1px dashed #2a3444;border-radius:10px;color:#7d8798;font-size:12.5px}
+.hiddenbar b{color:#dfe7f3}
+.hiddenbar button{border:1px solid #2a3444;background:#11161f;color:#8ee9d8;font-size:12px;padding:3px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
+.hiddenbar button:hover{border-color:#2a4a52}
+.railcard.hidden-anim,.card.hidden-anim,.cand.hidden-anim{opacity:0;transform:scale(.97);transition:opacity .2s,transform .2s}
+.railtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.rtab{background:#11161f;border:1px solid #1d2534;color:#8b96ab;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+.rtab:hover{color:#c7d2e4}
+.rtab.active{background:#1b2a33;color:#5eead4;border-color:#2a4a52}
+.railwrap{position:relative;margin:0 -6px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 6px 16px;scroll-behavior:smooth}
+.rail::-webkit-scrollbar{height:8px}
+.rail::-webkit-scrollbar-track{background:#0f1520;border-radius:4px}
+.rail::-webkit-scrollbar-thumb{background:#243040;border-radius:4px}
+.railcard{flex:0 0 300px;scroll-snap-align:start;background:linear-gradient(180deg,#141a24,#10151d);border:1px solid #1e2735;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s}
+.railcard:hover{border-color:#2a4a52}
+.railcard h4{margin:0;font-size:15px;line-height:1.45}
+.railcard h4 a{color:#dfe7f3;text-decoration:none}
+.railcard h4 a:hover{color:#5eead4;text-decoration:underline}
+.railcard p{margin:0;color:#8b96ab;font-size:12.5px;line-height:1.6}
+.railcard .rc-acts{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.railcard .btn{padding:5px 9px;font-size:12px}
+.railcard.hidden{display:none}
+.arrow{position:absolute;top:calc(50% - 8px);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid #2a3444;background:#0f1520cc;color:#8b96ab;font-size:22px;line-height:1;cursor:pointer;z-index:3;backdrop-filter:blur(4px)}
+.arrow:hover{color:#5eead4;border-color:#2a4a52}
+.arrow.l{left:-16px}.arrow.r{right:-16px}
+/* 3D 轮播：中间一张，两边斜叠在后 */
+.cf{position:relative;margin:6px 0 4px;padding:0 52px;overflow:hidden}
+.cf-stage{position:relative;height:322px;perspective:1500px}
+.cf-card{position:absolute;top:0;left:50%;width:440px;margin-left:-220px;height:302px;display:flex;flex-direction:column;gap:10px;padding:16px 20px;border-radius:16px;background:linear-gradient(180deg,#171f2b,#10151d);border:1px solid #22303f;box-shadow:0 22px 48px rgba(0,0,0,.5);transition:transform .55s cubic-bezier(.22,.61,.36,1),opacity .4s;will-change:transform,opacity;backface-visibility:hidden}
+.cf-card h4{margin:0;font-size:16px;line-height:1.45}
+.cf-card h4 a{color:#dfe7f3;text-decoration:none}
+.cf-card h4 a:hover{color:#5eead4;text-decoration:underline}
+.cf-card p{margin:0;color:#8b96ab;font-size:13px;line-height:1.65;flex:1;overflow:hidden}
+.cf-card .rc-acts{margin-top:auto;display:flex;gap:6px;flex-wrap:wrap}
+.cf-card .rc-acts .btn{padding:5px 10px;font-size:12px}
+.cf-arrow{position:absolute;top:calc(50% - 12px);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid #2a3444;background:#0f1520cc;color:#8b96ab;font-size:24px;line-height:1;cursor:pointer;z-index:50;backdrop-filter:blur(6px);transition:.2s}
+.cf-arrow:hover{color:#5eead4;border-color:#2a4a52;background:#132029}
+.cf-arrow.l{left:0}.cf-arrow.r{right:0}
+.cf-count{text-align:center;color:#5b6675;font-size:12px;letter-spacing:.12em;margin-top:10px;font-family:ui-monospace,monospace}
+.cf-count b{color:#5eead4}
+.cf-card.cf-off{opacity:0!important;pointer-events:none!important}
+@media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card.first{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}.cf{padding:0}.cf-stage{height:300px}.cf-card{width:84vw;margin-left:-42vw;height:auto;min-height:270px}.cf-arrow{display:none}}
+</style></head><body><div class="wrap">
+<div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-04 · 抓取 2026-12-04 01:36 (UTC+8)</div></div>
+<div class="verdict">今天免费额度<b>进出持平</b>：0 条新增、0 条结束，另有 0 条口径变动。</div>
+<div class="stats">
+<div class="stat"><div class="k">今日变动</div><div class="v">0</div></div>
+<div class="stat"><div class="k">新增</div><div class="v up">+0</div></div>
+<div class="stat"><div class="k">结束</div><div class="v down">-0</div></div>
+<div class="stat"><div class="k">净流入</div><div class="v up">+0</div></div>
+</div>
+<div class="hiddenbar" id="hiddenbar"><span>已隐藏 <b class="cnt">0</b> 条，7 天内不再出现</span><button id="restoreall">全部恢复</button></div>
+<h2>今日 TOP 5 · 按额度量级</h2><div class="cards">
+<div class="card first" data-key="智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens" data-title="智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens" data-detail="每日3亿tokens" data-quota="3亿">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#01</span>
+  <div class="num"><b>3亿</b><span>Tokens</span></div>
+  <h3><a href="https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens" target="_blank" rel="noopener">智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens</a></h3>
+  <p>每日3亿tokens</p>
+  <div class="meta"><span class="tag k-chg">在售</span><span class="why">3 亿 tokens</span><span class="why">免费</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://x.com/zcode_ai" target="_blank" rel="noopener">官方入口</a></div>
+</div>
+<div class="card" data-key="Notion 会员 3 个月，原生用 Opus 5.5 ¥11.25" data-title="Notion 会员 3 个月，原生用 Opus 5.5 ¥11.25" data-detail="3 个月会员方案，绑定自有账号；官方 20 美元/月" data-quota="免费">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#02</span>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://docs.saibodan.com/notion" target="_blank" rel="noopener">Notion 会员 3 个月，原生用 Opus 5.5 ¥11.25</a></h3>
+  <p>3 个月会员方案，绑定自有账号；官方 20 美元/月</p>
+  <div class="meta"><span class="tag k-chg">在售</span><span class="why">$20</span></div>
+  <div class="acts"><a class="btn" href="https://docs.saibodan.com/notion" target="_blank" rel="noopener">站内详情</a></div>
+</div>
+<div class="card" data-key="百度千帆 Token Plan 个人版" data-title="百度千帆 Token Plan 个人版" data-detail="DeepSeek V4.1 Flash、GLM-5.3 等模型可用，按 Token Plan 计费" data-quota="免费">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#03</span>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/qianfan-token-plan" target="_blank" rel="noopener">百度千帆 Token Plan 个人版</a></h3>
+  <p>DeepSeek V4.1 Flash、GLM-5.3 等模型可用，按 Token Plan 计费</p>
+  <div class="meta"><span class="tag k-chg">在售</span><span class="why">2 个模型</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/qianfan-token-plan" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://cloud.baidu.com/product/codingplan.html" target="_blank" rel="noopener">官方入口</a></div>
+</div>
+<div class="card" data-key="火山引擎方舟 Coding Plan" data-title="火山引擎方舟 Coding Plan" data-detail="DeepSeek V4.1 Flash 系列可用，按 Coding Plan 计费" data-quota="免费">
+  <button class="hidebtn" title="隐藏 7 天">隐藏</button>
+  <span class="rk">#04</span>
+  <div class="num"><b>免费</b><span>在售</span></div>
+  <h3><a href="https://saibodan.com/deals/ark-coding-plan" target="_blank" rel="noopener">火山引擎方舟 Coding Plan</a></h3>
+  <p>DeepSeek V4.1 Flash 系列可用，按 Coding Plan 计费</p>
+  <div class="meta"><span class="tag k-chg">在售</span></div>
+  <div class="acts"><a class="btn" href="https://saibodan.com/deals/ark-coding-plan" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.volcengine.com/activity/codingplan" target="_blank" rel="noopener">官方入口</a></div>
+</div>
+</div>
+<h2>今日全部变动（0）</h2>
+<div class="railtabs">
+  <button class="rtab active" data-f="all">全部 0</button>
+  <button class="rtab" data-f="new">新增 0</button>
+  <button class="rtab" data-f="changed">调整 0</button>
+</div>
+<div class="cf" id="cf">
+<button class="cf-arrow l" data-dir="-1" aria-label="上一张">‹</button>
+<div class="cf-stage" id="cfstage">
+</div>
+<button class="cf-arrow r" data-dir="1" aria-label="下一张">›</button>
+<div class="cf-count"><b id="cfnow">01</b> / <span id="cftotal">0</span></div>
+</div>
+<h2>信息来源</h2><div class="src">
+<div><h4>每天真实抓取</h4>
+<a href="https://saibodan.com/" target="_blank">赛博鸡蛋（变动 + 免费榜）</a>
+<span style="color:#5b6675">每条额度都回链到官方页面核验</span></div>
+<div><h4>官方注册入口</h4>
+<a href="https://open.bigmodel.cn/" target="_blank">智谱 BigModel</a>
+<a href="https://cloud.siliconflow.cn/" target="_blank">硅基流动</a>
+<a href="https://bailian.console.aliyun.com/" target="_blank">阿里百炼</a>
+<a href="https://console.volcengine.com/ark" target="_blank">火山方舟</a>
+<a href="https://console.bce.baidu.com/qianfan/" target="_blank">百度千帆</a>
+<a href="https://console.groq.com/keys" target="_blank">Groq</a>
+<a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a></div>
+<div><h4>口径</h4>
+<span>窗口：当日 00:00–19:00 (UTC+8)</span><br>
+<span>排序：额度量级 &gt; 是否免费 &gt; 模型数量</span><br>
+<span>排除：订阅制、纯付费、OpenCode 系列</span><br>
+<span>只收主流大模型：DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4（混元 4）</span><br>
+<span>零价判定：输入/输出价格都 = 0</span></div>
+</div>
+<h2>往期 · 一共 4 期</h2>
+<p class="hint">点日期看那天的卡片。净流入的数字是「新增 − 结束」，正数说明那天有新的免费额度进来。</p>
+<div class="hist">
+<a class="hrow now" href="./2026-12-04.html">
+  <span class="hdate">2026-12-04<i>今天</i></span>
+  <span class="hnum"><b class="flat">0</b><i>净流入</i></span>
+  <span class="hcount">新增 0 · 调整 0 · 结束 0</span>
+  <span class="htop">智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash T…</span>
+</a>
+<a class="hrow" href="./2026-12-03.html">
+  <span class="hdate">2026-12-03</span>
+  <span class="hnum"><b class="down">-3</b><i>净流入</i></span>
+  <span class="hcount">新增 0 · 调整 9 · 结束 3</span>
+  <span class="htop">星火 X2.6 新用户 10 亿 Tokens 体验额度</span>
+</a>
+<a class="hrow" href="./2026-12-02.html">
+  <span class="hdate">2026-12-02</span>
+  <span class="hnum"><b class="down">-6</b><i>净流入</i></span>
+  <span class="hcount">新增 0 · 调整 8 · 结束 6</span>
+  <span class="htop">星火 X2.6 新用户 10 亿 Tokens 体验额度</span>
+</a>
+<a class="hrow" href="./2026-12-01.html">
+  <span class="hdate">2026-12-01</span>
+  <span class="hnum"><b class="down">-8</b><i>净流入</i></span>
+  <span class="hcount">新增 0 · 调整 21 · 结束 8</span>
+  <span class="htop">星火 X2.6 新用户 10 亿 Tokens 体验额度</span>
+</a>
+</div>
+<div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 每条均附官方链接 · <a href="./index.html">往期</a> · 仓库 <a href="https://github.com/John138168/egg-bao">egg-bao</a></div>
+<script>
+// ---- 隐藏 7 天 ----
+(function(){
+  const KEY='eggbao:hidden:v1', TTL=7*24*3600*1000;
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
+  const save=m=>{try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}};
+  // 仓库清单优先，本地记录叠加；本地可临时恢复（写入过期时间戳覆盖）
+  const SERVER = {"星火 X2.6 新用户 10 亿 Tokens 体验额度":1796763600000};
+  let H=Object.assign({}, SERVER, load());
+  let dirty=false;
+  Object.keys(H).forEach(k=>{ if(!(H[k]>Date.now())){ delete H[k]; dirty=true; } });
+  if(dirty) save(H);
+
+  // TOP5 网格：隐藏后由替补顶上，并重排编号
+  const renumber=()=>{
+    const grid=document.querySelector('.cards'); if(!grid) return;
+    const cards=[...grid.querySelectorAll('.card')].filter(c=>!c.classList.contains('gone'));
+    let shown=0;
+    cards.forEach(c=>{
+      if(shown<5){
+        c.classList.remove('pool'); c.classList.toggle('first', shown===0);
+        const rk=c.querySelector('.rk'); if(rk) rk.textContent='#'+String(shown+1).padStart(2,'0');
+        shown++;
+      } else c.classList.add('pool');
+    });
+    const cand=document.getElementById('candstrip');
+    const np=cards.find(c=>c.classList.contains('pool'));
+    if(cand){
+      if(np){
+        cand.classList.remove('gone');
+        cand.dataset.key=np.dataset.key;
+        const t=cand.querySelector('.candtitle'), d=cand.querySelector('.canddetail'), q=cand.querySelector('.candquota');
+        if(t) t.textContent=np.dataset.title||'';
+        if(d) d.textContent=np.dataset.detail||'';
+        if(q) q.textContent=np.dataset.quota||'';
+      } else cand.classList.add('gone');
+    }
+  };
+
+  const apply=()=>{
+    let n=0;
+    document.querySelectorAll('[data-key]').forEach(el=>{
+      const hid=H[el.dataset.key]&&H[el.dataset.key]>Date.now();
+      el.classList.toggle('gone', !!hid);
+      if(hid)n++;
+    });
+    const bar=document.getElementById('hiddenbar');
+    if(bar){
+      const uniq=new Set(); document.querySelectorAll('[data-key].gone').forEach(e=>uniq.add(e.dataset.key));
+      bar.style.display=uniq.size?'flex':'none';
+      const c=bar.querySelector('.cnt'); if(c)c.textContent=uniq.size;
+    }
+    renumber();
+    window.dispatchEvent(new Event('eggbao:relayout'));
+  };
+  apply();
+
+  document.querySelectorAll('.hidebtn').forEach(b=>{
+    b.addEventListener('click',ev=>{
+      ev.preventDefault(); ev.stopPropagation();
+      const el=b.closest('[data-key]'); if(!el) return;
+      H[el.dataset.key]=Date.now()+TTL; save(H);
+      setTimeout(apply,60);
+    });
+  });
+  const r=document.getElementById('restoreall');
+  if(r) r.addEventListener('click',()=>{
+    H={}; Object.keys(SERVER).forEach(k=>{ H[k]=Date.now()-1; }); // 本地覆盖仓库清单
+    save(H); apply();
+  });
+})();
+
+// ---- 3D 轮播（中间一张，两边斜叠） ----
+(function(){
+  const cf=document.getElementById('cf'); if(!cf) return;
+  const stage=document.getElementById('cfstage');
+  const cards=[...stage.querySelectorAll('.cf-card')];
+  let active=0, filter='all';
+
+  const vis=()=>cards.filter(c=>!c.classList.contains('gone') && !c.classList.contains('cf-hide'));
+
+  function layout(){
+    const v=vis(), n=v.length;
+    if(!n){ return; }
+    active=Math.max(0,Math.min(active,n-1));
+    // 位移按实际宽度算，窄屏自动收窄
+    const W=stage.clientWidth||900;
+    const cw=(v[0]&&v[0].offsetWidth)||440;
+    const gap1=Math.min(cw*0.62, W*0.30);
+    const gap2=Math.min(cw*0.98, W*0.42);
+    cards.forEach(c=>{ if(!v.includes(c)){ c.classList.add('cf-off'); c.style.transform='translateX(0px) rotateY(0deg) scale(.8)'; c.style.zIndex=1; } });
+    v.forEach((c,i)=>{
+      const off=i-active, abs=Math.abs(off);
+      c.classList.toggle('cf-off', abs>3);
+      let x,ry,sc,op,z;
+      const sg=off>0?1:-1;
+      if(off===0){x=0;ry=0;sc=1;op=1;z=40;}
+      else if(abs===1){x=sg*gap1;ry=-sg*24;sc=.87;op=.92;z=30;}
+      else if(abs===2){x=sg*gap2;ry=-sg*32;sc=.77;op=.55;z=20;}
+      else {x=sg*(W*0.55);ry=-sg*38;sc=.7;op=0;z=10;}
+      c.style.transform='translateX('+x+'px) rotateY('+ry+'deg) scale('+sc+')';
+      c.style.opacity=op;
+      c.style.zIndex=z;
+      c.style.pointerEvents=abs>2?'none':'auto';
+    });
+    const now=document.getElementById('cfnow'); if(now) now.textContent=String(active+1).padStart(2,'0');
+    const tot=document.getElementById('cftotal'); if(tot) tot.textContent=n;
+  }
+
+  const go=d=>{ const n=vis().length; if(!n) return; active=(active+d+n)%n; layout(); };
+  cf.querySelectorAll('.cf-arrow').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); go(Number(b.dataset.dir)); }));
+
+  // 榜单外：左右滑动
+  const ex=document.getElementById('exrail');
+  if(ex){
+    document.querySelectorAll('.exarr').forEach(b=>b.addEventListener('click',e=>{
+      e.preventDefault();
+      ex.scrollBy({left:Number(b.dataset.dir)*(ex.clientWidth*0.8),behavior:'smooth'});
+    }));
+  }
+
+  // 点侧边卡翻到那张
+  cards.forEach(c=>c.addEventListener('click',e=>{
+    if(e.target.closest('a,button')) return;
+    const v=vis(), i=v.indexOf(c);
+    if(i>=0 && i!==active){ active=i; layout(); }
+  }));
+
+  // 键盘 + 触摸滑动
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowLeft') go(-1);
+    else if(e.key==='ArrowRight') go(1);
+  });
+  let sx=0;
+  stage.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true});
+  stage.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>40) go(dx<0?1:-1);
+  },{passive:true});
+
+  // 筛选标签
+  document.querySelectorAll('.rtab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.rtab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    filter=t.dataset.f;
+    cards.forEach(c=>c.classList.toggle('cf-hide', filter!=='all' && c.dataset.kind!==filter));
+    active=0; layout();
+  }));
+
+  window.addEventListener('eggbao:relayout',()=>{ active=Math.min(active, Math.max(0,vis().length-1)); layout(); });
+  layout();
+})();
+</script>
+</div></body></html>

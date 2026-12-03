@@ -18,6 +18,7 @@ const s = JSON.parse(fs.readFileSync(src, 'utf8'));
 
 // ---------- 排序：量大 > 不收费 > 大模型多 ----------
 const { rankScore } = require('./lib/rank');
+const { keepItem, filterList } = require('./lib/filter'); // 主流模型白名单闸门
 const score = (item, kind) => rankScore(item, kind).score;
 
 // 额度标签（卡片右上角大字）
@@ -57,6 +58,7 @@ const all = [];
 for (const kind of ['new', 'changed', 'ended']) {
   for (const it of s.changes[kind] || []) {
     if (/opencode/i.test((it.title || '') + ' ' + (it.detail || ''))) continue; // OpenCode 永久过滤
+    if (!keepItem(it)) continue; // 主流模型白名单闸门
     const o = withOfficial(it);
     all.push({ ...o, kind, kindName: kindMeta[kind].name, cls: kindMeta[kind].cls, score: score(it, kind) });
   }
@@ -71,6 +73,7 @@ const push = (it, kind, label) => {
   if (!key || seen.has(key)) return;
   const text = `${title} ${o.detail || o.value || ''}`;
   if (/订阅/.test(text) && !/免费/.test(text)) return;
+  if (!keepItem(it)) return; // 主流模型白名单闸门
   seen.add(key);
   pool.push({
     title, detail: o.detail || o.value || '',
@@ -329,11 +332,12 @@ page.push(`</div>
 // ===== 榜单外 · 常驻免费额度 =====
 let EXTRAS = null;
 try { EXTRAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'extras.json'), 'utf8')); } catch (e) {}
-if (EXTRAS && EXTRAS.items && EXTRAS.items.length) {
-  page.push(`<h2>榜单外 · 常驻免费额度（${EXTRAS.items.length}）</h2>`);
+const exItems = EXTRAS && EXTRAS.items ? filterList(EXTRAS.items) : [];
+if (exItems.length) {
+  page.push(`<h2>榜单外 · 常驻免费额度（${exItems.length}）</h2>`);
   page.push(`<p class="hint">赛博鸡蛋没覆盖到的官方源，长期有效那种。额度以官网为准，核验日期 ${esc(EXTRAS.checked || '')}。</p>`);
   page.push(`<div class="exwrap"><div class="exarrows"><button class="exarr" data-dir="-1" aria-label="向左">‹</button><button class="exarr" data-dir="1" aria-label="向右">›</button></div><div class="exrail" id="exrail">`);
-  EXTRAS.items.forEach(it => {
+  exItems.forEach(it => {
     page.push(`<a class="keyitem" href="${esc(it.link)}" target="_blank" rel="noopener">
   <b>${esc(it.name)}</b>
   <i class="quota">${esc(it.quota)}</i>
@@ -349,13 +353,12 @@ try { SRC = JSON.parse(fs.readFileSync(path.join(__dirname, 'sources', 'state', 
 
 const fmtCtx = n => n >= 1000000 ? (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1000 ? Math.round(n / 1000) + 'K' : String(n);
 
-if (SRC) {
-  const or = SRC.openrouter || {}, ca = SRC.coolai || {}, keyed = SRC.keyed || [];
-  const okKeyed = keyed.filter(x => x.status === 'ok').length;
+const keyedSrc = SRC ? filterList(SRC.keyed || []) : [];
+if (keyedSrc.length) {
   page.push(`<h2>官方入口 · 注册就送额度</h2>`);
   page.push(`<p class="hint">榜单里的额度都是从这些官方站领的。直接点进去注册，不用等我这边。</p>`);
   page.push(`<div class="keygrid">`);
-  keyed.forEach(s => {
+  keyedSrc.forEach(s => {
     const st = s.status === 'ok' ? `<i class="ok">已连通</i>` : s.status === 'error' ? `<i class="err">接口异常</i>` : `<i>可注册</i>`;
     page.push(`<a class="keyitem" href="${esc(s.signup)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b>${st}</a>`);
   });
@@ -365,11 +368,12 @@ if (SRC) {
 // ===== AIHOT 补充信源 =====
 let AIHOT = null;
 try { AIHOT = JSON.parse(fs.readFileSync(path.join(__dirname, 'aihot', `${today}.json`), 'utf8')); } catch (e) {}
-if (AIHOT && AIHOT.length) {
-  page.push(`<h2>AIHOT 补充 · 全网免费额度（${AIHOT.length}）</h2>`);
+const aihotItems = AIHOT ? filterList(AIHOT) : [];
+if (aihotItems.length) {
+  page.push(`<h2>AIHOT 补充 · 全网免费额度（${aihotItems.length}）</h2>`);
   page.push(`<p class="hint">赛博鸡蛋没覆盖的平台（GetAI Perks / AI Hive 等），登录/认证即用、不充钱。</p>`);
   page.push(`<div class="keygrid">`);
-  AIHOT.forEach(it => {
+  aihotItems.forEach(it => {
     const one = (it.title || '').replace(/\s+/g, ' ').trim();
     page.push(`<a class="keyitem" href="${esc(it.url)}" target="_blank" rel="noopener"><b>${esc(one.slice(0, 60))}</b><span style="color:#5b6675;font-size:11px">${esc(it.source)}</span></a>`);
   });
@@ -392,6 +396,7 @@ page.push(`<h2>信息来源</h2><div class="src">
 <span>窗口：当日 00:00–19:00 (UTC+8)</span><br>
 <span>排序：额度量级 &gt; 是否免费 &gt; 模型数量</span><br>
 <span>排除：订阅制、纯付费、OpenCode 系列</span><br>
+<span>只收主流大模型：DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4（混元 4）</span><br>
 <span>零价判定：输入/输出价格都 = 0</span></div>
 </div>`);
 

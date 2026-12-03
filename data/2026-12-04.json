@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-03T17:34:03.140Z",
+  "counts": {
+    "new": 0,
+    "changed": 0,
+    "ended": 0,
+    "net": 0
+  },
+  "top5": [
+    {
+      "title": "智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens",
+      "detail": "每日3亿tokens",
+      "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+      "official": "",
+      "kindName": "在售",
+      "score": 89.6
+    },
+    {
+      "title": "Notion 会员 3 个月，原生用 Opus 5.5 ¥11.25",
+      "detail": "3 个月会员方案，绑定自有账号；官方 20 美元/月",
+      "deal": "https://docs.saibodan.com/notion/",
+      "official": "",
+      "kindName": "在售",
+      "score": 4.6
+    },
+    {
+      "title": "百度千帆 Token Plan 个人版",
+      "detail": "DeepSeek V4.1 Flash、GLM-5.3 等模型可用，按 Token Plan 计费",
+      "deal": "https://saibodan.com/deals/qianfan-token-plan",
+      "official": "",
+      "kindName": "在售",
+      "score": 3
+    },
+    {
+      "title": "火山引擎方舟 Coding Plan",
+      "detail": "DeepSeek V4.1 Flash 系列可用，按 Coding Plan 计费",
+      "deal": "https://saibodan.com/deals/ark-coding-plan",
+      "official": "",
+      "kindName": "在售",
+      "score": 1
+    }
+  ],
+  "all": []
+}

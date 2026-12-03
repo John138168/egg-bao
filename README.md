@@ -8,27 +8,28 @@
 
 一个模型一条、每一条都带官方链接，不给「听说」这种货。
 
-## 最新一期 · [2026-12-03](daily/2026-12-03.md)
+## 最新一期 · [2026-12-04](daily/2026-12-04.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-04 00:08 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-04 01:34 (UTC+8)
 
-**一句话**：免费额度**净流出 -3**：0 条新增，3 条结束。
+**一句话**：免费额度**进出持平**：0 条新增，0 条结束。
 
 ## 🥚 今日 TOP5
 
 | # | 项目 | 一句话 | 状态 | 链接 |
 |---|---|---|---|---|
-| 01 | 星火 X2.6 新用户 10 亿 Tokens 体验额度 | 新用户领 10 亿 Tokens 体验额度 | 在售 | [站内](https://saibodan.com/deals/xfyun-free-quota) |
-| 02 | Today AI：注册领 3 亿 Tokens＋3 个月 Pro，基础版永久免费 | 注册即领 3 亿 Tokens＋3 个月 Pro；额度按模型倍率扣… | 在售 | [站内](https://saibodan.com/deals/today-ai-free-pro) |
-| 03 | 智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens | 每日3亿tokens | 在售 | [站内](https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens) |
-| 04 | 七牛云 Conatus Free：每日 1 亿 Token 免费模型 | 每日 1 亿 Token，实名即用 | 在售 | [站内](https://saibodan.com/deals/qiniu-conatus-free) |
-| 05 | 智谱 AutoClaw 新用户注册领 2 亿 Tokens | 新用户注册领 2 亿 Tokens；另有每周登录领 1 亿 Tokens 与… | 在售 | [站内](https://saibodan.com/deals/zhipu-autoclaw) |
+| 01 | 智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens | 每日3亿tokens | 在售 | [站内](https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens) |
+| 02 | Notion 会员 3 个月，原生用 Opus 5.5 ¥11.25 | 3 个月会员方案，绑定自有账号；官方 20 美元/月 | 在售 | [站内](https://docs.saibodan.com/notion/) |
+| 03 | 百度千帆 Token Plan 个人版 | DeepSeek V4.1 Flash、GLM-5.3 等模型可用，按… | 在售 | [站内](https://saibodan.com/deals/qianfan-token-plan) |
+| 04 | 火山引擎方舟 Coding Plan | DeepSeek V4.1 Flash 系列可用，按 Coding Plan… | 在售 | [站内](https://saibodan.com/deals/ark-coding-plan) |
 
-## 🔧 调整（10）
+## 📏 口径
 
+- 来源：赛博鸡蛋（saibodan.com）逐条核验，官方链接原样保留
 
 ## 往期
 
+- [2026-12-04](daily/2026-12-04.md)
 - [2026-12-03](daily/2026-12-03.md)
 - [2026-12-02](daily/2026-12-02.md)
 - [2026-12-01](daily/2026-12-01.md)
