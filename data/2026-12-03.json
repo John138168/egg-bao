@@ -1,11 +1,11 @@
 {
   "date": "2026-12-03",
-  "generatedAt": "2026-12-02T18:01:24.049Z",
+  "generatedAt": "2026-12-03T11:26:46.000Z",
   "counts": {
     "new": 0,
-    "changed": 0,
-    "ended": 0,
-    "net": 0
+    "changed": 9,
+    "ended": 3,
+    "net": -3
   },
   "top5": [
     {
@@ -49,5 +49,114 @@
       "score": 78.4
     }
   ],
-  "all": []
+  "all": [
+    {
+      "title": "OpenRouter 免费模型与免费档限速",
+      "detail": "免费模型清单里 recursive/flint-v1.0:free 换为 recursive/flint-v1.1:free；目录条目 46…",
+      "deal": "https://saibodan.com/deals/openrouter-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "GitHub Copilot 免费档",
+      "detail": "模型口径更新：台账原写免费档可用「GPT-5 mini 与 Copilot Fusion Standard」，官方现列模型表已无 GPT-5…",
+      "deal": "https://saibodan.com/deals/github-copilot-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 57.6
+    },
+    {
+      "title": "阿里云 千问办公 新注册积分与每日登录积分",
+      "detail": "已结束→官方权益页重新在架：千问办公「免费体验」卡今日仍展示 2,000 新注册积分与每日登录 100 积分，卡片未写截止日",
+      "deal": "https://saibodan.com/deals/aliyun-qwenwork-free-credits",
+      "official": "https://www.aliyun.com/benefit",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "GitHub Advanced Security 自助试用（GitHub 企业账号 owner，免费 30 天）",
+      "detail": "资格口径变化：原写「GitHub 企业账号 owner 同样可开」，官方试用文档现明确自助试用仅面向 GitHub Team 组织的 own…",
+      "deal": "https://saibodan.com/deals/github-ghas-team-trial",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "ElevenLabs Creator 首月 5 折（$11/月）",
+      "detail": "黑五年付首年 $99（至 2026-12-01）已结束；页面现为月付首月 $11/次月 $22、年付 $220（$18.33/月）",
+      "deal": "https://saibodan.com/deals/elevenlabs",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 4.2
+    },
+    {
+      "title": "Recursive Flint 1.1（原 Flint 40B）：OpenRouter 限时免费",
+      "detail": "recursive/flint-v1.0:free 自 2026-12-02 起无 provider 提供，官方改由 recursive/f…",
+      "deal": "https://saibodan.com/deals/flint-40b-free-openrouter-opencode",
+      "official": "https://openrouter.ai/recursive/flint-v1.1:free",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "华为云码道 个人版每日签到领积分（50/100/150）",
+      "detail": "新用户注册积分由误写的 4,000 更正为官方现行 300 积分（学生认证仍 4,000、套餐升级 10,000）；删除官方套餐表查不到的「…",
+      "deal": "https://saibodan.com/deals/huawei-codearts-daily-checkin",
+      "official": "https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "OpenRouter：HeyGen Voice Turbo 限时免费",
+      "detail": "原 11-30 截止日已过，官方模型页仍标 Price Free 且未给新截止日；台账「免费用到 11-30」表述已不成立",
+      "deal": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "Evalship 免费档：每月 5,000 条评测事件",
+      "detail": "免费档评测事件由每月 5,000 条提高到 250,000 条（Pro 100 万、Business 500 万）",
+      "deal": "https://saibodan.com/deals/evalship-free-plan",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 57.6
+    },
+    {
+      "title": "学生免费 4 个月 ChatGPT Work（美国高校）",
+      "detail": "符合资格的美国高校在读学生：4 个免费月账期含 ChatGPT Work，2026-10-31 前领取；需有效付款方式，到期按 $20/月续…",
+      "deal": "https://saibodan.com/deals/openai-students-work",
+      "official": "https://chatgpt.com/students/2026",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992.4
+    },
+    {
+      "title": "Inference.net Pay as you go 免费层：每月 100 万网关请求",
+      "detail": "Inference.net 免费层：$0 起用，每月 100 万网关请求 + 100 万 tracing，30 req/min；模型调用另计…",
+      "deal": "https://saibodan.com/deals/inference-net-open-source-grants",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -956
+    },
+    {
+      "title": "OpenRouter Crouton Alpha 隐身模型免费预览（1M 上下文）",
+      "detail": "OpenRouter 隐身模型 Crouton Alpha 免费预览：1M 上下文，主打 coding 与 agent 子任务（11-03 …",
+      "deal": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -956
+    }
+  ]
 }

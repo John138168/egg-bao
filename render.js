@@ -141,6 +141,19 @@ if (SRC && SRC.keyed && SRC.keyed.length) {
   md.push('');
 }
 
+// ---------- AIHOT 补充信源 ----------
+let AIHOT = null;
+try { AIHOT = JSON.parse(fs.readFileSync(path.join(__dirname, 'aihot', `${today}.json`), 'utf8')); } catch (e) {}
+if (AIHOT && AIHOT.length) {
+  md.push(`## 🎯 AIHOT 补充 · 全网免费额度（${AIHOT.length}）`, '');
+  md.push('赛博鸡蛋没覆盖的平台（GetAI Perks / AI Hive 等），登录/认证即用、不充钱：', '');
+  AIHOT.forEach(it => {
+    const one = (it.title || '').replace(/\s+/g, ' ').trim();
+    md.push(`- [${one}](${it.url}) — 来源：${it.source}`);
+  });
+  md.push('');
+}
+
 md.push('## 📏 口径', '');
 md.push('- 来源：赛博鸡蛋（saibodan.com）逐条核验，官方链接原样保留');
 md.push('- 窗口：当日 00:00–19:00（UTC+8），以站点当期「新增 / 调整 / 结束」为准');

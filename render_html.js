@@ -362,6 +362,20 @@ if (SRC) {
   page.push(`</div>`);
 }
 
+// ===== AIHOT 补充信源 =====
+let AIHOT = null;
+try { AIHOT = JSON.parse(fs.readFileSync(path.join(__dirname, 'aihot', `${today}.json`), 'utf8')); } catch (e) {}
+if (AIHOT && AIHOT.length) {
+  page.push(`<h2>AIHOT 补充 · 全网免费额度（${AIHOT.length}）</h2>`);
+  page.push(`<p class="hint">赛博鸡蛋没覆盖的平台（GetAI Perks / AI Hive 等），登录/认证即用、不充钱。</p>`);
+  page.push(`<div class="keygrid">`);
+  AIHOT.forEach(it => {
+    const one = (it.title || '').replace(/\s+/g, ' ').trim();
+    page.push(`<a class="keyitem" href="${esc(it.url)}" target="_blank" rel="noopener"><b>${esc(one.slice(0, 60))}</b><span style="color:#5b6675;font-size:11px">${esc(it.source)}</span></a>`);
+  });
+  page.push(`</div>`);
+}
+
 page.push(`<h2>信息来源</h2><div class="src">
 <div><h4>每天真实抓取</h4>
 <a href="https://saibodan.com/" target="_blank">赛博鸡蛋（变动 + 免费榜）</a>

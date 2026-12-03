@@ -14,6 +14,9 @@ echo "===== $(date '+%F %T') 开始 $D =====" >> "$LOG"
 # 1.5) 官方源头直查（OpenRouter 定价表 / cool-ai-stuff / 有 key 的国内厂商）
 node sources/fetch_sources.js "$D" >> "$LOG" 2>&1
 
+# 1.6) AIHOT 补充信源（GetAI Perks / AI Hive 等，抓赛博鸡蛋覆盖不到的平台）
+bash aihot-bridge.sh > "aihot/${D}.json" 2>>"$LOG"
+
 # 2) 渲染卡片日报
 node render.js "$D" >> "$LOG" 2>&1
 node render_html.js "$D" >> "$LOG" 2>&1
