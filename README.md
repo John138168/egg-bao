@@ -10,7 +10,7 @@
 
 ## 最新一期 · [2026-12-04](daily/2026-12-04.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-04 02:00 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-04 02:02 (UTC+8)
 
 **一句话**：免费额度**进出持平**：0 条新增，0 条结束。
 
@@ -24,7 +24,7 @@
 | 04 | 移动云 MoMA 新用户 2,500 万 Tokens 试用 | 2,500 万 tokens，领取后 30 天内有效，活动期至 12-31 | 在售 | [站内](https://saibodan.com/deals/yidong-moma-25m-free-tokens) |
 | 05 | 商汤日日新 Token Plan 公测期免费（最多 20 个 API Key） | 12万积分/5h·120万/周 | 在售 | [站内](https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta) |
 
-## 🎁 主流模型 · 全部免费额度（32）
+> 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，按大厂 / 中小厂分开：
 
 
 ## 往期

@@ -30,6 +30,7 @@ const s = JSON.parse(fs.readFileSync(src, 'utf8'));
 // ---------- 排序：量大 > 不收费 > 大模型多 ----------
 const { rankScore } = require('./lib/rank');
 const { keepItem, filterList, modelsFor } = require('./lib/filter'); // 主流模型白名单闸门
+const { isMajor } = require('./lib/vendor'); // 大厂 / 中小厂
 const score = (item, kind) => rankScore(item, kind).score;
 
 const kindName = { new: '新增', changed: '调整', ended: '结束' };
@@ -124,15 +125,22 @@ for (const it of s.freeApis || []) {
   seenFree.add(k);
   freeAll.push(it);
 }
-if (freeAll.length) {
-  md.push(`## 🎁 主流模型 · 全部免费额度（${freeAll.length}）`, '');
-  md.push('赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，全部铺开：', '');
-  freeAll.forEach(it => {
+const majorFree = freeAll.filter(it => isMajor(it));
+const minorFree = freeAll.filter(it => !isMajor(it));
+const dumpFree = (title, arr) => {
+  if (!arr.length) return;
+  md.push(`## ${title}（${arr.length}）`, '');
+  arr.forEach(it => {
     const models = modelsFor(it).join('、');
     const deal = it.deal || it.href || '';
     md.push(`- [${it.name}](${deal}) — ${it.value || ''}　可跑：${models}`);
   });
   md.push('');
+};
+if (freeAll.length) {
+  md.push('> 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，按大厂 / 中小厂分开：', '');
+  dumpFree('🏢 大厂官方 · 主流模型免费额度', majorFree);
+  dumpFree('🏪 中小厂福利 · 主流模型免费额度', minorFree);
 }
 
 const section = (kind, emoji, title) => {
