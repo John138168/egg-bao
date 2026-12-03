@@ -1,0 +1,6 @@
+[
+{"model":"zcode/GLM-5.3-Flash","http":"429","secs":"5.028799","snippet":"{\"error\":{\"code\":\"user_model_rate_limited\",\"message\":\"ZCode: ZCode's Z.ai coding plan key: ECONNRESET: The socket connection was closed unexpectedly. For more i"},
+{"model":"zcode/GLM-5.4","http":"429","secs":"0.016342","snippet":"{\"error\":{\"code\":\"user_model_rate_limited\",\"message\":\"ZCode: ZCode's Z.ai coding plan key: ECONNRESET: The socket connection was closed unexpectedly. For more i"},
+{"model":"xfyun-maas/spark-x2.6","http":"200","secs":"4.301678","snippet":"{\"choices\":[{\"finish_reason\":\"length\",\"index\":0,\"message\":{\"content\":null,\"reasoning_content\":\"The user explicitly asked me to reply with the single word 'ok'. "},
+{"model":"sensenova/sensenova-6.8-flash-lite","http":"200","secs":"8.413185","snippet":"{\"id\":\"12c0eab1eaa24ce4ac559d47e2cda56f\",\"created\":1796173292,\"model\":\"sensenova/sensenova-6.8-flash-lite\",\"object\":\"chat.completion\",\"choices\":[{\"index\":0,\"mes"},
+{"model":"tokenrhythm/xing4.1-preview","http":"200","secs":"23.647817","snippet":"{\"id\":\"chatcmpl-132f9ff4-5462-9848-adf6-6e1c490aa8fe\",\"created\":1796173316,\"model\":\"tokenrhythm/xing4.1-preview\",\"object\":\"chat.completion\",\"choices\":[{\"finish_"}]

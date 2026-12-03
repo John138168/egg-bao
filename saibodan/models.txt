@@ -1,0 +1,8 @@
+# 每行一个模型全名，探测顺序即此顺序
+# 以 exclude.json 里 providers 开头的行会在 run_daily.sh 里被自动剔除
+# 找不到的（线路已删/404）直接删掉，不要留在这里等它恢复
+zcode/GLM-5.3-Flash
+zcode/GLM-5.4
+xfyun-maas/spark-x2.6
+sensenova/sensenova-6.8-flash-lite
+tokenrhythm/xing4.1-preview

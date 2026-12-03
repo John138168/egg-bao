@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
-const STATE_DIR = path.join(ROOT, '..', 'saibodan', 'state');
+const STATE_DIR = path.join(ROOT, 'saibodan', 'state');
 const OUT = path.join(ROOT, 'docs');
 fs.mkdirSync(OUT, { recursive: true });
 

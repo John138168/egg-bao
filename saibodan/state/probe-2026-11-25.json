@@ -1,0 +1,3 @@
+[
+{"model":"today/deepseek","http":"200","secs":"3.737320","snippet":"{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"ok\",\"role\":\"assistant\"}}],\"created\":1795620388,\"id\":\"chatcmpl-497c6bba441d88596e0702204a31c7"},
+{"model":"today/glm-5.3","http":"200","secs":"2.757214","snippet":"{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"ok\",\"role\":\"assistant\"}}],\"created\":1795620392,\"id\":\"chatcmpl-8f154bb965c80525aaef9009d44845"}]

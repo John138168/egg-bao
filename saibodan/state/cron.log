@@ -1,0 +1,80 @@
+[1/4] 抓取 2026-11-29
+{
+  "date": "2026-11-29",
+  "freeApis": 97,
+  "new": 0,
+  "changed": 14,
+  "ended": 4,
+  "newTitles": [],
+  "endedTitles": [
+    "Step Plan 限时免费体验",
+    "ZCode 订阅 8 折展示价（性质待核验）",
+    "豆包（工作）再送订阅权益（媒体报道，待官方确认）",
+    "WorkBuddy Hy4 Challenge：报名即得 200 credits（Round 2 至 11-20）"
+  ]
+}
+[2/4] 开启免费线路
+[3/4] 实测免费模型（已剔除过滤名单）
+[4/4] 出战报
+C:\Users\Q\AppData\Roaming\alma\workspaces\default\saibodan\reports\2026-11-29.md
+[1/4] 抓取 2026-11-30
+{
+  "date": "2026-11-30",
+  "freeApis": 97,
+  "new": 0,
+  "changed": 8,
+  "ended": 3,
+  "newTitles": [],
+  "endedTitles": [
+    "PixVerse / Seko / 可灵免费积分传闻（官方页无对应文案，待核验）",
+    "Yotta Shakti Studio 新用户 ₹10,000 免费额度（30 天）",
+    "Pika H3 Flex 订阅用户每天 15 次免费生成（至 11-15）"
+  ]
+}
+[2/4] 开启免费线路
+[3/4] 实测免费模型（已剔除过滤名单）
+[4/4] 出战报
+C:\Users\Q\AppData\Roaming\alma\workspaces\default\saibodan\reports\2026-11-30.md
+[1/4] 抓取 2026-12-01
+{
+  "date": "2026-12-01",
+  "freeApis": 97,
+  "new": 0,
+  "changed": 22,
+  "ended": 8,
+  "newTitles": [],
+  "endedTitles": [
+    "ZCode Weekend Plan（额度待核验）",
+    "Builders Week 免费周末：GLM 5.3 Flash 全账号免费",
+    "Fireworks：Muse Glimmer 30B 的 SFT 训练免费至 11-30",
+    "Gemini 4 Argon 首发五折：输入 $2、输出 $10 每百万 token（至 11-30）",
+    "智谱 ZCode 邀请好友得 Token Boost（10-12 至 11-13）",
+    "Cursor 企业版客户免费拿 Kilo Enterprise（剩余合约期，最长 12 个月）",
+    "OpenRouter：混元 Hy4 Flash 上线限时五折（至 11-30）",
+    "Gemini 4 Carbon 首发价：输入 $2 / 输出 $10 每百万 token（12-01 起翻倍）"
+  ]
+}
+[1.5/4] 给新条目补官方入口
+[2/4] 开启免费线路
+[3/4] 实测免费模型（已剔除过滤名单）
+[4/4] 出战报
+C:\Users\Q\AppData\Roaming\alma\workspaces\default\saibodan\reports\2026-12-01.md
+[1/4] 抓取 2026-12-03
+{
+  "date": "2026-12-03",
+  "freeApis": 97,
+  "new": 0,
+  "changed": 10,
+  "ended": 3,
+  "newTitles": [],
+  "endedTitles": [
+    "学生免费 4 个月 ChatGPT Work（美国高校）",
+    "Inference.net Pay as you go 免费层：每月 100 万网关请求",
+    "OpenRouter Crouton Alpha 隐身模型免费预览（1M 上下文）"
+  ]
+}
+[1.5/4] 给新条目补官方入口
+[2/4] 开启免费线路
+[3/4] 实测免费模型（已剔除过滤名单）
+[4/4] 出战报
+C:\Users\Q\AppData\Roaming\alma\workspaces\default\saibodan\reports\2026-12-03.md

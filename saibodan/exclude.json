@@ -1,0 +1,5 @@
+{
+  "_comment": "永久过滤名单：命中的线路不扫描、不接入、不进战报",
+  "providers": ["opencode-zen-free"],
+  "keywords": ["OpenCode", "opencode"]
+}

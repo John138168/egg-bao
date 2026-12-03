@@ -1,0 +1,71 @@
+name: egg-bao daily
+
+on:
+  schedule:
+    # 每天 01:00 UTC = 09:00 北京时间
+    - cron: '0 1 * * *'
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install deps (saibodan)
+        working-directory: saibodan
+        run: npm install --omit=dev 2>/dev/null || true
+
+      - name: Install deps (egg-daily)
+        working-directory: egg-daily
+        run: npm install --omit=dev 2>/dev/null || true
+
+      - name: 1. Scrape saibodan
+        working-directory: saibodan
+        run: node scrape.js
+
+      - name: 1.5 Fill official links
+        working-directory: saibodan
+        run: node fill_official.js 6 >/dev/null 2>&1
+
+      - name: 3. Probe free models
+        working-directory: saibodan
+        run: |
+          EXCL=$(node -e "console.log(require('./exclude.json').providers.join('|'))")
+          D=$(date +%F)
+          MODELS=$(grep -v '^#' models.txt | grep -v '^$' | grep -vE "^($EXCL)/" | tr '\n' ' ')
+          MODELS="$MODELS" bash probe.sh "state/probe-$D.json" >/dev/null 2>&1 || true
+
+      - name: 4. Report
+        working-directory: saibodan
+        run: node report.js "$(date +%F)"
+
+      - name: 5. Render egg-bao
+        working-directory: egg-daily
+        run: |
+          D=$(date +%F)
+          node render.js "$D"
+          node render_html.js "$D"
+
+      - name: 6. Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "chore: egg-bao daily $(date +%F)"
+            git push
+          fi

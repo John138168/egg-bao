@@ -1,0 +1,882 @@
+{
+  "date": "2026-11-25",
+  "episode": "https://saibodan.com/episodes/deals-2026-11-25",
+  "counts": {
+    "freeApis": 97,
+    "rankRows": 254
+  },
+  "changes": {
+    "new": [
+      {
+        "title": "DeepAI Code：免费桌面端 AI 编程助手（12 款模型不限量 + 每日 250 Theos）",
+        "detail": "12模型不限量+日250额度"
+      }
+    ],
+    "changed": [
+      {
+        "title": "智谱 GLM Coding Plan",
+        "detail": "可用模型新增 GLM-5.4（1M 上下文），并新增 2026-11-24 至 12-24 的 GLM-5.3-Flash 抵扣减半限时活动"
+      },
+      {
+        "title": "智谱 Flash 系列免费模型与 Batch 折扣",
+        "detail": "免费清单更新：新增 GLM-4.5-Flash、GLM-4-Flash-250414；GLM-4V-Flash 已不在官方免费清单，从 va…"
+      },
+      {
+        "title": "OpenCode Go 低价订阅",
+        "detail": "模型清单 31 → 32 个，新增 HungerG 模型与 HungerG Free 限时免费模型"
+      },
+      {
+        "title": "OpenAI 部分模型限时促销价",
+        "detail": "12-31 到期的促销名单由 1 款扩到 7 款（新增 GPT-6.2 Astra for Law、GPT-6 Rosalind 与四款 H…"
+      },
+      {
+        "title": "OpenRouter 免费模型与免费档限速",
+        "detail": "目录 476→470 条、:free 12→11 个、零价 15→14 个，dots-3-note-preview:free 下线"
+      },
+      {
+        "title": "Claude 符合条件计划的免费额度重置",
+        "detail": "页面改为五小时/每周/Fable 三类重置并明确手机 App 可用，Duet 预览批次段落已下架"
+      },
+      {
+        "title": "Claude Sonnet 5 每百万 token 输入 2 美元、输出 10 美元",
+        "detail": "expires 由「官方定价页（2026-11-23 抓取）…」的抓取日期口径，改写为 2026-11-25 复核的现行条款，去掉会随日期变…"
+      },
+      {
+        "title": "WorkBuddy 限时双倍 Credits",
+        "detail": "活动状态由「已结束」改回「在售」：2026-11-25 官方产品页仍展示限时双倍 Credits 活动；expires 由无起止日期改为「页…"
+      },
+      {
+        "title": "ElevenLabs Creator 首月 5 折（$11/月）",
+        "detail": "新增黑五年付口径：Creator 首年 $99（后 $220/年）至 2026-12-01；首月 $11 优惠官方写明只能用一次"
+      },
+      {
+        "title": "LibTV 首页限时活动：MAGI-2 首发价与年卡优惠",
+        "detail": "双11「五大模型零积分畅用最高14天」横幅下线，改为 MAGI-2 首发价与年卡优惠活动"
+      },
+      {
+        "title": "商汤日日新 Token Plan 公测期免费（¥0/月，最多 20 个 API Key）",
+        "detail": "免费档可用模型由 6.8 Flash Lite 与 U1 Fast 改为 6.8 Flash 与 U1.6 Lite"
+      },
+      {
+        "title": "ChatGPT for Clinicians 认证医护免费版（美国）",
+        "detail": "官方口径由「At launch 免费」改为直接写免费，未给截止日"
+      },
+      {
+        "title": "Simular Box 免费云电脑给 AI 用",
+        "detail": "计费由 100 credits/小时改为 200 credits/小时（4 vCPU / 8 GB），5,000 免费 credits 折算…"
+      },
+      {
+        "title": "Krea 黑色星期五生成式 AI 模型价格优惠（至 11-30）",
+        "detail": "倒计时在 11-25 仍显示 1 天 7 小时（与 11-23/11-24 相同），原「约 2026-11-24 到期」的判断作废，改为倒计…"
+      },
+      {
+        "title": "Zed 学生计划：Zed Pro 免费 12 个月，每月 $10 AI 额度",
+        "detail": "每月 $10 托管 AI 额度确认只用于 GPT Luna，其他模型需自备 key"
+      },
+      {
+        "title": "AI Song Generator 免费档：每天 20 credits（约 4 首 AI 歌曲）",
+        "detail": "补充官方限制：免费试用额度用完后每日 20 credits 不再刷新"
+      }
+    ],
+    "ended": [
+      {
+        "title": "华为小艺 Work 上线（福利未核验）",
+        "detail": "华为小艺 Work 上线：面向办公、代码与设计的 AI 工作助理，支持手机、平板与电脑跨端协同（免费 AI 点待官方确认）"
+      },
+      {
+        "title": "OpenRouter Crouton Alpha 隐身模型免费预览（1M 上下文）",
+        "detail": "OpenRouter 隐身模型 Crouton Alpha 免费预览：1M 上下文，主打 coding 与 agent 子任务（11-03 …"
+      }
+    ]
+  },
+  "freeApis": [
+    {
+      "href": "https://saibodan.com/deals/xfyun-free-quota",
+      "name": "星火 X2.6 新用户 10 亿 Tokens 体验额度",
+      "value": "新用户领 10 亿 Tokens 体验额度",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·旗舰"
+    },
+    {
+      "href": "https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta",
+      "name": "商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）",
+      "value": "12万积分/5h·120万/周",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·旗舰"
+    },
+    {
+      "href": "https://saibodan.com/deals/bailu-ai-free-api",
+      "name": "武汉白鹿（BaiLu）：免费开放平台，含 bailu-2.8 / 2.9-preview 与多模态能力",
+      "value": "无充值入口，互邀每天领额度；bailu-2.8 / 2.9-preview 与生图生视频全套免费用",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·旗舰"
+    },
+    {
+      "href": "https://saibodan.com/deals/tavily-researcher-free",
+      "name": "Tavily AI Researcher 免费计划每月 1,000 API Credits",
+      "value": "Tavily 每月 1,000 API credits 免信用卡；另设学生免费通道",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/deepgram-200-free-credit",
+      "name": "Deepgram Free 档 $200 免费额度，用完后按量付费",
+      "value": "Deepgram Free 档送 $200 额度，无到期、免信用卡",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/cloudbase-miniapp-ai-plan",
+      "name": "微信小程序成长计划 AI 资源包",
+      "value": "微信小程序成长计划：报名得混元 Token + 生图 AI 资源包（6 个月有效）…",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/scnet-maas-new-user-token-offer",
+      "name": "超算互联网 SCNet：新用户免费 1,000 万 Tokens",
+      "value": "新客免费 1,000 万 Token；部分指定模型包按量计费",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/cerebras-5usd-credit",
+      "name": "Cerebras 一次性 $5 体验额度（30 天）",
+      "value": "$5 / 30 天",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/comfy-cloud-free-runs",
+      "name": "Comfy Cloud 免费层 5 次真实 GPU 运行",
+      "value": "免费跑 5 次 GPU 工作流",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/kimi-file-api-free",
+      "name": "Kimi 文件内容抽取/存储接口免费开放",
+      "value": "文件接口免费开放",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/aliyun-meoo-free-credits",
+      "name": "阿里云秒悟 Meoo 免费版（注册送 5,000 积分、每日再送 2,000）",
+      "value": "十几款语言与图像模型可自选；新人 5,000 积分，每日登录再送 2,000 积分（7 天有效）",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/huawei-codearts-daily-checkin",
+      "name": "华为云码道 体验版免费：每日签到＋多档积分",
+      "value": "每月 500 积分＋每日签到 100–200；新人 4,000、学生 4,000、套餐升级 10,000 积分，客户端支持自定义模型",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/today-ai-free-pro",
+      "name": "Today AI：注册领 3 亿 Tokens＋3 个月 Pro，基础版永久免费",
+      "value": "注册即领 3 亿 Tokens＋3 个月 Pro；额度按模型倍率扣，基础版永久免费",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费"
+    },
+    {
+      "href": "https://saibodan.com/deals/workbuddy-hy4-free-trial",
+      "name": "WorkBuddy 上线 Hy4 Flash：免费试用，每日免费额度",
+      "value": "官方帖写 Hy4 可免费试用、模型列表随时切换；未写免费额度上限与截止日",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/qoder",
+      "name": "Qoder：新用户 2 周体验 + 每天领 100 Credits（限试用/付费订阅/会员卡）",
+      "value": "11 款模型可选；新用户另有 300 Credits 与 2 周体验；每日 100 通用 Credits 仅试用期、付费订阅与会员卡可领，免费体验版 11-19 起停发",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "旗舰"
+    },
+    {
+      "href": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+      "name": "智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens",
+      "value": "每日3亿tokens",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/trae-cn-new-user-credits",
+      "name": "TRAE 新用户注册送 2,000 积分，每月再送 500 积分",
+      "value": "免费档每月 500 积分、所有功能可用；注册另送 2,000 积分，可切换多家模型",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/coze-free-daily-credits",
+      "name": "扣子 Coze 个人免费版每日登录领 1,500 积分",
+      "value": "每日登录领 1,500 积分；平台可接入多家模型与插件",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/zhipu-autoclaw",
+      "name": "智谱 AutoClaw 新用户注册领 2 亿 Tokens",
+      "value": "新用户注册领 2 亿 Tokens；另有每周登录领 1 亿 Tokens 与 Coding Plan 每月登录领积分",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/deepai-code-free-agent",
+      "name": "DeepAI Code：免费桌面端 AI 编程助手（12 款模型不限量 + 每日 250 Theos）",
+      "value": "12模型不限量+日250额度",
+      "change": "new",
+      "changeMark": "新",
+      "tag": "旗舰"
+    },
+    {
+      "href": "https://docs.saibodan.com/gpt/",
+      "name": "ChatGPT Plus / Pro 订阅方案 ¥36 起",
+      "value": "两种开通方式对照，办理细节见条目页",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "订阅参考"
+    },
+    {
+      "href": "https://docs.saibodan.com/muse/",
+      "name": "Meta Muse 订阅，10 亿 Token 起 ¥3.8 起",
+      "value": "10 亿 Token 档订阅方案",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "订阅参考"
+    },
+    {
+      "href": "https://docs.saibodan.com/gemini-pro-upgrade-3month/",
+      "name": "Gemini Pro 3 个月，支持桌面反重力 ¥10.5 起",
+      "value": "接进本地工具、模型配置的教学备忘",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "订阅参考"
+    },
+    {
+      "href": "https://docs.saibodan.com/notion/",
+      "name": "Notion 会员 3 个月，原生用 Opus 5.5 ¥11.25",
+      "value": "3 个月会员方案，绑定自有账号；官方 20 美元/月",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "订阅参考"
+    },
+    {
+      "href": "https://docs.saibodan.com/grok/",
+      "name": "Grok Plus，Grok · X · Cursor 三合一 ¥39.88 起",
+      "value": "一个订阅覆盖 Grok、X 与 Cursor；Premium 档含 Claude",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "订阅参考"
+    },
+    {
+      "href": "https://saibodan.com/deals/openai-api-credits-benefit",
+      "name": "ChatGPT Pro/Business 每月附赠 API 额度（最高 $500）",
+      "value": "每月最高 $500 API 额度",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "订阅"
+    },
+    {
+      "href": "https://saibodan.com/deals/cline-pass",
+      "name": "ClinePass 订阅",
+      "value": "ClinePass $9.99/月，同价用量达标准 API 的 2–5 倍",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "订阅"
+    },
+    {
+      "href": "https://saibodan.com/deals/notion-business-plan-trial",
+      "name": "Notion Business Plan 试用（含 Notion AI）",
+      "value": "Notion Business 试用含 Notion AI：需专业域名、网页或桌面端启动，试用 14 或 30 天视优惠而定，填过支付方式到期自动续订",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "订阅"
+    },
+    {
+      "href": "https://saibodan.com/deals/devin-swe2-free",
+      "name": "Devin SWE-2：Pro 档订阅免费用",
+      "value": "Pro 档（20 美元/月）订阅用户可免费使用 SWE-2；免费档不含",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "订阅"
+    },
+    {
+      "href": "https://saibodan.com/deals/github-ghas-team-trial",
+      "name": "GitHub Advanced Security 自助试用（GitHub Team 组织，免费 30 天）",
+      "value": "30 天免费评估私有仓库代码与密钥安全",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "订阅"
+    },
+    {
+      "href": "https://saibodan.com/deals/commandcode-goat-plan",
+      "name": "Command Code GOAT 套餐（$10/月含 $100 额度）",
+      "value": "GOAT $10/月另加处理费，含最高 $100 额度、约 75K 次请求、带 API；Go $1/月含 $10 额度，不含 API；Glyph Cluster / Flint 预览期免费",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需付费"
+    },
+    {
+      "href": "https://saibodan.com/deals/opencode-go",
+      "name": "OpenCode Go 订阅方案",
+      "value": "$10/月含 32 款模型配额；Go Plus $40/月",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需付费"
+    },
+    {
+      "href": "https://saibodan.com/deals/minimax-token-plan",
+      "name": "MiniMax M Plan 个人订阅（原 Token Plan）",
+      "value": "M Plan 承接个人订阅（Go/Explore/Build 三档），Token Plan 停止新售",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需付费"
+    },
+    {
+      "href": "https://saibodan.com/deals/aliyun-token-plan",
+      "name": "阿里云开发者专属 Token Plan",
+      "value": "Lite 2 万 / Essential 4.5 万 Credits 两档，价格显示询价中",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需付费"
+    },
+    {
+      "href": "https://saibodan.com/deals/qianfan-token-plan",
+      "name": "百度千帆 Token Plan 个人版",
+      "value": "DeepSeek V4.1 Flash、GLM-5.3 等模型可用，按 Token Plan 计费",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需付费"
+    },
+    {
+      "href": "https://saibodan.com/deals/ark-coding-plan",
+      "name": "火山引擎方舟 Coding Plan",
+      "value": "DeepSeek V4.1 Flash 系列可用，按 Coding Plan 计费",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需付费"
+    },
+    {
+      "href": "https://saibodan.com/deals/zhipu-coding-plan",
+      "name": "智谱 GLM Coding Plan",
+      "value": "三档每 5 小时积分 2,000 / 1.2 万 / 2.8 万",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需付费"
+    },
+    {
+      "href": "https://saibodan.com/deals/jasper-pro-7day-free-trial",
+      "name": "Jasper AI Pro 套餐 7 天免费试用",
+      "value": "Pro试用7天",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需付费"
+    },
+    {
+      "href": "https://saibodan.com/deals/fal-flux-3-max-free-weekend",
+      "name": "fal Seedance 2.5 免费周末（顺延至 11-24）",
+      "value": "7 天内新账号 5 条 10 秒 480p 免费视频，用完后按量计费",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需付费"
+    },
+    {
+      "href": "https://saibodan.com/deals/gemini-4-argon-launch-price",
+      "name": "Gemini 4 Argon 标准单价",
+      "value": "输入 $2、输出 $10 每百万 token",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "标准单价"
+    },
+    {
+      "href": "https://saibodan.com/deals/github-student-pack",
+      "name": "GitHub Student Developer Pack",
+      "value": "学生包免费领：Copilot 无限补全 + AI Credits 额度，Codespaces 享 Pro 级免费访问",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需学生验证"
+    },
+    {
+      "href": "https://saibodan.com/deals/jetbrains-student-pack",
+      "name": "JetBrains Student Pack 学生免费",
+      "value": "10 个 IDE 正式版 + AI 订阅免费",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需学生验证"
+    },
+    {
+      "href": "https://saibodan.com/deals/azure-for-students",
+      "name": "Azure for Students 额度",
+      "value": "在校学生 100 美元额度，12 个月有效，含 Azure OpenAI",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需学生验证"
+    },
+    {
+      "href": "https://saibodan.com/deals/aliyun-university-student-coupon",
+      "name": "阿里云云工开物 高校学生专属权益",
+      "value": "学生认证后每 12 个月可领专属优惠券",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需学生验证"
+    },
+    {
+      "href": "https://saibodan.com/deals/openai-chatgpt-for-teachers",
+      "name": "ChatGPT for Teachers 教师版免费（美国 K–12，至 2028 年 6 月）",
+      "value": "教师版免费至 2028-06",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "仅限美国"
+    },
+    {
+      "href": "https://saibodan.com/deals/openai-plus-military-free-year",
+      "name": "ChatGPT Plus 军人/退伍军人免费一年（美国，ID.me 验证）",
+      "value": "免费一年 Plus",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "仅限美国"
+    },
+    {
+      "href": "https://saibodan.com/deals/base44-startups-free-license",
+      "name": "Base44 for Startups 创始人免费年度许可（Pro / Builder 二选一）",
+      "value": "Base44 for Startups：合作基金/加速器创始人免费领 Pro 一年（价值 $960），独立创始人申请审核通过后免费领 Builder 一年（价值 $480）",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需创业者资格"
+    },
+    {
+      "href": "https://saibodan.com/deals/qianwen-edu-member-halfprice",
+      "name": "千问会员教育计划：学生 / 教师连续 6 个月半价",
+      "value": "学生教师半价6个月",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需教师验证"
+    },
+    {
+      "href": "https://saibodan.com/deals/google-student-ai-pro",
+      "name": "学生 12 个月 Google AI Plus 试用",
+      "value": "SheerID 验证、个人 Gmail、需绑支付方式，到期自动转付费",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需海外支付"
+    },
+    {
+      "href": "https://saibodan.com/deals/antigravity-scientists-free-6mo",
+      "name": "Google Antigravity 最高档免费 6 个月（1 万名科学家）",
+      "value": "1 万名科学家可申请 Antigravity 最高档免费 6 个月（需遴选）",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "需科研资格"
+    },
+    {
+      "href": "https://saibodan.com/deals/bailu-ai-free-api",
+      "name": "武汉白鹿（BaiLu）：免费开放平台，含 bailu-2.8 / 2.9-preview 与多模态能力",
+      "value": "无充值入口，互邀每天领额度；bailu-2.8 / 2.9-preview 与生图生视频全套免费用",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "图·影·音"
+    },
+    {
+      "href": "https://saibodan.com/deals/cloudbase-miniapp-ai-plan",
+      "name": "微信小程序成长计划 AI 资源包",
+      "value": "微信小程序成长计划：报名得混元 Token + 生图 AI 资源包（6 个月有效）…",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "生图"
+    },
+    {
+      "href": "https://saibodan.com/deals/comfy-cloud-free-runs",
+      "name": "Comfy Cloud 免费层 5 次真实 GPU 运行",
+      "value": "免费跑 5 次 GPU 工作流",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "生图"
+    },
+    {
+      "href": "https://saibodan.com/deals/agnes-free-api-access",
+      "name": "Agnes AI 免费 API 访问（全模态模型，公平使用配额）",
+      "value": "免费全模态API",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "图·影·音"
+    },
+    {
+      "href": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
+      "name": "OpenRouter：HeyGen Voice Turbo 免费开放",
+      "value": "TTS 免费开放",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "生音频"
+    },
+    {
+      "href": "https://saibodan.com/deals/orshot-free-plan",
+      "name": "Orshot Free Plan 每月 100 免费多媒体渲染 Credits",
+      "value": "Orshot 每月 100 模版渲染 credits 免信用卡；送 50 AI credits",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "图·影·音"
+    },
+    {
+      "href": "https://saibodan.com/deals/siliconflow-free-models",
+      "name": "硅基流动 免费模型与分时段价格",
+      "value": "Embedding、OCR、语音、图像类一批免费模型",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "图·影·音"
+    },
+    {
+      "href": "https://saibodan.com/deals/powtoon-new-account-gift",
+      "name": "Powtoon 新免费账号7天Pro试用及AI积分",
+      "value": "7天Pro试用",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "图·影·音"
+    },
+    {
+      "href": "https://saibodan.com/deals/runway-free-125-credits",
+      "name": "Runway 免费档一次性 125 credits，不过期",
+      "value": "Runway 免费档：一次性 125 credits，不过期",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "生视频"
+    },
+    {
+      "href": "https://saibodan.com/deals/capcut-creative-campus-pro",
+      "name": "CapCut Creative Campus 伙伴大学学生免费Pro",
+      "value": "合格学生免费Pro",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "生视频"
+    },
+    {
+      "href": "https://saibodan.com/deals/xfyun-free-quota",
+      "name": "星火 X2.6 新用户 10 亿 Tokens 体验额度",
+      "value": "新用户领 10 亿 Tokens 体验额度",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·旗舰"
+    },
+    {
+      "href": "https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta",
+      "name": "商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）",
+      "value": "12万积分/5h·120万/周",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·旗舰"
+    },
+    {
+      "href": "https://saibodan.com/deals/bailu-ai-free-api",
+      "name": "武汉白鹿（BaiLu）：免费开放平台，含 bailu-2.8 / 2.9-preview 与多模态能力",
+      "value": "无充值入口，互邀每天领额度；bailu-2.8 / 2.9-preview 与生图生视频全套免费用",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·旗舰"
+    },
+    {
+      "href": "https://saibodan.com/deals/tavily-researcher-free",
+      "name": "Tavily AI Researcher 免费计划每月 1,000 API Credits",
+      "value": "Tavily 每月 1,000 API credits 免信用卡；另设学生免费通道",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/deepgram-200-free-credit",
+      "name": "Deepgram Free 档 $200 免费额度，用完后按量付费",
+      "value": "Deepgram Free 档送 $200 额度，无到期、免信用卡",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/cloudbase-miniapp-ai-plan",
+      "name": "微信小程序成长计划 AI 资源包",
+      "value": "微信小程序成长计划：报名得混元 Token + 生图 AI 资源包（6 个月有效）…",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/scnet-maas-new-user-token-offer",
+      "name": "超算互联网 SCNet：新用户免费 1,000 万 Tokens",
+      "value": "新客免费 1,000 万 Token；部分指定模型包按量计费",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/cerebras-5usd-credit",
+      "name": "Cerebras 一次性 $5 体验额度（30 天）",
+      "value": "$5 / 30 天",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/comfy-cloud-free-runs",
+      "name": "Comfy Cloud 免费层 5 次真实 GPU 运行",
+      "value": "免费跑 5 次 GPU 工作流",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/kimi-file-api-free",
+      "name": "Kimi 文件内容抽取/存储接口免费开放",
+      "value": "文件接口免费开放",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/zhipu-free-models",
+      "name": "智谱 Flash 系列免费模型",
+      "value": "GLM-4.7-Flash、GLM-4.6V-Flash 等文本与视觉 Flash 模型免费，CogView-3-Flash / CogVideoX-Flash 也标免费",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费"
+    },
+    {
+      "href": "https://saibodan.com/deals/agnes-free-api-access",
+      "name": "Agnes AI 免费 API 访问（全模态模型，公平使用配额）",
+      "value": "免费全模态API",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
+      "name": "OpenRouter：HeyGen Voice Turbo 免费开放",
+      "value": "TTS 免费开放",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/webscraping-ai-free-credits",
+      "name": "WebScraping.AI 免费账号每月 2,000 API credits（免信用卡）",
+      "value": "每月2000 credits",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/tinyfish-free-search-fetch",
+      "name": "TinyFish Search / Fetch 免费额度（每小时 500 次、每天 1,000 URL）",
+      "value": "TinyFish Search 每小时 500 次、Fetch 每天 1,000 URL 免费，余额 $0 也能用",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/cohere-trial-key",
+      "name": "Cohere 免费 evaluation/trial API key",
+      "value": "免费 key，1000 次/月",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/cloudflare-workers-ai",
+      "name": "Cloudflare Workers AI 每日免费额度",
+      "value": "Workers AI 每天免费 10,000 Neurons，按 UTC 零点重置",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/orshot-free-plan",
+      "name": "Orshot Free Plan 每月 100 免费多媒体渲染 Credits",
+      "value": "Orshot 每月 100 模版渲染 credits 免信用卡；送 50 AI credits",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/anthropic-code-execution-free-hours",
+      "name": "Claude API 代码执行工具：每组织每月 1,550 小时免费",
+      "value": "每月 1,550 小时免费执行",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费"
+    },
+    {
+      "href": "https://saibodan.com/deals/snill-free-plan",
+      "name": "Snill Free 档 $0 永久（20 次 AI 请求/日）",
+      "value": "$0永久",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费"
+    },
+    {
+      "href": "https://saibodan.com/deals/qiniu-conatus-free",
+      "name": "七牛云 Conatus Free：每日 1 亿 Token 免费模型",
+      "value": "每日 1 亿 Token，实名即用",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·练手"
+    },
+    {
+      "href": "https://saibodan.com/deals/shlab-inkstone-token-plan",
+      "name": "书生·端砚 墨点计划（Token Plan）测试期每月免费 Token",
+      "value": "10,000 墨点 + 4 个模型免费",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/openrouter-free",
+      "name": "OpenRouter 免费模型与免费档限速",
+      "value": "当天 11 个 :free 免费模型（零价共 14 个），免费档 20 次/分、50 次/天，充值满 10 credits 升至 1,000 次/天",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/openai-academic-researchers-2026",
+      "name": "ChatGPT for Academic Researchers：5 万个免费 ChatGPT Plus 名额（11-23 开放申请）",
+      "value": "免费Plus名额",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费"
+    },
+    {
+      "href": "https://saibodan.com/deals/gcp-300-free-credit-new-customers",
+      "name": "Google Cloud 新客户 $300 免费额度",
+      "value": "新客 $300 额度，可用于 AI API 与 20+ 云产品",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "试用额度"
+    },
+    {
+      "href": "https://saibodan.com/deals/novita-sandbox-free-credits",
+      "name": "Novita Sandbox 免费档：新账号 5 个并发沙箱 + 完成设置问卷领 100 美元体验金",
+      "value": "100 美元体验金 + 5 并发沙箱",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费"
+    },
+    {
+      "href": "https://saibodan.com/deals/siliconflow-free-models",
+      "name": "硅基流动 免费模型与分时段价格",
+      "value": "Embedding、OCR、语音、图像类一批免费模型",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/amd-radeon-token-factory-free-models",
+      "name": "AMD Token Factory 共享模型 API 免费（不消耗 credits）",
+      "value": "AMD Radeon Cloud 共享模型 API 免费，不扣 credits",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/aws-sagemaker-social-signin",
+      "name": "AWS SageMaker Studio 社交登录免注册送免费额度",
+      "value": "AWS：用 Google/GitHub/Apple 登录即可免注册开 SageMaker Studio，含 Free Tier 免费额度",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/yidong-moma-25m-free-tokens",
+      "name": "移动云 MoMA 新用户 2,500 万 Tokens 试用",
+      "value": "2,500 万 tokens，领取后 30 天内有效，活动期至 12-31",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "试用额度"
+    },
+    {
+      "href": "https://saibodan.com/deals/gemini-decision-api-price",
+      "name": "Gemini Decision 判定模型：输入 0.10 美元/百万 token、零输出 token，免费层可用",
+      "value": "输入 0.10 美元 / 百万 token",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费层"
+    },
+    {
+      "href": "https://saibodan.com/deals/databricks-free-edition",
+      "name": "Databricks Free Edition 永久免费版",
+      "value": "Databricks Free Edition：完整数据+AI 平台永久免费（限个人学习、非商用）",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/flint-40b-free-openrouter-opencode",
+      "name": "Recursive Flint 40B：OpenRouter 与 OpenCode 免费开放",
+      "value": "Flint 40B 在 OpenRouter 与 OpenCode Console 免费开放，262K 上下文，免费档 20 次/分、50 次/天",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/gemini-free-tier",
+      "name": "Gemini API 免费层",
+      "value": "API 免费层按项目计算，额度每日重置；限速登录 AI Studio 查看",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/groq-free-tier",
+      "name": "Groq 免费层限速",
+      "value": "存在免费档，限速规则见官方档位表",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费·主流"
+    },
+    {
+      "href": "https://saibodan.com/deals/aion-labs-free-tier-daily-credits",
+      "name": "Aion Labs 免费档：每日赠送 credits（网页免绑卡，API 需验证支付卡）",
+      "value": "免费档每天给一份 credit 额度（官方未写具体数值），注册即可用网页版；开通 API 要先验证一张支付卡，官方明写不扣费",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费"
+    },
+    {
+      "href": "https://saibodan.com/deals/openrouter-parallel-decisions-free",
+      "name": "Parallel Decisions Fast 在 OpenRouter 免费开放",
+      "value": "$0 免费档",
+      "change": "flat",
+      "changeMark": "→",
+      "tag": "免费"
+    }
+  ],
+  "homeQuick": [
+    "今日更新",
+    "11月25日",
+    "状态变动：新增",
+    "3",
+    "· 更新",
+    "16",
+    "· 结束",
+    "2",
+    "往期归档 →",
+    "每月附赠API额度"
+  ]
+}

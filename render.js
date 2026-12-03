@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
-const STATE_DIR = path.join(ROOT, '..', 'saibodan', 'state');
+const STATE_DIR = path.join(ROOT, 'saibodan', 'state');
 const DAILY_DIR = path.join(ROOT, 'daily');
 const DATA_DIR = path.join(ROOT, 'data');
 for (const d of [DAILY_DIR, DATA_DIR]) fs.mkdirSync(d, { recursive: true });
@@ -188,7 +188,7 @@ days.forEach(d => {
 });
 readme.push('');
 readme.push('## 怎么更新', '');
-readme.push('每天 19:00 由本机计划任务自动抓取 → 渲染 → 提交。数据源脚本在 `../saibodan/`，渲染在 `render.js`。');
+readme.push('每天 09:00 由 GitHub Actions 自动抓取 → 渲染 → 提交。数据源脚本在 `saibodan/`，渲染在 `render.js`。');
 fs.writeFileSync(path.join(ROOT, 'README.md'), readme.join('\n'));
 
 console.log(`daily/${today}.md · data/${today}.json · README.md 已生成（共 ${all.length} 条变动，TOP5 已排）`);
