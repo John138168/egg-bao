@@ -379,6 +379,27 @@
       "link": "https://www.orcarouter.ai/offers",
       "needKey": false,
       "note": "免注册浏览，live voucher drops"
+    },
+    {
+      "name": "NVIDIA NIM",
+      "quota": "无限次调用，40 RPM",
+      "link": "https://build.nvidia.com/explore/discover",
+      "needKey": true,
+      "note": "Kimi/MiniMax/GLM/Step 等开源模型，可用国内手机号"
+    },
+    {
+      "name": "无问芯穹（Infini-AI）",
+      "quota": "¥19.9 入门档，1000 次/5 小时",
+      "link": "https://cloud.infini-ai.com/",
+      "needKey": true,
+      "note": "GLM/Kimi/MiniMax 等，适合预算敏感型"
+    },
+    {
+      "name": "科大讯飞星火",
+      "quota": "每个模型 20 万 Tokens",
+      "link": "https://xinghuo.xfyun.cn/",
+      "needKey": true,
+      "note": "星火 Ultra/Max/Pro，含 128K 长文本版"
     }
   ]
 }
