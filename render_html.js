@@ -416,6 +416,20 @@ if (aihotItems.length) {
   page.push(`</div>`);
 }
 
+// ===== 博主情报（抖音每日巡检） =====
+let DY = null;
+try { DY = JSON.parse(fs.readFileSync(path.join(ROOT, 'saibodan', 'state', `dy-${today}.json`), 'utf8')); } catch (e) {}
+if (DY && Array.isArray(DY.items) && DY.items.length) {
+  page.push(`<h2>🐦 博主情报 · 抖音今日羊毛线索（${DY.items.length}）</h2>`);
+  page.push(`<p class="hint">抖音上各博主 24 小时内发的免费额度/羊毛，按点赞排。点标题跳回抖音看原视频。</p>`);
+  page.push(`<div class="keygrid">`);
+  DY.items.forEach(it => {
+    const one = (it.title || '').replace(/\s+/g, ' ').trim();
+    page.push(`<a class="keyitem" href="${esc(it.searchUrl)}" target="_blank" rel="noopener"><b>${esc(one.slice(0, 64))}</b><span style="color:#5b6675;font-size:11px">@${esc(it.author)} · ${esc(it.postedAgo)} · 👍${it.likes}</span></a>`);
+  });
+  page.push(`</div>`);
+}
+
 page.push(`<h2>信息来源</h2><div class="src">
 <div><h4>每天真实抓取</h4>
 <a href="https://saibodan.com/" target="_blank">赛博鸡蛋（变动 + 免费榜）</a>

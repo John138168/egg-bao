@@ -195,6 +195,19 @@ if (aihotItems.length) {
   md.push('');
 }
 
+// ---------- 博主情报（抖音每日巡检） ----------
+let DY = null;
+try { DY = JSON.parse(fs.readFileSync(path.join(STATE_DIR, `dy-${today}.json`), 'utf8')); } catch (e) {}
+if (DY && Array.isArray(DY.items) && DY.items.length) {
+  md.push(`## 🐦 博主情报 · 抖音今日羊毛线索（${DY.items.length}）`, '');
+  md.push('抖音上各博主今天发的免费额度/羊毛（按点赞排），点标题跳回抖音看原视频：', '');
+  DY.items.forEach(it => {
+    const one = (it.title || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    md.push(`- [${one}](${it.searchUrl}) — @${it.author} · ${it.postedAgo} · 👍${it.likes}`);
+  });
+  md.push('');
+}
+
 md.push('## 📏 口径', '');
 md.push('- 来源：赛博鸡蛋（saibodan.com）逐条核验，官方链接原样保留');
 md.push('- 窗口：当日 00:00–19:00（UTC+8），以站点当期「新增 / 调整 / 结束」为准');
