@@ -65,5 +65,7 @@ jobs:
             echo "无变化，跳过提交"
           else
             git commit -m "chore: egg-bao daily $(date +%F)"
-            git push
+            # 拉取远端最新（避免并发推送冲突），再推
+            git pull --rebase --autostash origin master || true
+            git push origin master
           fi
