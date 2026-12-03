@@ -13,6 +13,8 @@ jobs:
   daily:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      TZ: Asia/Shanghai
 
     steps:
       - uses: actions/checkout@v4
