@@ -4,8 +4,6 @@ on:
   schedule:
     # 每天 01:00 UTC = 09:00 北京时间
     - cron: '0 1 * * *'
-  push:
-    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -65,7 +63,7 @@ jobs:
             echo "无变化，跳过提交"
           else
             git commit -m "chore: egg-bao daily $(date +%F)"
-            # 拉取远端最新（避免并发推送冲突），再推
+            # 拉取远端最新（避免并发冲突），再推
             git pull --rebase --autostash origin master || true
             git push origin master
           fi
