@@ -127,6 +127,132 @@
       "link": "https://meoo.com/",
       "needKey": false,
       "note": "免建 Key，Magpie 搜插件登录即用，速度 236 token/s"
+    },
+    {
+      "name": "Cohere",
+      "quota": "Trial API key 免费（chat/embed/rerank）",
+      "link": "https://cohere.com/pricing",
+      "needKey": true,
+      "note": "仅限评测，不能商用"
+    },
+    {
+      "name": "OVHcloud AI Endpoints",
+      "quota": "10 个免费模型（Qwen3Guard/SD XL/Riva TTS），匿名可用",
+      "link": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/",
+      "needKey": false,
+      "note": "免注册匿名 2 req/min，注册需 Public Cloud 项目"
+    },
+    {
+      "name": "Fireworks AI",
+      "quota": "$1 试用额度",
+      "link": "https://fireworks.ai/",
+      "needKey": true,
+      "note": "预付费信用，送完需充值才能继续"
+    },
+    {
+      "name": "AI21 Labs",
+      "quota": "$10 试用额度（3 个月有效）",
+      "link": "https://www.ai21.com/pricing",
+      "needKey": true,
+      "note": "Jamba 模型，仅评测用途"
+    },
+    {
+      "name": "AssemblyAI",
+      "quota": "$50 注册免费额度",
+      "link": "https://www.assemblyai.com/pricing",
+      "needKey": true,
+      "note": "语音转写，LLM Gateway 不含在内"
+    },
+    {
+      "name": "Mixedbread",
+      "quota": "$5 试用额度",
+      "link": "https://www.mixedbread.com/pricing",
+      "needKey": true,
+      "note": "搜索/嵌入/重排"
+    },
+    {
+      "name": "AI Horde",
+      "quota": "免费（匿名/worker 模式）",
+      "link": "https://aihorde.net/",
+      "needKey": false,
+      "note": "社区 GPU 池，排队等，速度看运气"
+    },
+    {
+      "name": "Pollinations.ai",
+      "quota": "免费（匿名）",
+      "link": "https://pollinations.ai/",
+      "needKey": false,
+      "note": "文生图/文生视频，无 API key 直接用"
+    },
+    {
+      "name": "Runware",
+      "quota": "免费模型（部分）",
+      "link": "https://runware.ai/",
+      "needKey": true,
+      "note": "模型市场，指定模型免费"
+    },
+    {
+      "name": "Fish Audio",
+      "quota": "免费层（语音合成）",
+      "link": "https://fish.audio/",
+      "needKey": true,
+      "note": "10 秒录音克隆声音，批量配音用"
+    },
+    {
+      "name": "Upstage",
+      "quota": "免费层（文档 AI）",
+      "link": "https://www.upstage.ai/",
+      "needKey": true,
+      "note": "Solar 文档解析/检索"
+    },
+    {
+      "name": "Requesty",
+      "quota": "免费层（路由聚合）",
+      "link": "https://requesty.ai/",
+      "needKey": true,
+      "note": "一个 key 调多家模型"
+    },
+    {
+      "name": "Kilo Gateway",
+      "quota": "qwen3-coder-30b 免费 10 万 token/天（前 7 天）",
+      "link": "https://kilogateway.ai/",
+      "needKey": true,
+      "note": "OpenAI 兼容，美国网关"
+    },
+    {
+      "name": "Inception (Mercury)",
+      "quota": "免费层（Mercury 模型）",
+      "link": "https://www.inceptionlabs.ai/",
+      "needKey": true,
+      "note": "Mercury 推理模型"
+    },
+    {
+      "name": "MegaNova AI",
+      "quota": "免费层",
+      "link": "https://meganova.ai/",
+      "needKey": true,
+      "note": "多模型路由"
+    },
+    {
+      "name": "Lightning AI",
+      "quota": "免费层（模型 API）",
+      "link": "https://lightning.ai/",
+      "needKey": true,
+      "note": "Notebook 环境 + 模型 API"
+    },
+    {
+      "name": "Nscale",
+      "quota": "免费层",
+      "link": "https://nscale.ai/",
+      "needKey": true,
+      "note": "GPU 云 + 模型推理"
+    },
+    {
+      "name": "Synap by Linkrra",
+      "quota": "qwen3-coder-30b 每天 10 万 token（前 7 天）",
+      "link": "https://synap.linkrra.ai/",
+      "needKey": true,
+      "note": "美国网关，OpenAI 兼容"
     }
   ]
 }
