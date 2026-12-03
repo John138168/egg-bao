@@ -337,6 +337,48 @@
       "link": "https://open.bigmodel.cn/",
       "needKey": true,
       "note": "GLM-4-Flash / GLM-Z1 等百万上下文模型免费调用"
+    },
+    {
+      "name": "Moonshot AI（月之暗面）",
+      "quota": "实名认证送 15 元（约 3 个月）",
+      "link": "https://platform.moonshot.cn/",
+      "needKey": true,
+      "note": "Kimi-K2.5 / K2-thinking，长文本强"
+    },
+    {
+      "name": "MiniMax（稀宇科技）",
+      "quota": "实名认证送 15 元代金券（约 2 个月）",
+      "link": "https://platform.minimaxi.com/",
+      "needKey": true,
+      "note": "MiniMax-M2.7 / M2.5"
+    },
+    {
+      "name": "超算互联网",
+      "quota": "新用户送 100 万 Tokens（1 个月）",
+      "link": "https://www.scnet.cn/",
+      "needKey": true,
+      "note": "Qwen3-30B-A3B"
+    },
+    {
+      "name": "AI Ping",
+      "quota": "注册送 1 元 + 认证再得 5 元",
+      "link": "https://aiping.cn/",
+      "needKey": true,
+      "note": "MiniMax-M2.7 / GLM-5-Turbo 等"
+    },
+    {
+      "name": "Sophnet",
+      "quota": "签到/做任务积累 Tokens",
+      "link": "https://www.sophnet.com/",
+      "needKey": true,
+      "note": "用户中心福利中心"
+    },
+    {
+      "name": "OrcaRouter",
+      "quota": "免费 API credits + 学生额度 + hackathon 赞助",
+      "link": "https://www.orcarouter.ai/offers",
+      "needKey": false,
+      "note": "免注册浏览，live voucher drops"
     }
   ]
 }
