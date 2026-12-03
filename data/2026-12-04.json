@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-03T16:12:27.394Z",
+  "counts": {
+    "new": 0,
+    "changed": 0,
+    "ended": 0,
+    "net": 0
+  },
+  "top5": [
+    {
+      "title": "星火 X2.6 新用户 10 亿 Tokens 体验额度",
+      "detail": "新用户领 10 亿 Tokens 体验额度",
+      "deal": "https://saibodan.com/deals/xfyun-free-quota",
+      "official": "",
+      "kindName": "在售",
+      "score": 91
+    },
+    {
+      "title": "Today AI：注册领 3 亿 Tokens＋3 个月 Pro，基础版永久免费",
+      "detail": "注册即领 3 亿 Tokens＋3 个月 Pro；额度按模型倍率扣，基础版永久免费",
+      "deal": "https://saibodan.com/deals/today-ai-free-pro",
+      "official": "",
+      "kindName": "在售",
+      "score": 89.6
+    },
+    {
+      "title": "智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens",
+      "detail": "每日3亿tokens",
+      "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+      "official": "",
+      "kindName": "在售",
+      "score": 89.6
+    },
+    {
+      "title": "七牛云 Conatus Free：每日 1 亿 Token 免费模型",
+      "detail": "每日 1 亿 Token，实名即用",
+      "deal": "https://saibodan.com/deals/qiniu-conatus-free",
+      "official": "",
+      "kindName": "在售",
+      "score": 81
+    },
+    {
+      "title": "智谱 AutoClaw 新用户注册领 2 亿 Tokens",
+      "detail": "新用户注册领 2 亿 Tokens；另有每周登录领 1 亿 Tokens 与 Coding Plan 每月登录领积分",
+      "deal": "https://saibodan.com/deals/zhipu-autoclaw",
+      "official": "",
+      "kindName": "在售",
+      "score": 78.4
+    }
+  ],
+  "all": []
+}
