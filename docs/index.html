@@ -23,7 +23,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .card{background:linear-gradient(180deg,#141a24,#10151d);border:1px solid #1e2735;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
 .card.first{grid-column:1/-1;border-color:#2a3b4d}
 .card.pool{display:none}
-[data-key].gone{display:none!important}
+[data-key].gone,.secwrap.gone{display:none!important}
 .card .rk{position:absolute;top:14px;left:18px;font:600 11px/1 ui-monospace,monospace;color:#0a0d13;background:#5eead4;padding:5px 8px;border-radius:6px;letter-spacing:.08em}
 .card.first .rk{background:#a3e635}
 .card h3{margin:0;font-size:17px;line-height:1.4;padding-left:56px;padding-right:110px}
@@ -113,6 +113,12 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .hiddenbar button{border:1px solid #2a3444;background:#11161f;color:#8ee9d8;font-size:12px;padding:3px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
 .hiddenbar button:hover{border-color:#2a4a52}
 .railcard.hidden-anim,.card.hidden-anim,.cand.hidden-anim{opacity:0;transform:scale(.97);transition:opacity .2s,transform .2s}
+.sechd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:38px 0 14px}
+.sechd h2{margin:0}
+.sechd .hint{margin:0 0 14px}
+.secwrap.hidden-anim{opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+.sechidebtn{border:1px solid #243040;background:#0d1219cc;color:#5b6675;font-size:11px;padding:3px 10px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:.6;transition:all .18s;line-height:1.5;flex:0 0 auto}
+.sechidebtn:hover{color:#e08a8a;border-color:#4a2a2a;opacity:1;background:#1a1214}
 .railtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .rtab{background:#11161f;border:1px solid #1d2534;color:#8b96ab;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
 .rtab:hover{color:#c7d2e4}

@@ -129,7 +129,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .card{background:linear-gradient(180deg,#141a24,#10151d);border:1px solid #1e2735;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
 .card.first{grid-column:1/-1;border-color:#2a3b4d}
 .card.pool{display:none}
-[data-key].gone{display:none!important}
+[data-key].gone,.secwrap.gone{display:none!important}
 .card .rk{position:absolute;top:14px;left:18px;font:600 11px/1 ui-monospace,monospace;color:#0a0d13;background:#5eead4;padding:5px 8px;border-radius:6px;letter-spacing:.08em}
 .card.first .rk{background:#a3e635}
 .card h3{margin:0;font-size:17px;line-height:1.4;padding-left:56px;padding-right:110px}
@@ -219,6 +219,12 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .hiddenbar button{border:1px solid #2a3444;background:#11161f;color:#8ee9d8;font-size:12px;padding:3px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
 .hiddenbar button:hover{border-color:#2a4a52}
 .railcard.hidden-anim,.card.hidden-anim,.cand.hidden-anim{opacity:0;transform:scale(.97);transition:opacity .2s,transform .2s}
+.sechd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:38px 0 14px}
+.sechd h2{margin:0}
+.sechd .hint{margin:0 0 14px}
+.secwrap.hidden-anim{opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+.sechidebtn{border:1px solid #243040;background:#0d1219cc;color:#5b6675;font-size:11px;padding:3px 10px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:.6;transition:all .18s;line-height:1.5;flex:0 0 auto}
+.sechidebtn:hover{color:#e08a8a;border-color:#4a2a2a;opacity:1;background:#1a1214}
 .railtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .rtab{background:#11161f;border:1px solid #1d2534;color:#8b96ab;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
 .rtab:hover{color:#c7d2e4}
@@ -302,15 +308,16 @@ page.push(`<div class="stats">
 <div class="stat"><div class="k">净流入</div><div class="v ${net >= 0 ? 'up' : 'down'}">${net >= 0 ? '+' : ''}${net}</div></div>
 </div>`);
 
-page.push(`<div class="hiddenbar" id="hiddenbar"><span>已隐藏 <b class="cnt">0</b> 条，7 天内不再出现</span><button id="restoreall">全部恢复</button></div>`);
+page.push(`<div class=\"hiddenbar\" id=\"hiddenbar\"><span>已隐藏 <b class=\"cnt\">0</b> 项（卡片/板块），7 天内不再出现</span><button id=\"restoreall\">全部恢复</button></div>`);
 
-// 统一的「左右滑动」区块：标题 + 箭头 + 横向卡轨（定义要在所有 railWrap 调用之前）
+// 统一的「左右滑动」区块：标题 + 隐藏按钮 + 箭头 + 横向卡轨（定义要在所有 railWrap 调用之前）
 const railWrap = (title, hint, count, cards) => {
-  page.push(`<h2>${title}（${count}）</h2>`);
+  const sec = title.replace(/[（）()]/g, '');
+  page.push(`<div class="secwrap" data-seckey="${esc(sec)}"><div class="sechd"><h2>${title}（${count}）</h2><button class="sechidebtn" title="隐藏整个板块 7 天">隐藏板块</button></div>`);
   if (hint) page.push(`<p class="hint">${hint}</p>`);
   page.push(`<div class="exwrap"><div class="exarrows"><button class="exarr" data-dir="-1" aria-label="向左">‹</button><button class="exarr" data-dir="1" aria-label="向右">›</button></div><div class="exrail">`);
   cards.forEach(c => page.push(c));
-  page.push(`</div></div>`);
+  page.push(`</div></div></div>`);
 };
 
 // TOP5 网格 + 10 张替补（隐藏后自动顶上）
@@ -541,9 +548,17 @@ const SCRIPT = `<script>
       el.classList.toggle('gone', !!hid);
       if(hid)n++;
     });
+    // 板块级隐藏（sec: 前缀，和卡片 key 分开存）
+    document.querySelectorAll('.secwrap[data-seckey]').forEach(el=>{
+      const k='sec:'+el.dataset.seckey;
+      const hid=H[k]&&H[k]>Date.now();
+      el.classList.toggle('gone', !!hid);
+      if(hid)n++;
+    });
     const bar=document.getElementById('hiddenbar');
     if(bar){
       const uniq=new Set(); document.querySelectorAll('[data-key].gone').forEach(e=>uniq.add(e.dataset.key));
+      document.querySelectorAll('.secwrap[data-seckey].gone').forEach(e=>uniq.add(e.dataset.seckey));
       bar.style.display=uniq.size?'flex':'none';
       const c=bar.querySelector('.cnt'); if(c)c.textContent=uniq.size;
     }
@@ -557,6 +572,14 @@ const SCRIPT = `<script>
       ev.preventDefault(); ev.stopPropagation();
       const el=b.closest('[data-key]'); if(!el) return;
       H[el.dataset.key]=Date.now()+TTL; save(H);
+      setTimeout(apply,60);
+    });
+  });
+  document.querySelectorAll('.sechidebtn').forEach(b=>{
+    b.addEventListener('click',ev=>{
+      ev.preventDefault(); ev.stopPropagation();
+      const el=b.closest('.secwrap'); if(!el) return;
+      H['sec:'+el.dataset.seckey]=Date.now()+TTL; save(H);
       setTimeout(apply,60);
     });
   });

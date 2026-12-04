@@ -23,7 +23,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .card{background:linear-gradient(180deg,#141a24,#10151d);border:1px solid #1e2735;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
 .card.first{grid-column:1/-1;border-color:#2a3b4d}
 .card.pool{display:none}
-[data-key].gone{display:none!important}
+[data-key].gone,.secwrap.gone{display:none!important}
 .card .rk{position:absolute;top:14px;left:18px;font:600 11px/1 ui-monospace,monospace;color:#0a0d13;background:#5eead4;padding:5px 8px;border-radius:6px;letter-spacing:.08em}
 .card.first .rk{background:#a3e635}
 .card h3{margin:0;font-size:17px;line-height:1.4;padding-left:56px;padding-right:110px}
@@ -113,6 +113,12 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .hiddenbar button{border:1px solid #2a3444;background:#11161f;color:#8ee9d8;font-size:12px;padding:3px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
 .hiddenbar button:hover{border-color:#2a4a52}
 .railcard.hidden-anim,.card.hidden-anim,.cand.hidden-anim{opacity:0;transform:scale(.97);transition:opacity .2s,transform .2s}
+.sechd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:38px 0 14px}
+.sechd h2{margin:0}
+.sechd .hint{margin:0 0 14px}
+.secwrap.hidden-anim{opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+.sechidebtn{border:1px solid #243040;background:#0d1219cc;color:#5b6675;font-size:11px;padding:3px 10px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:.6;transition:all .18s;line-height:1.5;flex:0 0 auto}
+.sechidebtn:hover{color:#e08a8a;border-color:#4a2a2a;opacity:1;background:#1a1214}
 .railtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .rtab{background:#11161f;border:1px solid #1d2534;color:#8b96ab;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
 .rtab:hover{color:#c7d2e4}
@@ -153,7 +159,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 @media(max-width:760px){h1{font-size:32px}.stats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.card.first{grid-column:auto}.src{grid-template-columns:1fr}.railcard{flex:0 0 84%}.arrow{display:none}.cf{padding:0}.cf-stage{height:300px}.cf-card{width:84vw;margin-left:-42vw;height:auto;min-height:270px}.cf-arrow{display:none}}
 </style></head><body><div class="wrap">
 <div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
-<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-04 · 抓取 2026-12-04 09:04 (UTC+8)</div></div>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-04 · 抓取 2026-12-04 10:58 (UTC+8)</div></div>
 <div class="verdict">今天免费额度<b>进出持平</b>：0 条新增、0 条结束，另有 0 条口径变动。</div>
 <div class="stats">
 <div class="stat"><div class="k">今日变动</div><div class="v">0</div></div>
@@ -161,7 +167,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 <div class="stat"><div class="k">结束</div><div class="v down">-0</div></div>
 <div class="stat"><div class="k">净流入</div><div class="v up">+0</div></div>
 </div>
-<div class="hiddenbar" id="hiddenbar"><span>已隐藏 <b class="cnt">0</b> 条，7 天内不再出现</span><button id="restoreall">全部恢复</button></div>
+<div class="hiddenbar" id="hiddenbar"><span>已隐藏 <b class="cnt">0</b> 项（卡片/板块），7 天内不再出现</span><button id="restoreall">全部恢复</button></div>
 <h2>今日 TOP 5 · 按额度量级</h2><div class="cards">
 <div class="card first" data-key="智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens" data-title="智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens" data-detail="每日3亿tokens" data-quota="3亿">
   <button class="hidebtn" title="隐藏 7 天">隐藏</button>
@@ -299,7 +305,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   <div class="acts"><a class="btn" href="https://saibodan.com/deals/openai-plus-military-free-year" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://chatgpt.com/veterans-claim" target="_blank" rel="noopener">官方入口</a></div>
 </div>
 </div>
-<h2>🐦 博主情报 · 抖音今日羊毛线索（10）</h2>
+<div class="secwrap" data-seckey="🐦 博主情报 · 抖音今日羊毛线索"><div class="sechd"><h2>🐦 博主情报 · 抖音今日羊毛线索（10）</h2><button class="sechidebtn" title="隐藏整个板块 7 天">隐藏板块</button></div>
 <p class="hint">抖音上各博主 24 小时内发的免费额度/羊毛，按点赞排。点标题跳回抖音看原视频。</p>
 <div class="exwrap"><div class="exarrows"><button class="exarr" data-dir="-1" aria-label="向左">‹</button><button class="exarr" data-dir="1" aria-label="向右">›</button></div><div class="exrail">
 <a class="keyitem railitem" href="https://www.douyin.com/search/token%E4%B8%8D%E5%A4%9F%E7%94%A8%E6%80%8E%E4%B9%88%E5%8A%9E" target="_blank" rel="noopener"><b>token不够用怎么办 #我在抖音学ai#科研人成长计划 #分享省token小妙招 #当我染上了AI</b><span style="color:#5b6675;font-size:11px">@爱读书的Zoey · 7小时前 · 👍247</span></a>
@@ -312,7 +318,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 <a class="keyitem railitem" href="https://www.douyin.com/search/0%E5%85%83%E7%99%BD%E5%AB%96DeepSeek%E5%88%B012%2016%20AI%E7%BE%8A%E6%AF%9B%E9%80%9F%E5%86%B2%20Packet" target="_blank" rel="noopener"><b>0元白嫖DeepSeek到12/16！AI羊毛速冲 Packet 免绑卡 0 元调 DeepSeek V4.1 Flash 到 </b><span style="color:#5b6675;font-size:11px">@数痴 · 13小时前 · 👍16</span></a>
 <a class="keyitem railitem" href="https://www.douyin.com/search/1%20000%20%E7%BE%8E%E5%85%83%E5%85%8D%E8%B4%B9%E9%A2%9D%E5%BA%A6%E5%88%B0%E6%89%8B%20%E5%85%88%E5%88%AB%E6%80%A5%E7%9D%80%E5%85%A8%E6%8A%BC" target="_blank" rel="noopener"><b>1,000 美元免费额度到手？先别急着全押 #热点 #科技 #ai #薅羊毛 #科技改变生活</b><span style="color:#5b6675;font-size:11px">@Ai爱分享 · 6小时前 · 👍15</span></a>
 <a class="keyitem railitem" href="https://www.douyin.com/search/4%20%E6%AC%A1%E5%85%8D%E8%B4%B9%E5%85%8B%E9%9A%86%E9%A2%9D%E5%BA%A6%20%E6%88%91%E5%BA%9F%E4%BA%86%203" target="_blank" rel="noopener"><b>4 次免费克隆额度，我废了 3 次 每天四次免费克隆额度，我三次全废在同一个错上。 先说清楚：额度是按训练次数算的，不按分钟，传</b><span style="color:#5b6675;font-size:11px">@阿成玩AI日记 · 18小时前 · 👍4</span></a>
-</div></div>
+</div></div></div>
 <div class="cand" id="candstrip" data-key="Recursive Flint 1.1：OpenRouter 免费模型"><button class="hidebtn" title="隐藏 7 天">隐藏</button><div><span class="tag">下一顺位</span> &nbsp;<b class="candtitle" style="color:#dfe7f3">Recursive Flint 1.1：OpenRouter 免费模型</b><br><span class="canddetail" style="color:#7d8798;font-size:12.5px">recursive/flint-v1.1:free 免费，262K 上下文；原 v1.0 已无 provider</span></div><div class="candquota" style="color:#5eead4;font-weight:700">免费</div></div>
 <h2>今日全部变动（0）</h2>
 <div class="railtabs">
@@ -328,7 +334,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 <div class="cf-count"><b id="cfnow">01</b> / <span id="cftotal">0</span></div>
 </div>
 <p class="hint">赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，按大厂 / 中小厂分开。</p>
-<h2>🏢 大厂官方 · 主流模型免费额度（19）</h2>
+<div class="secwrap" data-seckey="🏢 大厂官方 · 主流模型免费额度"><div class="sechd"><h2>🏢 大厂官方 · 主流模型免费额度（19）</h2><button class="sechidebtn" title="隐藏整个板块 7 天">隐藏板块</button></div>
 <div class="exwrap"><div class="exarrows"><button class="exarr" data-dir="-1" aria-label="向左">‹</button><button class="exarr" data-dir="1" aria-label="向右">›</button></div><div class="exrail">
 <a class="keyitem railitem" href="https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta" target="_blank" rel="noopener"><b>商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）</b><i class="quota">12万积分/5h·120万/周</i><i>可跑：DeepSeek V4.1、GLM-5.3</i></a>
 <a class="keyitem railitem" href="https://saibodan.com/deals/cloudbase-miniapp-ai-plan" target="_blank" rel="noopener"><b>微信小程序成长计划 AI 资源包</b><i class="quota">微信小程序成长计划：报名得混元 Token + 生图 AI 资源包（6 个月有效）…</i><i>可跑：Hy4、DeepSeek V4.1</i></a>
@@ -349,16 +355,16 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 <a class="keyitem railitem" href="https://saibodan.com/deals/zhipu-free-models" target="_blank" rel="noopener"><b>智谱 Flash 系列免费模型</b><i class="quota">GLM-4.7-Flash、GLM-4.6V-Flash 等文本与视觉 Flash 模型免费，CogView-3-Flash / CogVideoX-Flash 也标免费</i><i>可跑：GLM-5.3</i></a>
 <a class="keyitem railitem" href="https://saibodan.com/deals/anthropic-code-execution-free-hours" target="_blank" rel="noopener"><b>Claude API 代码执行工具：每组织每月 1,550 小时免费</b><i class="quota">每月 1,550 小时免费执行</i><i>可跑：Opus 5.5</i></a>
 <a class="keyitem railitem" href="https://saibodan.com/deals/aws-sagemaker-social-signin" target="_blank" rel="noopener"><b>AWS SageMaker Studio 社交登录免注册送免费额度</b><i class="quota">AWS：用 Google/GitHub/Apple 登录即可免注册开 SageMaker Studio，含 Free Tier 免费额度</i><i>可跑：Opus 5.5</i></a>
-</div></div>
-<h2>🏪 中小厂福利 · 主流模型免费额度（5）</h2>
+</div></div></div>
+<div class="secwrap" data-seckey="🏪 中小厂福利 · 主流模型免费额度"><div class="sechd"><h2>🏪 中小厂福利 · 主流模型免费额度（5）</h2><button class="sechidebtn" title="隐藏整个板块 7 天">隐藏板块</button></div>
 <div class="exwrap"><div class="exarrows"><button class="exarr" data-dir="-1" aria-label="向左">‹</button><button class="exarr" data-dir="1" aria-label="向右">›</button></div><div class="exrail">
 <a class="keyitem railitem" href="https://saibodan.com/deals/openrouter-heygen-voice-turbo-free" target="_blank" rel="noopener"><b>OpenRouter：HeyGen Voice Turbo 免费开放</b><i class="quota">TTS 免费开放</i><i>可跑：DeepSeek V4.1、GLM-5.3</i></a>
 <a class="keyitem railitem" href="https://saibodan.com/deals/siliconflow-free-models" target="_blank" rel="noopener"><b>硅基流动 免费模型与分时段价格</b><i class="quota">Embedding、OCR、语音、图像类一批免费模型</i><i>可跑：DeepSeek V4.1、GLM-5.3</i></a>
 <a class="keyitem railitem" href="https://saibodan.com/deals/openrouter-free" target="_blank" rel="noopener"><b>OpenRouter 免费模型与免费档限速</b><i class="quota">当天 10 个 :free 免费模型（零价共 13 个，flint 已升到 v1.1），免费档 20 次/分、50 次/天，充值满 10 credits 升至 1,000 次/天</i><i>可跑：DeepSeek V4.1、GLM-5.3</i></a>
 <a class="keyitem railitem" href="https://saibodan.com/deals/qiniu-conatus-free" target="_blank" rel="noopener"><b>七牛云 Conatus Free：每日 1 亿 Token 免费模型</b><i class="quota">每日 1 亿 Token，实名即用</i><i>可跑：DeepSeek V4.1</i></a>
 <a class="keyitem railitem" href="https://saibodan.com/deals/flint-40b-free-openrouter-opencode" target="_blank" rel="noopener"><b>Recursive Flint 1.1：OpenRouter 免费模型</b><i class="quota">recursive/flint-v1.1:free 免费，262K 上下文；原 v1.0 已无 provider</i><i>可跑：DeepSeek V4.1、GLM-5.3</i></a>
-</div></div>
-<h2>榜单外 · 常驻免费额度（26）</h2>
+</div></div></div>
+<div class="secwrap" data-seckey="榜单外 · 常驻免费额度"><div class="sechd"><h2>榜单外 · 常驻免费额度（26）</h2><button class="sechidebtn" title="隐藏整个板块 7 天">隐藏板块</button></div>
 <p class="hint">赛博鸡蛋没覆盖到的官方源，长期有效那种。额度以官网为准，核验日期 2026-12-03。</p>
 <div class="exwrap"><div class="exarrows"><button class="exarr" data-dir="-1" aria-label="向左">‹</button><button class="exarr" data-dir="1" aria-label="向右">›</button></div><div class="exrail">
 <a class="keyitem railitem" href="https://capy.ai/" target="_blank" rel="noopener">
@@ -491,8 +497,8 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
   <i class="quota">统一 LLM 网关试用层</i>
   <i>一个 key 调 Kimi/GLM/DeepSeek/Qwen/混元 · 要注册</i>
 </a>
-</div></div>
-<h2>AIHOT 补充 · 全网免费额度（9）</h2>
+</div></div></div>
+<div class="secwrap" data-seckey="AIHOT 补充 · 全网免费额度"><div class="sechd"><h2>AIHOT 补充 · 全网免费额度（9）</h2><button class="sechidebtn" title="隐藏整个板块 7 天">隐藏板块</button></div>
 <p class="hint">赛博鸡蛋没覆盖的平台（GetAI Perks / AI Hive 等），登录/认证即用、不充钱。</p>
 <div class="exwrap"><div class="exarrows"><button class="exarr" data-dir="-1" aria-label="向左">‹</button><button class="exarr" data-dir="1" aria-label="向右">›</button></div><div class="exrail">
 <a class="keyitem railitem" href="https://www.aihivetools.com/deal/qiniu-conatus-free-1024-daily" target="_blank" rel="noopener"><b>认证用户每日 1 亿 Token 免费额度（充值后最高 10 亿/日），调用 qiniu/conatus-free</b><span style="color:#5b6675;font-size:11px">AI Hive 羊毛站</span></a>
@@ -504,7 +510,7 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 <a class="keyitem railitem" href="https://www.getaiperks.com/en/ai/free-anthropic-api-key" target="_blank" rel="noopener"><b>How to Get a Free Anthropic API Key in 2026 (Plus Free Credi</b><span style="color:#5b6675;font-size:11px">GetAI Perks</span></a>
 <a class="keyitem railitem" href="https://www.getaiperks.com/en/ai/claude-credits-for-students" target="_blank" rel="noopener"><b>Free Claude Credits for Students 2026: Complete Guide</b><span style="color:#5b6675;font-size:11px">GetAI Perks</span></a>
 <a class="keyitem railitem" href="https://www.getaiperks.com/en/ai/claude-student-discount-guide" target="_blank" rel="noopener"><b>Claude Student Discount 2026: Free Pro Access &amp; Credits Guid</b><span style="color:#5b6675;font-size:11px">GetAI Perks</span></a>
-</div></div>
+</div></div></div>
 <h2>信息来源</h2><div class="src">
 <div><h4>每天真实抓取</h4>
 <a href="https://saibodan.com/" target="_blank">赛博鸡蛋（变动 + 免费榜）</a>
@@ -600,9 +606,17 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
       el.classList.toggle('gone', !!hid);
       if(hid)n++;
     });
+    // 板块级隐藏（sec: 前缀，和卡片 key 分开存）
+    document.querySelectorAll('.secwrap[data-seckey]').forEach(el=>{
+      const k='sec:'+el.dataset.seckey;
+      const hid=H[k]&&H[k]>Date.now();
+      el.classList.toggle('gone', !!hid);
+      if(hid)n++;
+    });
     const bar=document.getElementById('hiddenbar');
     if(bar){
       const uniq=new Set(); document.querySelectorAll('[data-key].gone').forEach(e=>uniq.add(e.dataset.key));
+      document.querySelectorAll('.secwrap[data-seckey].gone').forEach(e=>uniq.add(e.dataset.seckey));
       bar.style.display=uniq.size?'flex':'none';
       const c=bar.querySelector('.cnt'); if(c)c.textContent=uniq.size;
     }
@@ -616,6 +630,14 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
       ev.preventDefault(); ev.stopPropagation();
       const el=b.closest('[data-key]'); if(!el) return;
       H[el.dataset.key]=Date.now()+TTL; save(H);
+      setTimeout(apply,60);
+    });
+  });
+  document.querySelectorAll('.sechidebtn').forEach(b=>{
+    b.addEventListener('click',ev=>{
+      ev.preventDefault(); ev.stopPropagation();
+      const el=b.closest('.secwrap'); if(!el) return;
+      H['sec:'+el.dataset.seckey]=Date.now()+TTL; save(H);
       setTimeout(apply,60);
     });
   });
