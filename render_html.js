@@ -214,6 +214,8 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .hidebtn:hover{color:#e08a8a;border-color:#4a2a2a;opacity:1;background:#1a1214}
 .hidebtn.static{position:static;margin-left:auto;opacity:.45;flex:0 0 auto}
 .railcard .rc-top{display:flex;align-items:center;gap:8px}
+.cf-card .rc-top{display:flex;align-items:center;gap:8px}
+.cf-card .rc-top .hidebtn.static{opacity:.8;color:#93a0b2;border-color:#33465c}
 .hiddenbar{display:none;align-items:center;gap:12px;margin:-6px 0 18px;padding:9px 14px;border:1px dashed #2a3444;border-radius:10px;color:#7d8798;font-size:12.5px}
 .hiddenbar b{color:#dfe7f3}
 .hiddenbar button{border:1px solid #2a3444;background:#11161f;color:#8ee9d8;font-size:12px;padding:3px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
@@ -337,11 +339,11 @@ try { DY = JSON.parse(fs.readFileSync(path.join(ROOT, 'saibodan', 'state', `dy-$
 if (DY && Array.isArray(DY.items) && DY.items.length) {
   carouselSection('🐦 博主情报 · 抖音今日羊毛线索', '抖音上各博主 24 小时内发的免费额度/羊毛，按点赞排。点标题跳回抖音看原视频。', DY.items, it => {
     const one = (it.title || '').replace(/\s+/g, ' ').trim();
-    return `<div class="rc-top"><span class="tag">抖音</span></div>
+    return `<div class="rc-top"><span class="tag">抖音</span><button class="hidebtn static" title="隐藏这条 7 天">隐藏</button></div>
     <h4><a href="${esc(it.searchUrl)}" target="_blank" rel="noopener">${esc(one.slice(0, 64))}</a></h4>
     <p>@${esc(it.author)} · ${esc(it.postedAgo)} · 👍${it.likes}</p>
     <div class="rc-acts"><a class="btn" href="${esc(it.searchUrl)}" target="_blank" rel="noopener">去抖音看</a></div>`;
-  });
+  }, { keyOf: it => it.title });
 }
 
 if (next) {
@@ -387,10 +389,11 @@ const dumpFree = (title, arr) => {
   carouselSection(title, '', arr, it => {
     const models = modelsFor(it).join('、');
     const deal = it.deal || it.href || '';
-    return `<h4><a href="${esc(deal)}" target="_blank" rel="noopener">${esc(it.name)}</a></h4>
+    return `<div class="rc-top"><button class="hidebtn static" title="隐藏这条 7 天">隐藏</button></div>
+    <h4><a href="${esc(deal)}" target="_blank" rel="noopener">${esc(it.name)}</a></h4>
     <p><span style="color:#5eead4;font-weight:700">${esc(it.value || '')}</span><br>可跑：${esc(models)}</p>
     <div class="rc-acts"><a class="btn" href="${esc(deal)}" target="_blank" rel="noopener">去领取</a></div>`;
-  });
+  }, { keyOf: it => it.name });
 };
 if (freeAll.length) {
   page.push(`<p class="hint">赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，按大厂 / 中小厂分开。</p>`);
@@ -404,10 +407,11 @@ try { EXTRAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'extras.json'), '
 const exItems = EXTRAS && EXTRAS.items ? filterList(EXTRAS.items) : [];
 if (exItems.length) {
   carouselSection('榜单外 · 常驻免费额度', `赛博鸡蛋没覆盖到的官方源，长期有效那种。额度以官网为准，核验日期 ${esc(EXTRAS.checked || '')}。`, exItems, it => {
-    return `<h4><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.name)}</a></h4>
+    return `<div class="rc-top"><button class="hidebtn static" title="隐藏这条 7 天">隐藏</button></div>
+    <h4><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.name)}</a></h4>
     <p><span style="color:#5eead4;font-weight:700">${esc(it.quota)}</span><br>${esc(it.note || '')}${it.needKey ? ' · 要注册' : ' · 免注册'}</p>
     <div class="rc-acts"><a class="btn" href="${esc(it.link)}" target="_blank" rel="noopener">去官网</a></div>`;
-  });
+  }, { keyOf: it => it.name });
 }
 
 // ===== 官方源头直查（真实抓取，不经赛博鸡蛋） =====
@@ -420,10 +424,10 @@ const keyedSrc = SRC ? filterList(SRC.keyed || []) : [];
 if (keyedSrc.length) {
   carouselSection('官方入口 · 注册就送额度', '榜单里的额度都是从这些官方站领的。直接点进去注册，不用等我这边。', keyedSrc, s => {
     const st = s.status === 'ok' ? `<span class="tag ok">已连通</span>` : s.status === 'error' ? `<span class="tag">接口异常</span>` : `<span class="tag">可注册</span>`;
-    return `<div class="rc-top">${st}</div>
+    return `<div class="rc-top">${st}<button class="hidebtn static" title="隐藏这条 7 天">隐藏</button></div>
     <h4>${esc(s.name)}</h4>
     <div class="rc-acts"><a class="btn" href="${esc(s.signup)}" target="_blank" rel="noopener">去注册</a></div>`;
-  });
+  }, { keyOf: s => s.name });
 }
 
 // ===== AIHOT 补充信源 =====
@@ -433,11 +437,11 @@ const aihotItems = AIHOT ? filterList(AIHOT) : [];
 if (aihotItems.length) {
   carouselSection('AIHOT 补充 · 全网免费额度', '赛博鸡蛋没覆盖的平台（GetAI Perks / AI Hive 等），登录/认证即用、不充钱。', aihotItems, it => {
     const one = (it.title || '').replace(/\s+/g, ' ').trim();
-    return `<div class="rc-top"><span class="tag">AIHOT</span></div>
+    return `<div class="rc-top"><span class="tag">AIHOT</span><button class="hidebtn static" title="隐藏这条 7 天">隐藏</button></div>
     <h4><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(one.slice(0, 60))}</a></h4>
     <p>${esc(it.source)}</p>
     <div class="rc-acts"><a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">去领取</a></div>`;
-  });
+  }, { keyOf: it => it.title });
 }
 
 page.push(`<h2>信息来源</h2><div class="src">
