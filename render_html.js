@@ -320,10 +320,12 @@ const railWrap = (title, hint, count, cards) => {
   page.push(`</div></div></div>`);
 };
 
-// TOP5 网格 + 10 张替补（隐藏后自动顶上）
+// TOP5 网格 + 10 张替补（隐藏后自动顶上）；没内容整节不显示
+if (ranked.length) {
 page.push('<h2>今日 TOP 5 · 按额度量级</h2><div class="cards">');
 ranked.slice(0, 15).forEach((it, i) => page.push(cardHtml(it, i)));
 page.push('</div>');
+}
 
 // ===== 博主情报（抖音每日巡检）—— 放前面，别让人滚半天 =====
 let DY = null;
@@ -344,6 +346,7 @@ if (next) {
 // 已结束（过期）的不进列表，只在统计里留个数字
 const live = all.filter(x => x.kind !== 'ended');
 const cnt = k => live.filter(x => x.kind === k).length;
+if (live.length) {
 page.push(`<h2>今日全部变动（${live.length}）</h2>`);
 page.push(`<div class="railtabs">
   <button class="rtab active" data-f="all">全部 ${live.length}</button>
@@ -365,6 +368,7 @@ page.push(`</div>
 <button class="cf-arrow r" data-dir="1" aria-label="下一张">›</button>
 <div class="cf-count"><b id="cfnow">01</b> / <span id="cftotal">${live.length}</span></div>
 </div>`);
+}
 
 // ===== 🎁 主流模型 · 全部免费额度（不截断） =====
 const seenFree = new Set();
