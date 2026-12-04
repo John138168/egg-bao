@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const PROXY = process.env.SAIBODAN_PROXY || 'http://127.0.0.1:7890';
+const PROXY = process.env.SAIBODAN_PROXY || 'http://127.0.0.1:7897';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36';
 const OUT = path.join(__dirname, 'state', 'deals-index.json');
 

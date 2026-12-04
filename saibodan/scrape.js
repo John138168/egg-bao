@@ -12,12 +12,11 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // UTC+8
 
-// 通道自动探测：直连 / 7890 / 7897 轮流试，哪个通就用哪个并记住
+// 通道自动探测：直连 / 7897 轮流试，哪个通就用哪个并记住
 // （本机代理时开时关，写死一个端口迟早会挂）
 const NET_FILE = path.join(OUT_DIR, 'net.json');
 const CHANNELS = [
   { name: 'direct', proxy: null },
-  { name: '7890', proxy: 'http://127.0.0.1:7890' },
   { name: '7897', proxy: 'http://127.0.0.1:7897' },
 ];
 let preferred = null;
@@ -54,7 +53,7 @@ function get(url) {
       }
     }
   }
-  throw new Error(`${url} 三条通道都不通（直连/7890/7897）：${lastErr}`);
+  throw new Error(`${url} 两条通道都不通（直连/7897）：${lastErr}`);
 }
 
 function text(html) {
