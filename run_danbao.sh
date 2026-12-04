@@ -8,8 +8,8 @@ D=$(date +%F)
 
 echo "===== $(date '+%F %T') 开始 $D =====" >> "$LOG"
 
-# 1) 抓取 + 模型探测 + 战报（复用赛博鸡蛋那套）
-( cd saibodan && bash run_daily.sh ) >> "$LOG" 2>&1
+# 1) 只抓取 + 补官方入口（egg 出页面不需要 magpie 探活/战报，跳过易卡死的 [2/4][3/4]）
+( cd saibodan && node scrape.js && node fill_official.js 6 >/dev/null 2>&1 ) >> "$LOG" 2>&1
 
 # 1.5) 官方源头直查（OpenRouter 定价表 / cool-ai-stuff / 有 key 的国内厂商）
 node sources/fetch_sources.js "$D" >> "$LOG" 2>&1
