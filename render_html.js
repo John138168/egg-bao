@@ -223,8 +223,8 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .sechd h2{margin:0}
 .sechd .hint{margin:0 0 14px}
 .secwrap.hidden-anim{opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
-.sechidebtn{border:1px solid #243040;background:#0d1219cc;color:#5b6675;font-size:11px;padding:3px 10px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:.6;transition:all .18s;line-height:1.5;flex:0 0 auto}
-.sechidebtn:hover{color:#e08a8a;border-color:#4a2a2a;opacity:1;background:#1a1214}
+.sechidebtn{border:1px solid #2f4460;background:#16202e;color:#b9c6d8;font-size:12px;font-weight:600;padding:5px 13px;border-radius:999px;cursor:pointer;font-family:inherit;opacity:1;transition:all .18s;line-height:1.5;flex:0 0 auto;white-space:nowrap}
+.sechidebtn:hover{color:#ff9494;border-color:#5c3030;background:#241417}
 .railtabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .rtab{background:#11161f;border:1px solid #1d2534;color:#8b96ab;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
 .rtab:hover{color:#c7d2e4}
@@ -315,7 +315,7 @@ const cfCard = (inner, key, kind) => `<article class="cf-card"${key ? ` data-key
 const carouselSection = (title, hint, items, renderInner, opts = {}) => {
   if (!items.length) return;
   const sec = title.replace(/[（）()]/g, '');
-  page.push(`<div class="secwrap" data-seckey="${esc(sec)}"><div class="sechd"><h2>${title}（${items.length}）</h2><button class="sechidebtn" title="隐藏整个板块 7 天">隐藏板块</button></div>`);
+  page.push(`<div class="secwrap" data-seckey="${esc(sec)}"><div class="sechd"><h2>${title}（${items.length}）</h2><button class="sechidebtn" title="隐藏整个板块 7 天">✕ 隐藏板块</button></div>`);
   if (hint) page.push(`<p class="hint">${hint}</p>`);
   if (opts.tabs) page.push(opts.tabs);
   page.push(`<div class="cf"><button class="cf-arrow l" data-dir="-1" aria-label="上一张">‹</button><div class="cf-stage">`);
