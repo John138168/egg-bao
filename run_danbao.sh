@@ -21,11 +21,16 @@ bash aihot-bridge.sh > "aihot/${D}.json" 2>>"$LOG"
 node render.js "$D" >> "$LOG" 2>&1
 node render_html.js "$D" >> "$LOG" 2>&1
 
-# 3) 有变化就提交推送
+# 3) 有变化就提交推送（排除脚手架 work/ 与 .bak；先 pull -X ours 兼容 09:00 Actions 的远端提交）
+git add -A
+git reset -q -- work 2>/dev/null
+git reset -q -- 'render_html.js.bak-*' 2>/dev/null
 if [ -n "$(git status --porcelain)" ]; then
-  git add -A
   git -c user.name="Alma" -c user.email="alma@local" commit -q -m "chore: egg•BAO $D"
+  export GIT_TERMINAL_PROMPT=0 HTTPS_PROXY=http://127.0.0.1:7897 HTTP_PROXY=http://127.0.0.1:7897
+  git pull -q --no-rebase -X ours origin master >> "$LOG" 2>&1
   git push -q origin master >> "$LOG" 2>&1 && echo "推送成功" >> "$LOG" || echo "推送失败" >> "$LOG"
+  unset HTTPS_PROXY HTTP_PROXY GIT_TERMINAL_PROMPT
 else
   echo "无变化，跳过提交" >> "$LOG"
 fi
