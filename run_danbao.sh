@@ -27,10 +27,17 @@ git reset -q -- work 2>/dev/null
 git reset -q -- 'render_html.js.bak-*' 2>/dev/null
 if [ -n "$(git status --porcelain)" ]; then
   git -c user.name="Alma" -c user.email="alma@local" commit -q -m "chore: egg•BAO $D"
-  export GIT_TERMINAL_PROMPT=0 HTTPS_PROXY=http://127.0.0.1:7897 HTTP_PROXY=http://127.0.0.1:7897
-  git pull -q --no-rebase -X ours origin master >> "$LOG" 2>&1
-  git push -q origin master >> "$LOG" 2>&1 && echo "推送成功" >> "$LOG" || echo "推送失败" >> "$LOG"
-  unset HTTPS_PROXY HTTP_PROXY GIT_TERMINAL_PROMPT
+  export GIT_TERMINAL_PROMPT=0
+  # schannel 经代理常握手失败，固定用 openssl 后端 + 7897 代理；先 pull -X ours 兼容 09:00 Actions 的远端提交
+  GOPTS="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy=http://127.0.0.1:7897"
+  for P in 7897 7890; do
+    GX="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy=http://127.0.0.1:$P"
+    if git $GX pull -q --no-rebase -X ours origin master >> "$LOG" 2>&1; then
+      git $GX push -q origin master >> "$LOG" 2>&1 && echo "推送成功(代理$P)" >> "$LOG" || echo "推送失败(代理$P)" >> "$LOG"
+      break
+    fi
+  done
+  unset GIT_TERMINAL_PROMPT
 else
   echo "无变化，跳过提交" >> "$LOG"
 fi
