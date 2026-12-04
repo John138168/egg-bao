@@ -306,6 +306,20 @@ page.push('<h2>今日 TOP 5 · 按额度量级</h2><div class="cards">');
 ranked.slice(0, 15).forEach((it, i) => page.push(cardHtml(it, i)));
 page.push('</div>');
 
+// ===== 博主情报（抖音每日巡检）—— 放前面，别让人滚半天 =====
+let DY = null;
+try { DY = JSON.parse(fs.readFileSync(path.join(ROOT, 'saibodan', 'state', `dy-${today}.json`), 'utf8')); } catch (e) {}
+if (DY && Array.isArray(DY.items) && DY.items.length) {
+  page.push(`<h2>🐦 博主情报 · 抖音今日羊毛线索（${DY.items.length}）</h2>`);
+  page.push(`<p class="hint">抖音上各博主 24 小时内发的免费额度/羊毛，按点赞排。点标题跳回抖音看原视频。</p>`);
+  page.push(`<div class="keygrid">`);
+  DY.items.forEach(it => {
+    const one = (it.title || '').replace(/\s+/g, ' ').trim();
+    page.push(`<a class="keyitem" href="${esc(it.searchUrl)}" target="_blank" rel="noopener"><b>${esc(one.slice(0, 64))}</b><span style="color:#5b6675;font-size:11px">@${esc(it.author)} · ${esc(it.postedAgo)} · 👍${it.likes}</span></a>`);
+  });
+  page.push(`</div>`);
+}
+
 if (next) {
   const q = quotaLabel(next);
   page.push(`<div class="cand" id="candstrip" data-key="${esc(next.title)}"><button class="hidebtn" title="隐藏 7 天">隐藏</button><div><span class="tag">下一顺位</span> &nbsp;<b class="candtitle" style="color:#dfe7f3">${esc(next.title)}</b><br><span class="canddetail" style="color:#7d8798;font-size:12.5px">${esc(trim(next.detail, 70))}</span></div><div class="candquota" style="color:#5eead4;font-weight:700">${esc(q.big)}</div></div>`);
@@ -418,20 +432,6 @@ if (aihotItems.length) {
   aihotItems.forEach(it => {
     const one = (it.title || '').replace(/\s+/g, ' ').trim();
     page.push(`<a class="keyitem" href="${esc(it.url)}" target="_blank" rel="noopener"><b>${esc(one.slice(0, 60))}</b><span style="color:#5b6675;font-size:11px">${esc(it.source)}</span></a>`);
-  });
-  page.push(`</div>`);
-}
-
-// ===== 博主情报（抖音每日巡检） =====
-let DY = null;
-try { DY = JSON.parse(fs.readFileSync(path.join(ROOT, 'saibodan', 'state', `dy-${today}.json`), 'utf8')); } catch (e) {}
-if (DY && Array.isArray(DY.items) && DY.items.length) {
-  page.push(`<h2>🐦 博主情报 · 抖音今日羊毛线索（${DY.items.length}）</h2>`);
-  page.push(`<p class="hint">抖音上各博主 24 小时内发的免费额度/羊毛，按点赞排。点标题跳回抖音看原视频。</p>`);
-  page.push(`<div class="keygrid">`);
-  DY.items.forEach(it => {
-    const one = (it.title || '').replace(/\s+/g, ' ').trim();
-    page.push(`<a class="keyitem" href="${esc(it.searchUrl)}" target="_blank" rel="noopener"><b>${esc(one.slice(0, 64))}</b><span style="color:#5b6675;font-size:11px">@${esc(it.author)} · ${esc(it.postedAgo)} · 👍${it.likes}</span></a>`);
   });
   page.push(`</div>`);
 }
