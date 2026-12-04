@@ -28,15 +28,17 @@ git reset -q -- 'render_html.js.bak-*' 2>/dev/null
 if [ -n "$(git status --porcelain)" ]; then
   git -c user.name="Alma" -c user.email="alma@local" commit -q -m "chore: egg•BAO $D"
   export GIT_TERMINAL_PROMPT=0
-  # schannel 经代理常握手失败，固定用 openssl 后端 + 7897 代理；先 pull -X ours 兼容 09:00 Actions 的远端提交
-  GOPTS="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy=http://127.0.0.1:7897"
-  for P in 7897 7890; do
-    GX="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy=http://127.0.0.1:$P"
-    if git $GX pull -q --no-rebase -X ours origin master >> "$LOG" 2>&1; then
-      git $GX push -q origin master >> "$LOG" 2>&1 && echo "推送成功(代理$P)" >> "$LOG" || echo "推送失败(代理$P)" >> "$LOG"
-      break
-    fi
+  # schannel 经代理常握手失败 -> 固定 openssl 后端；代理 7897/7890 时好时坏 -> 多轮重试；先 pull -X ours 兼容 09:00 Actions 远端提交
+  pushed=""
+  for attempt in 1 2 3 4 5 6; do
+    for P in 7897 7890; do
+      GX="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy=http://127.0.0.1:$P"
+      git $GX pull -q --no-rebase -X ours origin master >> "$LOG" 2>&1
+      if git $GX push -q origin master >> "$LOG" 2>&1; then echo "推送成功(代理$P,第${attempt}轮)" >> "$LOG"; pushed=1; break 2; fi
+    done
+    sleep 6
   done
+  [ -z "$pushed" ] && echo "推送失败(重试用尽,待明日09:00 Actions兜底)" >> "$LOG"
   unset GIT_TERMINAL_PROMPT
 else
   echo "无变化，跳过提交" >> "$LOG"
