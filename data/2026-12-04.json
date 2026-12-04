@@ -1,11 +1,11 @@
 {
   "date": "2026-12-04",
-  "generatedAt": "2026-12-04T00:32:39.116Z",
+  "generatedAt": "2026-12-04T13:27:35.597Z",
   "counts": {
-    "new": 0,
-    "changed": 0,
-    "ended": 0,
-    "net": 0
+    "new": 1,
+    "changed": 3,
+    "ended": 2,
+    "net": -1
   },
   "top5": [
     {
@@ -49,5 +49,60 @@
       "score": 42.4
     }
   ],
-  "all": []
+  "all": [
+    {
+      "title": "魔搭 ModelScope 注册送 200 魔粒值，绑定阿里云账号每日再领 50",
+      "detail": "注册 200 魔粒＋每日 50 魔粒",
+      "deal": "https://saibodan.com/deals/modelscope-free-magicpoints",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 3
+    },
+    {
+      "title": "OpenRouter 免费模型与免费档限速",
+      "detail": "免费模型由 10 个 :free 增至 12 个：新增 particle-ai/particle-1:free 与 ~recursive/f…",
+      "deal": "https://saibodan.com/deals/openrouter-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "Recursive Flint 1.1（原 Flint 40B）：OpenRouter 限时免费",
+      "detail": "调用模型名由台账 conditions 写的 recursive/flint-v1.0:free 更正为页面实际在售的 recursive/…",
+      "deal": "https://saibodan.com/deals/flint-40b-free-openrouter-opencode",
+      "official": "https://openrouter.ai/recursive/flint-v1.1:free",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "OpenRouter：HeyGen Voice Turbo 限时免费",
+      "detail": "免费期限说明更正：台账 conditions 原写「免费期到 2026-11-30」，页面今日仍标 Price Free 且无截止日",
+      "deal": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "ZCode 风波补偿（媒体报道，待官方确认）",
+      "detail": "智谱 ZCode 风波补偿：网传赠重置卡与 Token 额度，官方公告未取得，待确认",
+      "deal": "https://saibodan.com/deals/zhipu-zcode-compensation",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -1000
+    },
+    {
+      "title": "WorkBuddy Intl 体验 DeepSeek-V4.1-Flash-1017（至 10-31）",
+      "detail": "WorkBuddy Intl 支持 DeepSeek-V4.1-Flash-1017，10 月 31 日前全员免费体验",
+      "deal": "https://saibodan.com/deals/workbuddy-deepseek-v41-flash-holiday-free",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -996
+    }
+  ]
 }

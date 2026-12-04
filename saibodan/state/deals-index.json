@@ -1990,5 +1990,77 @@
     "deal": "https://saibodan.com/deals/flint-40b-free-openrouter-opencode",
     "url": "https://saibodan.com/deals/flint-40b-free-openrouter-opencode",
     "official": "https://openrouter.ai/recursive/flint-v1.1:free"
+  },
+  {
+    "title": "免费层 5 次真实 GPU 运行",
+    "deal": "https://saibodan.com/deals/comfy-cloud-free-runs",
+    "url": "https://saibodan.com/deals/comfy-cloud-free-runs",
+    "official": "https://cloud.comfy.org/"
+  },
+  {
+    "title": "GOAT 套餐（$10/月含 $100 额度）",
+    "deal": "https://saibodan.com/deals/commandcode-goat-plan",
+    "url": "https://saibodan.com/deals/commandcode-goat-plan",
+    "official": "https://commandcode.ai/"
+  },
+  {
+    "title": "免费 API 访问（全模态模型，公平使用配额）",
+    "deal": "https://saibodan.com/deals/agnes-free-api-access",
+    "url": "https://saibodan.com/deals/agnes-free-api-access",
+    "official": "https://platform.agnes-ai.cn"
+  },
+  {
+    "title": "Gemini 应用 Tasks 任务功能免费开放（欧洲经济区、瑞士、英国、尼日利亚除外）",
+    "deal": "https://saibodan.com/deals/gemini-tasks-free-six-countries",
+    "url": "https://saibodan.com/deals/gemini-tasks-free-six-countries",
+    "official": "https://gemini.google.com/"
+  },
+  {
+    "title": "Code：免费桌面端 AI 编程助手（12 款模型不限量 + 每日 250 Theos）",
+    "deal": "https://saibodan.com/deals/deepai-code-free-agent",
+    "url": "https://saibodan.com/deals/deepai-code-free-agent",
+    "official": "https://deepai.org/chat/ai-code"
+  },
+  {
+    "title": "ZCode 风波补偿",
+    "deal": "https://saibodan.com/deals/zhipu-zcode-compensation",
+    "url": "https://saibodan.com/deals/zhipu-zcode-compensation",
+    "official": ""
+  },
+  {
+    "title": "体验 DeepSeek-V4.1-Flash-1017（至 10-31）",
+    "deal": "https://saibodan.com/deals/workbuddy-intl-deepseek-free",
+    "url": "https://saibodan.com/deals/workbuddy-intl-deepseek-free",
+    "official": "https://x.com/WorkBuddy_AI/status/2111404103402430558"
+  },
+  {
+    "title": "mammoth-1 / elephant-1 免费试用一周",
+    "deal": "https://saibodan.com/deals/baseten-decision-models-free-week",
+    "url": "https://saibodan.com/deals/baseten-decision-models-free-week",
+    "official": "https://www.baseten.co/blog/the-best-decision-models-in-the-world-mammoth-1-and-elephant-1/"
+  },
+  {
+    "title": "魔搭 ModelScope 注册送 200 魔粒值，绑定阿里云账号每日再领 50",
+    "deal": "https://saibodan.com/deals/modelscope-free-magicpoints",
+    "url": "https://saibodan.com/deals/modelscope-free-magicpoints",
+    "official": "https://www.modelscope.cn/"
+  },
+  {
+    "title": "Google Gemini 应用 Tasks 任务功能免费开放（欧洲经济区、瑞士、英国、尼日利亚除外）",
+    "deal": "https://saibodan.com/deals/gemini-tasks-free-six-countries",
+    "url": "https://saibodan.com/deals/gemini-tasks-free-six-countries",
+    "official": "https://gemini.google.com/"
+  },
+  {
+    "title": "沉浸式翻译 免费档：双语网页/PDF/视频字幕翻译免费用，注册后单日额度更高",
+    "deal": "https://saibodan.com/deals/immersive-translate-free-tier",
+    "url": "https://saibodan.com/deals/immersive-translate-free-tier",
+    "official": "https://immersivetranslate.com/pricing/"
+  },
+  {
+    "title": "青椒云 新用户注册送 60 元福利包",
+    "deal": "https://saibodan.com/deals/qingjiao-new-user-60-credit",
+    "url": "https://saibodan.com/deals/qingjiao-new-user-60-credit",
+    "official": "https://www.qingjiaocloud.com/pricing"
   }
 ]

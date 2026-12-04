@@ -1,6 +1,6 @@
 [
-{"model":"zcode/GLM-5.3-Flash","http":"000","secs":"0.000117","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"},
-{"model":"zcode/GLM-5.4","http":"000","secs":"0.000110","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"},
-{"model":"xfyun-maas/spark-x2.6","http":"000","secs":"0.000106","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"},
-{"model":"sensenova/sensenova-6.8-flash-lite","http":"000","secs":"0.000115","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"},
-{"model":"tokenrhythm/xing4.1-preview","http":"000","secs":"0.000098","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"}]
+{"model":"zcode/GLM-5.3-Flash","http":"405","secs":"4.162955","snippet":"{\"error\":{\"code\":null,\"message\":\"ZCode: 你的账号因违规使用 Start Plan（例如将其代理到非 ZCode 客户端）已被停用。如认为有误，请"},
+{"model":"zcode/GLM-5.4","http":"405","secs":"0.020355","snippet":"{\"error\":{\"code\":null,\"message\":\"Method Not Allowed: ZCode: 你的账号因违规使用 Start Plan（例如将其代理到非 ZCode 客户端）已被停用。�"},
+{"model":"xfyun-maas/spark-x2.6","http":"404","secs":"0.007365","snippet":"{\"error\":{\"code\":null,\"message\":\"讯飞星辰 MaaS is switched off in Magpie, so \\\"xfyun-maas/spark-x2.6\\\" is not served; switch it on again in Magpie's Provide"},
+{"model":"sensenova/sensenova-6.8-flash-lite","http":"200","secs":"1.136131","snippet":"{\"id\":\"c7e2d28fc7104c00a245f10387d8eae2\",\"created\":1796390771,\"model\":\"sensenova/sensenova-6.8-flash-lite\",\"object\":\"chat.completion\",\"choices\":[{\"index\":0,\"mes"},
+{"model":"tokenrhythm/xing4.1-preview","http":"404","secs":"0.014254","snippet":"{\"error\":{\"code\":null,\"message\":\"基源律动 is switched off in Magpie, so \\\"tokenrhythm/xing4.1-preview\\\" is not served; switch it on again in Magpie's Provid"}]
