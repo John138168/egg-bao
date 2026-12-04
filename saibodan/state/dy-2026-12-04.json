@@ -1,8 +1,10 @@
 {
   "date": "2026-12-04",
-  "fetchedAt": "2026-12-03T19:16:22.591Z",
+  "fetchedAt": "2026-12-04T00:16:27.838Z",
   "source": "douyin search (publish_time=1) · keywords: 免费token/免费额度/白嫖AI/AI羊毛",
-  "count": 7,
+  "count": 9,
+  "droppedVsYesterday": 0,
+  "prevDate": "2026-12-03",
   "items": [
     {
       "author": "爱读书的Zoey",
@@ -43,6 +45,22 @@
       "postedAgo": "6小时前",
       "title": "打工人的 AI 跟老板的 AI 隔空斗法 #开源软件 #token #AI #腾讯 #鹅厂",
       "searchUrl": "https://www.douyin.com/search/%E6%89%93%E5%B7%A5%E4%BA%BA%E7%9A%84%20AI%20%E8%B7%9F%E8%80%81%E6%9D%BF%E7%9A%84%20AI"
+    },
+    {
+      "author": "吃蓝莓打怪",
+      "duration": "00:50",
+      "likes": 19,
+      "postedAgo": "21小时前",
+      "title": "第3个skill｜每天白拿1亿Token，月底就没了 七牛云Conatus调用清单放网盘了。明天第4个skill：开会录音一键成纪要，本地就能跑。#AI #AI教程 #提示词 #AI工具 #效率",
+      "searchUrl": "https://www.douyin.com/search/%E7%AC%AC3%E4%B8%AAskill%20%E6%AF%8F%E5%A4%A9%E7%99%BD%E6%8B%BF1%E4%BA%BFToken%20%E6%9C%88%E5%BA%95%E5%B0%B1%E6%B2%A1%E4%BA%86%20%E4%B8%83%E7%89%9B%E4%BA%91Conatus%E8%B0%83%E7%94%A8%E6%B8%85%E5%8D%95%E6%94%BE%E7%BD%91%E7%9B%98%E4%BA%86"
+    },
+    {
+      "author": "跨境AI攀升。",
+      "duration": "02:32",
+      "likes": 18,
+      "postedAgo": "11小时前",
+      "title": "白嫖 1.6 亿 Token 免费额度！四家顶级模型 1M 上下文免 Key 直连 ##AlysisCode #magpie #免费Token #开源插件 #ip233",
+      "searchUrl": "https://www.douyin.com/search/%E7%99%BD%E5%AB%96%201%206%20%E4%BA%BF"
     },
     {
       "author": "数痴",
