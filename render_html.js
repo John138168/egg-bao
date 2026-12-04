@@ -310,14 +310,18 @@ page.push(`<div class="stats">
 
 page.push(`<div class=\"hiddenbar\" id=\"hiddenbar\"><span>已隐藏 <b class=\"cnt\">0</b> 项（卡片/板块），7 天内不再出现</span><button id=\"restoreall\">全部恢复</button></div>`);
 
-// 统一的「左右滑动」区块：标题 + 隐藏按钮 + 箭头 + 横向卡轨（定义要在所有 railWrap 调用之前）
-const railWrap = (title, hint, count, cards) => {
+// 统一的大卡片轮播板块：标题 + 隐藏按钮 + 3D 轮播（中间一张大卡 + 左右箭头）
+const cfCard = (inner, key, kind) => `<article class="cf-card"${key ? ` data-key="${esc(key)}"` : ''}${kind ? ` data-kind="${esc(kind)}"` : ''}>${inner}</article>`;
+const carouselSection = (title, hint, items, renderInner, opts = {}) => {
+  if (!items.length) return;
   const sec = title.replace(/[（）()]/g, '');
-  page.push(`<div class="secwrap" data-seckey="${esc(sec)}"><div class="sechd"><h2>${title}（${count}）</h2><button class="sechidebtn" title="隐藏整个板块 7 天">隐藏板块</button></div>`);
+  page.push(`<div class="secwrap" data-seckey="${esc(sec)}"><div class="sechd"><h2>${title}（${items.length}）</h2><button class="sechidebtn" title="隐藏整个板块 7 天">隐藏板块</button></div>`);
   if (hint) page.push(`<p class="hint">${hint}</p>`);
-  page.push(`<div class="exwrap"><div class="exarrows"><button class="exarr" data-dir="-1" aria-label="向左">‹</button><button class="exarr" data-dir="1" aria-label="向右">›</button></div><div class="exrail">`);
-  cards.forEach(c => page.push(c));
-  page.push(`</div></div></div>`);
+  if (opts.tabs) page.push(opts.tabs);
+  page.push(`<div class="cf"><button class="cf-arrow l" data-dir="-1" aria-label="上一张">‹</button><div class="cf-stage">`);
+  items.forEach((it, i) => page.push(cfCard(renderInner(it, i), opts.keyOf ? opts.keyOf(it) : '', opts.kindOf ? opts.kindOf(it) : '')));
+  page.push(`</div><button class="cf-arrow r" data-dir="1" aria-label="下一张">›</button><div class="cf-count"><b class="cfnow">01</b> / <span class="cftotal">${items.length}</span></div></div>`);
+  page.push(`</div>`);
 };
 
 // TOP5 网格 + 10 张替补（隐藏后自动顶上）；没内容整节不显示
@@ -331,10 +335,13 @@ page.push('</div>');
 let DY = null;
 try { DY = JSON.parse(fs.readFileSync(path.join(ROOT, 'saibodan', 'state', `dy-${today}.json`), 'utf8')); } catch (e) {}
 if (DY && Array.isArray(DY.items) && DY.items.length) {
-  railWrap('🐦 博主情报 · 抖音今日羊毛线索', '抖音上各博主 24 小时内发的免费额度/羊毛，按点赞排。点标题跳回抖音看原视频。', DY.items.length, DY.items.map(it => {
+  carouselSection('🐦 博主情报 · 抖音今日羊毛线索', '抖音上各博主 24 小时内发的免费额度/羊毛，按点赞排。点标题跳回抖音看原视频。', DY.items, it => {
     const one = (it.title || '').replace(/\s+/g, ' ').trim();
-    return `<a class="keyitem railitem" href="${esc(it.searchUrl)}" target="_blank" rel="noopener"><b>${esc(one.slice(0, 64))}</b><span style="color:#5b6675;font-size:11px">@${esc(it.author)} · ${esc(it.postedAgo)} · 👍${it.likes}</span></a>`;
-  }));
+    return `<div class="rc-top"><span class="tag">抖音</span></div>
+    <h4><a href="${esc(it.searchUrl)}" target="_blank" rel="noopener">${esc(one.slice(0, 64))}</a></h4>
+    <p>@${esc(it.author)} · ${esc(it.postedAgo)} · 👍${it.likes}</p>
+    <div class="rc-acts"><a class="btn" href="${esc(it.searchUrl)}" target="_blank" rel="noopener">去抖音看</a></div>`;
+  });
 }
 
 if (next) {
@@ -347,27 +354,16 @@ if (next) {
 const live = all.filter(x => x.kind !== 'ended');
 const cnt = k => live.filter(x => x.kind === k).length;
 if (live.length) {
-page.push(`<h2>今日全部变动（${live.length}）</h2>`);
-page.push(`<div class="railtabs">
+  const tabs = `<div class="railtabs">
   <button class="rtab active" data-f="all">全部 ${live.length}</button>
   <button class="rtab" data-f="new">新增 ${cnt('new')}</button>
   <button class="rtab" data-f="changed">调整 ${cnt('changed')}</button>
-</div>`);
-page.push(`<div class="cf" id="cf">
-<button class="cf-arrow l" data-dir="-1" aria-label="上一张">‹</button>
-<div class="cf-stage" id="cfstage">`);
-live.forEach(it => {
-  page.push(`<article class="cf-card" data-kind="${it.kind}" data-key="${esc(it.title)}">
+</div>`;
+  carouselSection('今日全部变动', '', live, it => `
   <div class="rc-top"><span class="tag ${it.cls}">${esc(it.kindName)}</span><button class="hidebtn static" title="隐藏 7 天">隐藏</button></div>
   <h4>${it.deal ? `<a href="${esc(it.deal)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title)}</h4>
   <p>${esc(trim(it.detail, 120))}</p>
-  <div class="rc-acts">${linkBtns(it)}</div>
-</article>`);
-});
-page.push(`</div>
-<button class="cf-arrow r" data-dir="1" aria-label="下一张">›</button>
-<div class="cf-count"><b id="cfnow">01</b> / <span id="cftotal">${live.length}</span></div>
-</div>`);
+  <div class="rc-acts">${linkBtns(it)}</div>`, { tabs, keyOf: it => it.title, kindOf: it => it.kind });
 }
 
 // ===== 🎁 主流模型 · 全部免费额度（不截断） =====
@@ -388,12 +384,13 @@ for (const it of s.freeApis || []) {
 const majorFree = freeAll.filter(it => isMajor(it));
 const minorFree = freeAll.filter(it => !isMajor(it));
 const dumpFree = (title, arr) => {
-  if (!arr.length) return;
-  railWrap(title, '', arr.length, arr.map(it => {
+  carouselSection(title, '', arr, it => {
     const models = modelsFor(it).join('、');
     const deal = it.deal || it.href || '';
-    return `<a class="keyitem railitem" href="${esc(deal)}" target="_blank" rel="noopener"><b>${esc(it.name)}</b><i class="quota">${esc(it.value || '')}</i><i>可跑：${esc(models)}</i></a>`;
-  }));
+    return `<h4><a href="${esc(deal)}" target="_blank" rel="noopener">${esc(it.name)}</a></h4>
+    <p><span style="color:#5eead4;font-weight:700">${esc(it.value || '')}</span><br>可跑：${esc(models)}</p>
+    <div class="rc-acts"><a class="btn" href="${esc(deal)}" target="_blank" rel="noopener">去领取</a></div>`;
+  });
 };
 if (freeAll.length) {
   page.push(`<p class="hint">赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，按大厂 / 中小厂分开。</p>`);
@@ -406,13 +403,11 @@ let EXTRAS = null;
 try { EXTRAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'extras.json'), 'utf8')); } catch (e) {}
 const exItems = EXTRAS && EXTRAS.items ? filterList(EXTRAS.items) : [];
 if (exItems.length) {
-  railWrap('榜单外 · 常驻免费额度', `赛博鸡蛋没覆盖到的官方源，长期有效那种。额度以官网为准，核验日期 ${esc(EXTRAS.checked || '')}。`, exItems.length, exItems.map(it => {
-    return `<a class="keyitem railitem" href="${esc(it.link)}" target="_blank" rel="noopener">
-  <b>${esc(it.name)}</b>
-  <i class="quota">${esc(it.quota)}</i>
-  <i>${esc(it.note || '')}${it.needKey ? ' · 要注册' : ' · 免注册'}</i>
-</a>`;
-  }));
+  carouselSection('榜单外 · 常驻免费额度', `赛博鸡蛋没覆盖到的官方源，长期有效那种。额度以官网为准，核验日期 ${esc(EXTRAS.checked || '')}。`, exItems, it => {
+    return `<h4><a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.name)}</a></h4>
+    <p><span style="color:#5eead4;font-weight:700">${esc(it.quota)}</span><br>${esc(it.note || '')}${it.needKey ? ' · 要注册' : ' · 免注册'}</p>
+    <div class="rc-acts"><a class="btn" href="${esc(it.link)}" target="_blank" rel="noopener">去官网</a></div>`;
+  });
 }
 
 // ===== 官方源头直查（真实抓取，不经赛博鸡蛋） =====
@@ -423,10 +418,12 @@ const fmtCtx = n => n >= 1000000 ? (n / 1000000).toFixed(1).replace(/\.0$/, '') 
 
 const keyedSrc = SRC ? filterList(SRC.keyed || []) : [];
 if (keyedSrc.length) {
-  railWrap('官方入口 · 注册就送额度', '榜单里的额度都是从这些官方站领的。直接点进去注册，不用等我这边。', keyedSrc.length, keyedSrc.map(s => {
-    const st = s.status === 'ok' ? `<i class="ok">已连通</i>` : s.status === 'error' ? `<i class="err">接口异常</i>` : `<i>可注册</i>`;
-    return `<a class="keyitem railitem" href="${esc(s.signup)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b>${st}</a>`;
-  }));
+  carouselSection('官方入口 · 注册就送额度', '榜单里的额度都是从这些官方站领的。直接点进去注册，不用等我这边。', keyedSrc, s => {
+    const st = s.status === 'ok' ? `<span class="tag ok">已连通</span>` : s.status === 'error' ? `<span class="tag">接口异常</span>` : `<span class="tag">可注册</span>`;
+    return `<div class="rc-top">${st}</div>
+    <h4>${esc(s.name)}</h4>
+    <div class="rc-acts"><a class="btn" href="${esc(s.signup)}" target="_blank" rel="noopener">去注册</a></div>`;
+  });
 }
 
 // ===== AIHOT 补充信源 =====
@@ -434,10 +431,13 @@ let AIHOT = null;
 try { AIHOT = JSON.parse(fs.readFileSync(path.join(__dirname, 'aihot', `${today}.json`), 'utf8')); } catch (e) {}
 const aihotItems = AIHOT ? filterList(AIHOT) : [];
 if (aihotItems.length) {
-  railWrap('AIHOT 补充 · 全网免费额度', '赛博鸡蛋没覆盖的平台（GetAI Perks / AI Hive 等），登录/认证即用、不充钱。', aihotItems.length, aihotItems.map(it => {
+  carouselSection('AIHOT 补充 · 全网免费额度', '赛博鸡蛋没覆盖的平台（GetAI Perks / AI Hive 等），登录/认证即用、不充钱。', aihotItems, it => {
     const one = (it.title || '').replace(/\s+/g, ' ').trim();
-    return `<a class="keyitem railitem" href="${esc(it.url)}" target="_blank" rel="noopener"><b>${esc(one.slice(0, 60))}</b><span style="color:#5b6675;font-size:11px">${esc(it.source)}</span></a>`;
-  }));
+    return `<div class="rc-top"><span class="tag">AIHOT</span></div>
+    <h4><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(one.slice(0, 60))}</a></h4>
+    <p>${esc(it.source)}</p>
+    <div class="rc-acts"><a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">去领取</a></div>`;
+  });
 }
 
 page.push(`<h2>信息来源</h2><div class="src">
@@ -594,18 +594,21 @@ const SCRIPT = `<script>
   });
 })();
 
-// ---- 3D 轮播（中间一张，两边斜叠） ----
+// ---- 3D 轮播（中间一张，两边斜叠）—— 支持页面上多个 .cf 板块 ----
 (function(){
-  const cf=document.getElementById('cf'); if(!cf) return;
-  const stage=document.getElementById('cfstage');
+  const scopes=[];
+  document.querySelectorAll('.cf').forEach(cf=>{
+  const stage=cf.querySelector('.cf-stage'); if(!stage) return;
   const cards=[...stage.querySelectorAll('.cf-card')];
+  const nowEl=cf.querySelector('.cfnow'), totEl=cf.querySelector('.cftotal');
+  const tabs=[...(cf.closest('.secwrap')||cf.parentElement).querySelectorAll('.rtab')];
   let active=0, filter='all';
 
   const vis=()=>cards.filter(c=>!c.classList.contains('gone') && !c.classList.contains('cf-hide'));
 
   function layout(){
     const v=vis(), n=v.length;
-    if(!n){ return; }
+    if(!n){ if(nowEl) nowEl.textContent='00'; if(totEl) totEl.textContent='0'; return; }
     active=Math.max(0,Math.min(active,n-1));
     // 位移按实际宽度算，窄屏自动收窄
     const W=stage.clientWidth||900;
@@ -627,21 +630,12 @@ const SCRIPT = `<script>
       c.style.zIndex=z;
       c.style.pointerEvents=abs>2?'none':'auto';
     });
-    const now=document.getElementById('cfnow'); if(now) now.textContent=String(active+1).padStart(2,'0');
-    const tot=document.getElementById('cftotal'); if(tot) tot.textContent=n;
+    if(nowEl) nowEl.textContent=String(active+1).padStart(2,'0');
+    if(totEl) totEl.textContent=n;
   }
 
   const go=d=>{ const n=vis().length; if(!n) return; active=(active+d+n)%n; layout(); };
   cf.querySelectorAll('.cf-arrow').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); go(Number(b.dataset.dir)); }));
-
-  // 横向卡轨：每个 .exwrap 里的箭头只滚自己那一轨
-  document.querySelectorAll('.exwrap').forEach(w=>{
-    const rail=w.querySelector('.exrail'); if(!rail) return;
-    w.querySelectorAll('.exarr').forEach(b=>b.addEventListener('click',e=>{
-      e.preventDefault();
-      rail.scrollBy({left:Number(b.dataset.dir)*(rail.clientWidth*0.8),behavior:'smooth'});
-    }));
-  }
 
   // 点侧边卡翻到那张
   cards.forEach(c=>c.addEventListener('click',e=>{
@@ -650,11 +644,7 @@ const SCRIPT = `<script>
     if(i>=0 && i!==active){ active=i; layout(); }
   }));
 
-  // 键盘 + 触摸滑动
-  document.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft') go(-1);
-    else if(e.key==='ArrowRight') go(1);
-  });
+  // 触摸滑动
   let sx=0;
   stage.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true});
   stage.addEventListener('touchend',e=>{
@@ -662,17 +652,29 @@ const SCRIPT = `<script>
     if(Math.abs(dx)>40) go(dx<0?1:-1);
   },{passive:true});
 
-  // 筛选标签
-  document.querySelectorAll('.rtab').forEach(t=>t.addEventListener('click',()=>{
-    document.querySelectorAll('.rtab').forEach(x=>x.classList.remove('active'));
+  // 筛选标签（只有「今日全部变动」有这个）
+  tabs.forEach(t=>t.addEventListener('click',()=>{
+    tabs.forEach(x=>x.classList.remove('active'));
     t.classList.add('active');
     filter=t.dataset.f;
     cards.forEach(c=>c.classList.toggle('cf-hide', filter!=='all' && c.dataset.kind!==filter));
     active=0; layout();
   }));
 
+  cf._go=go;
+  scopes.push(cf);
   window.addEventListener('eggbao:relayout',()=>{ active=Math.min(active, Math.max(0,vis().length-1)); layout(); });
   layout();
+  });
+
+  // 键盘：作用于鼠标所在（或视口中央）的那个轮播
+  let cur=null;
+  scopes.forEach(c=>{ c.addEventListener('mouseenter',()=>{cur=c;}); c.addEventListener('touchstart',()=>{cur=c;},{passive:true}); });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight') return;
+    let c=cur || scopes.find(s=>{ const r=s.getBoundingClientRect(); return r.top<innerHeight*0.6 && r.bottom>innerHeight*0.25; }) || scopes[0];
+    if(c && c._go) c._go(e.key==='ArrowLeft'?-1:1);
+  });
 })();
 </script>`;
 page.push(SCRIPT);
