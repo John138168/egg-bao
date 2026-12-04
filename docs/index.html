@@ -81,6 +81,9 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .exarr{width:30px;height:30px;border-radius:50%;border:1px solid #2a3444;background:#11161f;color:#8b96ab;font-size:18px;line-height:1;cursor:pointer}
 .exarr:hover{color:#5eead4;border-color:#2a4a52;background:#132029}
 .exrail{display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:2px 6px 14px}
+.railitem{flex:0 0 auto;width:252px;scroll-snap-align:start}
+.railitem b{display:block;line-height:1.45}
+@media(max-width:640px){.railitem{width:76vw}}
 .exrail::-webkit-scrollbar{height:8px}
 .exrail::-webkit-scrollbar-track{background:#0f1520;border-radius:4px}
 .exrail::-webkit-scrollbar-thumb{background:#243040;border-radius:4px}

@@ -187,6 +187,9 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7d8798;ma
 .exarr{width:30px;height:30px;border-radius:50%;border:1px solid #2a3444;background:#11161f;color:#8b96ab;font-size:18px;line-height:1;cursor:pointer}
 .exarr:hover{color:#5eead4;border-color:#2a4a52;background:#132029}
 .exrail{display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x mandatory;padding:2px 6px 14px}
+.railitem{flex:0 0 auto;width:252px;scroll-snap-align:start}
+.railitem b{display:block;line-height:1.45}
+@media(max-width:640px){.railitem{width:76vw}}
 .exrail::-webkit-scrollbar{height:8px}
 .exrail::-webkit-scrollbar-track{background:#0f1520;border-radius:4px}
 .exrail::-webkit-scrollbar-thumb{background:#243040;border-radius:4px}
@@ -301,6 +304,15 @@ page.push(`<div class="stats">
 
 page.push(`<div class="hiddenbar" id="hiddenbar"><span>已隐藏 <b class="cnt">0</b> 条，7 天内不再出现</span><button id="restoreall">全部恢复</button></div>`);
 
+// 统一的「左右滑动」区块：标题 + 箭头 + 横向卡轨（定义要在所有 railWrap 调用之前）
+const railWrap = (title, hint, count, cards) => {
+  page.push(`<h2>${title}（${count}）</h2>`);
+  if (hint) page.push(`<p class="hint">${hint}</p>`);
+  page.push(`<div class="exwrap"><div class="exarrows"><button class="exarr" data-dir="-1" aria-label="向左">‹</button><button class="exarr" data-dir="1" aria-label="向右">›</button></div><div class="exrail">`);
+  cards.forEach(c => page.push(c));
+  page.push(`</div></div>`);
+};
+
 // TOP5 网格 + 10 张替补（隐藏后自动顶上）
 page.push('<h2>今日 TOP 5 · 按额度量级</h2><div class="cards">');
 ranked.slice(0, 15).forEach((it, i) => page.push(cardHtml(it, i)));
@@ -310,14 +322,10 @@ page.push('</div>');
 let DY = null;
 try { DY = JSON.parse(fs.readFileSync(path.join(ROOT, 'saibodan', 'state', `dy-${today}.json`), 'utf8')); } catch (e) {}
 if (DY && Array.isArray(DY.items) && DY.items.length) {
-  page.push(`<h2>🐦 博主情报 · 抖音今日羊毛线索（${DY.items.length}）</h2>`);
-  page.push(`<p class="hint">抖音上各博主 24 小时内发的免费额度/羊毛，按点赞排。点标题跳回抖音看原视频。</p>`);
-  page.push(`<div class="keygrid">`);
-  DY.items.forEach(it => {
+  railWrap('🐦 博主情报 · 抖音今日羊毛线索', '抖音上各博主 24 小时内发的免费额度/羊毛，按点赞排。点标题跳回抖音看原视频。', DY.items.length, DY.items.map(it => {
     const one = (it.title || '').replace(/\s+/g, ' ').trim();
-    page.push(`<a class="keyitem" href="${esc(it.searchUrl)}" target="_blank" rel="noopener"><b>${esc(one.slice(0, 64))}</b><span style="color:#5b6675;font-size:11px">@${esc(it.author)} · ${esc(it.postedAgo)} · 👍${it.likes}</span></a>`);
-  });
-  page.push(`</div>`);
+    return `<a class="keyitem railitem" href="${esc(it.searchUrl)}" target="_blank" rel="noopener"><b>${esc(one.slice(0, 64))}</b><span style="color:#5b6675;font-size:11px">@${esc(it.author)} · ${esc(it.postedAgo)} · 👍${it.likes}</span></a>`;
+  }));
 }
 
 if (next) {
@@ -370,14 +378,11 @@ const majorFree = freeAll.filter(it => isMajor(it));
 const minorFree = freeAll.filter(it => !isMajor(it));
 const dumpFree = (title, arr) => {
   if (!arr.length) return;
-  page.push(`<h2>${title}（${arr.length}）</h2>`);
-  page.push(`<div class="keygrid">`);
-  arr.forEach(it => {
+  railWrap(title, '', arr.length, arr.map(it => {
     const models = modelsFor(it).join('、');
     const deal = it.deal || it.href || '';
-    page.push(`<a class="keyitem" href="${esc(deal)}" target="_blank" rel="noopener"><b>${esc(it.name)}</b><i class="quota">${esc(it.value || '')}</i><i>可跑：${esc(models)}</i></a>`);
-  });
-  page.push(`</div>`);
+    return `<a class="keyitem railitem" href="${esc(deal)}" target="_blank" rel="noopener"><b>${esc(it.name)}</b><i class="quota">${esc(it.value || '')}</i><i>可跑：${esc(models)}</i></a>`;
+  }));
 };
 if (freeAll.length) {
   page.push(`<p class="hint">赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，按大厂 / 中小厂分开。</p>`);
@@ -390,17 +395,13 @@ let EXTRAS = null;
 try { EXTRAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'extras.json'), 'utf8')); } catch (e) {}
 const exItems = EXTRAS && EXTRAS.items ? filterList(EXTRAS.items) : [];
 if (exItems.length) {
-  page.push(`<h2>榜单外 · 常驻免费额度（${exItems.length}）</h2>`);
-  page.push(`<p class="hint">赛博鸡蛋没覆盖到的官方源，长期有效那种。额度以官网为准，核验日期 ${esc(EXTRAS.checked || '')}。</p>`);
-  page.push(`<div class="exwrap"><div class="exarrows"><button class="exarr" data-dir="-1" aria-label="向左">‹</button><button class="exarr" data-dir="1" aria-label="向右">›</button></div><div class="exrail" id="exrail">`);
-  exItems.forEach(it => {
-    page.push(`<a class="keyitem" href="${esc(it.link)}" target="_blank" rel="noopener">
+  railWrap('榜单外 · 常驻免费额度', `赛博鸡蛋没覆盖到的官方源，长期有效那种。额度以官网为准，核验日期 ${esc(EXTRAS.checked || '')}。`, exItems.length, exItems.map(it => {
+    return `<a class="keyitem railitem" href="${esc(it.link)}" target="_blank" rel="noopener">
   <b>${esc(it.name)}</b>
   <i class="quota">${esc(it.quota)}</i>
   <i>${esc(it.note || '')}${it.needKey ? ' · 要注册' : ' · 免注册'}</i>
-</a>`);
-  });
-  page.push(`</div></div>`);
+</a>`;
+  }));
 }
 
 // ===== 官方源头直查（真实抓取，不经赛博鸡蛋） =====
@@ -411,14 +412,10 @@ const fmtCtx = n => n >= 1000000 ? (n / 1000000).toFixed(1).replace(/\.0$/, '') 
 
 const keyedSrc = SRC ? filterList(SRC.keyed || []) : [];
 if (keyedSrc.length) {
-  page.push(`<h2>官方入口 · 注册就送额度</h2>`);
-  page.push(`<p class="hint">榜单里的额度都是从这些官方站领的。直接点进去注册，不用等我这边。</p>`);
-  page.push(`<div class="keygrid">`);
-  keyedSrc.forEach(s => {
+  railWrap('官方入口 · 注册就送额度', '榜单里的额度都是从这些官方站领的。直接点进去注册，不用等我这边。', keyedSrc.length, keyedSrc.map(s => {
     const st = s.status === 'ok' ? `<i class="ok">已连通</i>` : s.status === 'error' ? `<i class="err">接口异常</i>` : `<i>可注册</i>`;
-    page.push(`<a class="keyitem" href="${esc(s.signup)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b>${st}</a>`);
-  });
-  page.push(`</div>`);
+    return `<a class="keyitem railitem" href="${esc(s.signup)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b>${st}</a>`;
+  }));
 }
 
 // ===== AIHOT 补充信源 =====
@@ -426,14 +423,10 @@ let AIHOT = null;
 try { AIHOT = JSON.parse(fs.readFileSync(path.join(__dirname, 'aihot', `${today}.json`), 'utf8')); } catch (e) {}
 const aihotItems = AIHOT ? filterList(AIHOT) : [];
 if (aihotItems.length) {
-  page.push(`<h2>AIHOT 补充 · 全网免费额度（${aihotItems.length}）</h2>`);
-  page.push(`<p class="hint">赛博鸡蛋没覆盖的平台（GetAI Perks / AI Hive 等），登录/认证即用、不充钱。</p>`);
-  page.push(`<div class="keygrid">`);
-  aihotItems.forEach(it => {
+  railWrap('AIHOT 补充 · 全网免费额度', '赛博鸡蛋没覆盖的平台（GetAI Perks / AI Hive 等），登录/认证即用、不充钱。', aihotItems.length, aihotItems.map(it => {
     const one = (it.title || '').replace(/\s+/g, ' ').trim();
-    page.push(`<a class="keyitem" href="${esc(it.url)}" target="_blank" rel="noopener"><b>${esc(one.slice(0, 60))}</b><span style="color:#5b6675;font-size:11px">${esc(it.source)}</span></a>`);
-  });
-  page.push(`</div>`);
+    return `<a class="keyitem railitem" href="${esc(it.url)}" target="_blank" rel="noopener"><b>${esc(one.slice(0, 60))}</b><span style="color:#5b6675;font-size:11px">${esc(it.source)}</span></a>`;
+  }));
 }
 
 page.push(`<h2>信息来源</h2><div class="src">
@@ -614,12 +607,12 @@ const SCRIPT = `<script>
   const go=d=>{ const n=vis().length; if(!n) return; active=(active+d+n)%n; layout(); };
   cf.querySelectorAll('.cf-arrow').forEach(b=>b.addEventListener('click',e=>{ e.preventDefault(); go(Number(b.dataset.dir)); }));
 
-  // 榜单外：左右滑动
-  const ex=document.getElementById('exrail');
-  if(ex){
-    document.querySelectorAll('.exarr').forEach(b=>b.addEventListener('click',e=>{
+  // 横向卡轨：每个 .exwrap 里的箭头只滚自己那一轨
+  document.querySelectorAll('.exwrap').forEach(w=>{
+    const rail=w.querySelector('.exrail'); if(!rail) return;
+    w.querySelectorAll('.exarr').forEach(b=>b.addEventListener('click',e=>{
       e.preventDefault();
-      ex.scrollBy({left:Number(b.dataset.dir)*(ex.clientWidth*0.8),behavior:'smooth'});
+      rail.scrollBy({left:Number(b.dataset.dir)*(rail.clientWidth*0.8),behavior:'smooth'});
     }));
   }
 
