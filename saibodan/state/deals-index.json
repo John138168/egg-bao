@@ -2068,5 +2068,53 @@
     "deal": "https://docs.saibodan.com/gemini-student/",
     "url": "https://docs.saibodan.com/gemini-student/",
     "official": ""
+  },
+  {
+    "title": "Coding Plan 限时低价",
+    "deal": "https://saibodan.com/deals/ark-coding-plan",
+    "url": "https://saibodan.com/deals/ark-coding-plan",
+    "official": "https://www.volcengine.com/activity/codingplan"
+  },
+  {
+    "title": "M Plan 个人订阅（原 Token Plan）",
+    "deal": "https://saibodan.com/deals/minimax-token-plan",
+    "url": "https://saibodan.com/deals/minimax-token-plan",
+    "official": "https://platform.minimaxi.com/user-center/payment/token-plan"
+  },
+  {
+    "title": "注册送 3,000 积分",
+    "deal": "https://saibodan.com/deals/phanthy-work",
+    "url": "https://saibodan.com/deals/phanthy-work",
+    "official": "https://code.phanthy.com/work/activities"
+  },
+  {
+    "title": "Code：免费桌面端 AI 编程助手（11 款模型不限量 + 每日 250 Theos）",
+    "deal": "https://saibodan.com/deals/deepai-code-free-agent",
+    "url": "https://saibodan.com/deals/deepai-code-free-agent",
+    "official": "https://deepai.org/chat/ai-code"
+  },
+  {
+    "title": "DeepAI Code：免费桌面端 AI 编程助手（11 款模型不限量 + 每日 250 Theos）",
+    "deal": "https://saibodan.com/deals/deepai-code-free-agent",
+    "url": "https://saibodan.com/deals/deepai-code-free-agent",
+    "official": "https://deepai.org/chat/ai-code"
+  },
+  {
+    "title": "智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-04 至 12-07）",
+    "deal": "https://saibodan.com/deals/zcode-glm54-weekend-100m",
+    "url": "https://saibodan.com/deals/zcode-glm54-weekend-100m",
+    "official": "https://x.com/zcode_ai"
+  },
+  {
+    "title": "OpenArt 新账号注册送 40 免费 Credits（无需信用卡）",
+    "deal": "https://saibodan.com/deals/openart-signup-40-credits",
+    "url": "https://saibodan.com/deals/openart-signup-40-credits",
+    "official": "https://openart.ai/"
+  },
+  {
+    "title": "Ideogram for Adobe Illustrator 插件免费（图片转 SVG）",
+    "deal": "https://saibodan.com/deals/ideogram-illustrator-plugin-free",
+    "url": "https://saibodan.com/deals/ideogram-illustrator-plugin-free",
+    "official": "https://exchange.adobe.com/apps/cc/206258"
   }
 ]
