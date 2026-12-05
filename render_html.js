@@ -312,11 +312,11 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a4a;ma
 @media(max-width:760px){.kb{padding:0 8px}.kbarrow{display:none}.kbcard{padding:18px 16px;min-height:auto}.krowhide{display:none}.kblist{max-height:none}.kbtabs{gap:6px}.kbtab{padding:6px 11px;font-size:12px}}
 @media(max-width:760px){.kb .kside{max-width:116px;padding-right:0}.kb .kbtn{font-size:11px;padding:3px 9px}}
 /* ==== coverflow 覆写（追加，后置覆盖 .kb 容器布局；颜色沿用暖米金，不改任何 color 值） ==== */
-.kb{max-width:1040px;margin:26px auto;position:relative;padding:0}
+.kb{max-width:1180px;margin:26px auto;position:relative;padding:0}
 .kbtabs{margin-bottom:14px}
 .kb-stage{position:relative;height:642px;overflow:hidden;perspective:1900px}
 .kb-stage-inner{position:absolute;inset:0;perspective:1500px;transform-style:preserve-3d}
-.kbcard{position:absolute;top:20px;left:50%;width:560px;height:600px;margin-left:-280px;min-height:0;padding:22px 26px;background:linear-gradient(180deg,#fffdf6,#fdf9ef);border:1px solid #e8dcc0;border-radius:20px;box-shadow:0 26px 60px rgba(120,90,40,.20);display:flex;flex-direction:column;transform-origin:center center;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .45s;will-change:transform,opacity;backface-visibility:hidden}
+.kbcard{position:absolute;top:20px;left:50%;width:480px;height:600px;margin-left:-240px;min-height:0;padding:22px 24px;background:linear-gradient(180deg,#fffdf6,#fdf9ef);border:1px solid #e8dcc0;border-radius:20px;box-shadow:0 26px 60px rgba(120,90,40,.20);display:flex;flex-direction:column;transform-origin:center center;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .45s;will-change:transform,opacity;backface-visibility:hidden}
 .kbcard .kbhd{margin:0 0 2px}
 .kbcard .kblist{flex:1;min-height:0;overflow-y:auto;margin-top:10px;max-height:none}
 .kb-stage .kbarrow{position:absolute;top:calc(50% - 22px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:24px;line-height:1;cursor:pointer;z-index:80;box-shadow:0 8px 22px rgba(120,90,40,.16);transition:.18s}
@@ -354,6 +354,12 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a4a;ma
 .kbcard .krowhide{border-color:var(--bd,#efe4cf);background:var(--cardTop,#fffdf6);color:var(--meta,#9c8a66)}
 .kbcard .krowhide:hover{color:#c0603a;border-color:#d9a08a;opacity:1}
 body{transition:background .7s ease}
+/* 紧凑行 + 左侧彩色标题带 + 右侧小箭头（对齐参考 赛博鸡蛋） */
+.kbcard .kbhd{border-left:4px solid var(--acc,#b8860b);background:linear-gradient(90deg,rgba(120,90,40,.07),transparent);padding:7px 10px;border-radius:6px;margin:-6px -6px 10px}
+.kbcard .kbhd h2{font-size:20px}
+.kbcard .krow{padding:11px 4px;align-items:center;cursor:pointer}
+.kbcard .kside{flex-direction:row;align-items:center;gap:10px;padding-right:34px}
+.kgo{color:var(--acc,#b8860b);font-size:18px;line-height:1;opacity:.85}
 `;
 
 const head = (title) => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
@@ -426,7 +432,7 @@ const aihotItems = AIHOT ? filterList(AIHOT) : [];
 const krowHtml = o => `<div class="krow" data-key="${esc(o.key || '')}">
   ${o.num ? `<span class="knum">${esc(o.num)}</span>` : ''}
   <div class="kbody">${o.tag ? `<span class="ktag">${esc(o.tag)}</span>` : ''}<div class="ktitle">${o.href ? `<a href="${esc(o.href)}" target="_blank" rel="noopener">${esc(o.title)}</a>` : esc(o.title)}</div>${o.meta ? `<div class="kmeta">${esc(o.meta)}</div>` : ''}</div>
-  <div class="kside">${o.quota ? `<span class="kquota">${esc(o.quota)}</span>` : ''}${o.btns || ''}</div>
+  <div class="kside">${o.quota ? `<span class="kquota">${esc(o.quota)}</span>` : ''}<span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>`;
 
@@ -650,10 +656,10 @@ const SCRIPT = `<script>
       if(off>n/2) off-=n; if(off<-n/2) off+=n;
       const a=Math.abs(off);
       if(a>2){ c.style.opacity='0'; c.style.pointerEvents='none'; c.style.zIndex='1'; c.style.transform='translateX(0) scale(.5)'; c.classList.remove('kb-active'); return; }
-      const dx = off===0?0:(off>0?440+(a-1)*300:-(440+(a-1)*300));
-      const ry = off===0?0:(off>0?-52-(a-1)*10:52+(a-1)*10);
-      const dz = off===0?0:-70*a;
-      const sc=[1,.82,.64][a], op=[1,.74,.44][a];
+      const dx = off===0?0:(off>0?330+(a-1)*270:-(330+(a-1)*270));
+      const ry = off===0?0:(off>0?-35-(a-1)*12:35+(a-1)*12);
+      const dz = off===0?0:-60*a;
+      const sc=[1,.82,.66][a], op=[1,.9,.58][a];
       c.style.transform='translateX('+dx+'px) translateZ('+dz+'px) rotateY('+ry+'deg) scale('+sc+')';
       c.style.opacity=op;
       c.style.filter=a===0?'none':'blur(.5px)';

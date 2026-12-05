@@ -206,11 +206,11 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a4a;ma
 @media(max-width:760px){.kb{padding:0 8px}.kbarrow{display:none}.kbcard{padding:18px 16px;min-height:auto}.krowhide{display:none}.kblist{max-height:none}.kbtabs{gap:6px}.kbtab{padding:6px 11px;font-size:12px}}
 @media(max-width:760px){.kb .kside{max-width:116px;padding-right:0}.kb .kbtn{font-size:11px;padding:3px 9px}}
 /* ==== coverflow 覆写（追加，后置覆盖 .kb 容器布局；颜色沿用暖米金，不改任何 color 值） ==== */
-.kb{max-width:1040px;margin:26px auto;position:relative;padding:0}
+.kb{max-width:1180px;margin:26px auto;position:relative;padding:0}
 .kbtabs{margin-bottom:14px}
 .kb-stage{position:relative;height:642px;overflow:hidden;perspective:1900px}
 .kb-stage-inner{position:absolute;inset:0;perspective:1500px;transform-style:preserve-3d}
-.kbcard{position:absolute;top:20px;left:50%;width:560px;height:600px;margin-left:-280px;min-height:0;padding:22px 26px;background:linear-gradient(180deg,#fffdf6,#fdf9ef);border:1px solid #e8dcc0;border-radius:20px;box-shadow:0 26px 60px rgba(120,90,40,.20);display:flex;flex-direction:column;transform-origin:center center;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .45s;will-change:transform,opacity;backface-visibility:hidden}
+.kbcard{position:absolute;top:20px;left:50%;width:480px;height:600px;margin-left:-240px;min-height:0;padding:22px 24px;background:linear-gradient(180deg,#fffdf6,#fdf9ef);border:1px solid #e8dcc0;border-radius:20px;box-shadow:0 26px 60px rgba(120,90,40,.20);display:flex;flex-direction:column;transform-origin:center center;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .45s;will-change:transform,opacity;backface-visibility:hidden}
 .kbcard .kbhd{margin:0 0 2px}
 .kbcard .kblist{flex:1;min-height:0;overflow-y:auto;margin-top:10px;max-height:none}
 .kb-stage .kbarrow{position:absolute;top:calc(50% - 22px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:24px;line-height:1;cursor:pointer;z-index:80;box-shadow:0 8px 22px rgba(120,90,40,.16);transition:.18s}
@@ -248,9 +248,15 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a4a;ma
 .kbcard .krowhide{border-color:var(--bd,#efe4cf);background:var(--cardTop,#fffdf6);color:var(--meta,#9c8a66)}
 .kbcard .krowhide:hover{color:#c0603a;border-color:#d9a08a;opacity:1}
 body{transition:background .7s ease}
+/* 紧凑行 + 左侧彩色标题带 + 右侧小箭头（对齐参考 赛博鸡蛋） */
+.kbcard .kbhd{border-left:4px solid var(--acc,#b8860b);background:linear-gradient(90deg,rgba(120,90,40,.07),transparent);padding:7px 10px;border-radius:6px;margin:-6px -6px 10px}
+.kbcard .kbhd h2{font-size:20px}
+.kbcard .krow{padding:11px 4px;align-items:center;cursor:pointer}
+.kbcard .kside{flex-direction:row;align-items:center;gap:10px;padding-right:34px}
+.kgo{color:var(--acc,#b8860b);font-size:18px;line-height:1;opacity:.85}
 </style></head><body><div class="wrap">
 <div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
-<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-05 · 抓取 2026-12-06 01:54 (UTC+8)</div></div>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-05 · 抓取 2026-12-06 02:12 (UTC+8)</div></div>
 <div class="verdict">今天免费额度<b>进出持平</b>：1 条新增、1 条结束，另有 6 条口径变动。</div>
 <div class="stats">
 <div class="stat"><div class="k">今日变动</div><div class="v">8</div></div>
@@ -275,169 +281,169 @@ body{transition:background .7s ease}
 <div class="krow" data-key="智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens">
   <span class="knum">01</span>
   <div class="kbody"><span class="ktag">调整</span><div class="ktitle"><a href="https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens" target="_blank" rel="noopener">智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens</a></div><div class="kmeta">官方账号 12-04 新增周末加场：100M GLM-5.4 tokens（每账号一次，12-04 11:00 UTC 起领、12-07 0…</div></div>
-  <div class="kside"><span class="kquota">3亿</span><a class="btn" href="https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://x.com/zcode_ai" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">3亿</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-04 至 12-07）">
   <span class="knum">02</span>
   <div class="kbody"><span class="ktag">新增</span><div class="ktitle"><a href="https://saibodan.com/deals/zcode-glm54-weekend-100m" target="_blank" rel="noopener">智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-04 至 12-07）</a></div><div class="kmeta">GLM-5.4 1亿tokens</div></div>
-  <div class="kside"><span class="kquota">1亿</span><a class="btn" href="https://saibodan.com/deals/zcode-glm54-weekend-100m" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://x.com/zcode_ai" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">1亿</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="七牛云 Conatus Free：每日 1 亿 Token 免费模型">
   <span class="knum">03</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/qiniu-conatus-free" target="_blank" rel="noopener">七牛云 Conatus Free：每日 1 亿 Token 免费模型</a></div><div class="kmeta">每日 1 亿 Token，实名即用</div></div>
-  <div class="kside"><span class="kquota">1亿</span><a class="btn" href="https://saibodan.com/deals/qiniu-conatus-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.qiniu.com/ai/free-models/conatus-2026" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">1亿</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="智谱 AutoClaw 新用户注册领 2 亿 Tokens">
   <span class="knum">04</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/zhipu-autoclaw" target="_blank" rel="noopener">智谱 AutoClaw 新用户注册领 2 亿 Tokens</a></div><div class="kmeta">新用户注册领 2 亿 Tokens；另有每周登录领 1 亿 Tokens 与 Coding Plan 每月登录领积分</div></div>
-  <div class="kside"><span class="kquota">2亿</span><a class="btn" href="https://saibodan.com/deals/zhipu-autoclaw" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://autoclaw.zhipuai.cn/blog/news/M11W2/" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">2亿</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包">
   <span class="knum">05</span>
   <div class="kbody"><span class="ktag">调整</span><div class="ktitle"><a href="https://saibodan.com/deals/scnet-maas-new-user-token-offer" target="_blank" rel="noopener">超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包</a></div><div class="kmeta">新客首单 0.1 元量包中 Qwen3.8-Flash 1000万Tokens 已换成 GLM-5.4 1000万Tokens，其余三款 0…</div></div>
-  <div class="kside"><span class="kquota">1000万</span><a class="btn" href="https://saibodan.com/deals/scnet-maas-new-user-token-offer" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.scnet.cn/home/subject/maas/index.html" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">1000万</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="移动云 MoMA 新用户 2,500 万 Tokens 试用">
   <span class="knum">06</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/yidong-moma-25m-free-tokens" target="_blank" rel="noopener">移动云 MoMA 新用户 2,500 万 Tokens 试用</a></div><div class="kmeta">2,500 万 tokens，领取后 30 天内有效，活动期至 12-31</div></div>
-  <div class="kside"><span class="kquota">500万</span><a class="btn" href="https://saibodan.com/deals/yidong-moma-25m-free-tokens" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://ecloud.10086.cn/op-help-center/doc/article/92837" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">500万</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="OpenRouter 免费模型与免费档限速">
   <span class="knum">07</span>
   <div class="kbody"><span class="ktag">调整</span><div class="ktitle"><a href="https://saibodan.com/deals/openrouter-free" target="_blank" rel="noopener">OpenRouter 免费模型与免费档限速</a></div><div class="kmeta">目录新增零价模型 stealth/tinsel-alpha（1M 上下文），模型总数由 468 增至 472、零价条目由 15 增至 16，…</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/openrouter-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://openrouter.ai/models?max_price=0" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）">
   <span class="knum">08</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta" target="_blank" rel="noopener">商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）</a></div><div class="kmeta">12万积分/5h·120万/周</div></div>
-  <div class="kside"><span class="kquota">12万</span><a class="btn" href="https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.sensenova.cn/token-plan" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">12万</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Recursive Flint 1.1：OpenRouter 免费模型">
   <span class="knum">09</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/flint-40b-free-openrouter-opencode" target="_blank" rel="noopener">Recursive Flint 1.1：OpenRouter 免费模型</a></div><div class="kmeta">recursive/flint-v1.1:free 免费，262K 上下文；原 v1.0 已无 provider</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/flint-40b-free-openrouter-opencode" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://openrouter.ai/recursive/flint-v1.1:free" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="ChatGPT for Academic Researchers：5 万个免费 ChatGPT Plus 名额（11-23 开放申请）">
   <span class="knum">10</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/openai-academic-researchers-2026" target="_blank" rel="noopener">ChatGPT for Academic Researchers：5 万个免费 ChatGPT Plus 名额（11-23 开放申请）</a></div><div class="kmeta">免费Plus名额</div></div>
-  <div class="kside"><span class="kquota">5万</span><a class="btn" href="https://saibodan.com/deals/openai-academic-researchers-2026" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://chatgpt.com/academic-researchers/apply" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">5万</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="AMD Token Factory 共享模型 API 免费（不消耗 credits）">
   <span class="knum">11</span>
   <div class="kbody"><span class="ktag">调整</span><div class="ktitle"><a href="https://saibodan.com/deals/amd-radeon-token-factory-free-models" target="_blank" rel="noopener">AMD Token Factory 共享模型 API 免费（不消耗 credits）</a></div><div class="kmeta">模型目录新增 Qwen4-35B-A3B、Hy4-flash、Inkling-2-Mini，Qwen3.8-Flash-Next 仍在列（台…</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/amd-radeon-token-factory-free-models" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://developer.amd.com.cn/radeon/tokenfactory" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="智谱 Flash 系列免费模型">
   <span class="knum">12</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/zhipu-free-models" target="_blank" rel="noopener">智谱 Flash 系列免费模型</a></div><div class="kmeta">GLM-4.7-Flash、GLM-4.6V-Flash 等文本与视觉 Flash 模型免费，CogView-3-Flash / CogVideoX-Flash 也标免费</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/zhipu-free-models" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://bigmodel.cn/console/modelcenter/square" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="硅基流动 免费模型与分时段价格">
   <span class="knum">13</span>
   <div class="kbody"><span class="ktag">调整</span><div class="ktitle"><a href="https://saibodan.com/deals/siliconflow-free-models" target="_blank" rel="noopener">硅基流动 免费模型与分时段价格</a></div><div class="kmeta">免费模型由 15 个减为 14 个（Xing4.0-29B 已不在价目页），价目页改版为「模型价格中心」并只展示可用模型</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/siliconflow-free-models" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://cloud.siliconflow.cn/models" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="超算互联网 SCNet：新用户免费 1,000 万 Tokens">
   <span class="knum">14</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/scnet-maas-new-user-token-offer" target="_blank" rel="noopener">超算互联网 SCNet：新用户免费 1,000 万 Tokens</a></div><div class="kmeta">新客免费 1,000 万 Token；部分指定模型包按量计费</div></div>
-  <div class="kside"><span class="kquota">000万</span><a class="btn" href="https://saibodan.com/deals/scnet-maas-new-user-token-offer" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.scnet.cn/home/subject/maas/index.html" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">000万</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="阿里云秒悟 Meoo 免费版（注册送 5,000 积分、每日再送 500）">
   <span class="knum">15</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/aliyun-meoo-free-credits" target="_blank" rel="noopener">阿里云秒悟 Meoo 免费版（注册送 5,000 积分、每日再送 500）</a></div><div class="kmeta">十几款语言与图像模型可自选；新人 5,000 积分起，每日登录再送 500 积分起</div></div>
-  <div class="kside"><span class="kquota">每日</span><a class="btn" href="https://saibodan.com/deals/aliyun-meoo-free-credits" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.aliyun.com/benefit/scene/meoo" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">每日</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="TRAE 新用户注册送 2,000 积分，每月再送 500 积分">
   <span class="knum">16</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/trae-cn-new-user-credits" target="_blank" rel="noopener">TRAE 新用户注册送 2,000 积分，每月再送 500 积分</a></div><div class="kmeta">免费档每月 500 积分、所有功能可用；注册另送 2,000 积分，可切换多家模型</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/trae-cn-new-user-credits" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://www.trae.cn/sem/" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="腾讯 CodeBuddy 体验版：每月 500 积分免费">
   <span class="knum">17</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/codebuddy-free-tier" target="_blank" rel="noopener">腾讯 CodeBuddy 体验版：每月 500 积分免费</a></div><div class="kmeta">每月 500 积分免费</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/codebuddy-free-tier" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="http://www.codebuddy.cn/docs/ide/Account/pricing" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="GitHub Student Developer Pack">
   <span class="knum">18</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/github-student-pack" target="_blank" rel="noopener">GitHub Student Developer Pack</a></div><div class="kmeta">学生包免费领：Copilot 无限补全 + AI Credits 额度，Codespaces 享 Pro 级免费访问</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/github-student-pack" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://github.com/education" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="ChatGPT for Teachers 教师版免费（美国 K–12，至 2028 年 6 月）">
   <span class="knum">19</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/openai-chatgpt-for-teachers" target="_blank" rel="noopener">ChatGPT for Teachers 教师版免费（美国 K–12，至 2028 年 6 月）</a></div><div class="kmeta">教师版免费至 2028-06</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/openai-chatgpt-for-teachers" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://chatgpt.com/k12-verification" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="ChatGPT Plus 军人/退伍军人免费一年（美国，ID.me 验证）">
   <span class="knum">20</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/openai-plus-military-free-year" target="_blank" rel="noopener">ChatGPT Plus 军人/退伍军人免费一年（美国，ID.me 验证）</a></div><div class="kmeta">免费一年 Plus</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/openai-plus-military-free-year" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://chatgpt.com/veterans-claim" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="OpenRouter：HeyGen Voice Turbo 免费开放">
   <span class="knum">21</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/openrouter-heygen-voice-turbo-free" target="_blank" rel="noopener">OpenRouter：HeyGen Voice Turbo 免费开放</a></div><div class="kmeta">TTS 免费开放</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/openrouter-heygen-voice-turbo-free" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://openrouter.ai/heygen/heygen-voice-1-turbo:free" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Claude API 代码执行工具：每组织每月 1,550 小时免费">
   <span class="knum">22</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/anthropic-code-execution-free-hours" target="_blank" rel="noopener">Claude API 代码执行工具：每组织每月 1,550 小时免费</a></div><div class="kmeta">每月 1,550 小时免费执行</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/anthropic-code-execution-free-hours" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="AWS SageMaker Studio 社交登录免注册送免费额度">
   <span class="knum">23</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/aws-sagemaker-social-signin" target="_blank" rel="noopener">AWS SageMaker Studio 社交登录免注册送免费额度</a></div><div class="kmeta">AWS：用 Google/GitHub/Apple 登录即可免注册开 SageMaker Studio，含 Free Tier 免费额度</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/aws-sagemaker-social-signin" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://aws.amazon.com/free/" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Azure for Students 额度">
   <span class="knum">24</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/azure-for-students" target="_blank" rel="noopener">Azure for Students 额度</a></div><div class="kmeta">在校学生 100 美元额度，12 个月有效，含 Azure OpenAI</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/azure-for-students" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://azure.microsoft.com/zh-cn/free/students/" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="OpenAI 部分模型按量单价">
   <span class="knum">25</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/openai-promo-price" target="_blank" rel="noopener">OpenAI 部分模型按量单价</a></div><div class="kmeta">GPT-5.6 Sol、GPT-6 Astra for Law 等模型</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/openai-promo-price" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://platform.openai.com/" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="微信小程序成长计划 AI 资源包">
   <span class="knum">26</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/cloudbase-miniapp-ai-plan" target="_blank" rel="noopener">微信小程序成长计划 AI 资源包</a></div><div class="kmeta">微信小程序成长计划：报名得混元 Token + 生图 AI 资源包（6 个月有效）…</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/cloudbase-miniapp-ai-plan" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://tcb.cloud.tencent.com/" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="华为云码道 个人版：每日签到领积分">
   <span class="knum">27</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/huawei-codearts-daily-checkin" target="_blank" rel="noopener">华为云码道 个人版：每日签到领积分</a></div><div class="kmeta">每日签到 50/100/150；新人 300、学生 4,000、套餐升级 10,000 积分（至 12-31）</div></div>
-  <div class="kside"><span class="kquota">每日</span><a class="btn" href="https://saibodan.com/deals/huawei-codearts-daily-checkin" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">每日</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="阿里云云工开物 高校学生专属权益">
   <span class="knum">28</span>
   <div class="kbody"><span class="ktag">在售</span><div class="ktitle"><a href="https://saibodan.com/deals/aliyun-university-student-coupon" target="_blank" rel="noopener">阿里云云工开物 高校学生专属权益</a></div><div class="kmeta">学生认证后每 12 个月可领专属优惠券</div></div>
-  <div class="kside"><span class="kquota">免费</span><a class="btn" href="https://saibodan.com/deals/aliyun-university-student-coupon" target="_blank" rel="noopener">站内详情</a><a class="btn ghost" href="https://university.aliyun.com/" target="_blank" rel="noopener">官方入口</a></div>
+  <div class="kside"><span class="kquota">免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 </div>
@@ -449,91 +455,91 @@ body{transition:background .7s ease}
 <div class="krow" data-key="免费token日报|12月5日：WorkBuddy DeepSeek 免费只剩9天，ChatGPT 免费版不限条数，Gemini 5小时一刷，Grok 每周共用额度，Claude Max/Ultra 每月领100/200美元API额度">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/video/7715649406628062970" target="_blank" rel="noopener">免费token日报|12月5日：WorkBuddy DeepSeek 免费只剩9天，ChatGPT 免费版不限条数，Gemini…</a></div><div class="kmeta">@阿颜玩 AI · 12-5 · 👍0</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/video/7715649406628062970" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="本期ai福利羊毛汇总 ① Meoo 秒悟（最省事 + 速度最快）">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/video/7713793504123702547" target="_blank" rel="noopener">本期ai福利羊毛汇总 ① Meoo 秒悟（最省事 + 速度最快）</a></div><div class="kmeta">@Soaring · 主页 · 👍494</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/video/7713793504123702547" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="HowToFix 免费 $50额度 1️⃣ 注册 HowToFix 钱包，直接到账 $50 免费额度">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/video/7713885231707960674" target="_blank" rel="noopener">HowToFix 免费 $50额度 1️⃣ 注册 HowToFix 钱包，直接到账 $50 免费额度</a></div><div class="kmeta">@Soaring · 主页 · 👍141</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/video/7713885231707960674" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="反重力可以使用gemini网页端额度 magpie插件magpie-gemini-web登录Google ai studio账号即可在反重力里使用订阅赠送的每月10$额度，登录gemini web账号即可使用订阅里网页端的额度。">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/video/7714213130968487267" target="_blank" rel="noopener">反重力可以使用gemini网页端额度 magpie插件magpie-gemini-web登录Google ai studio账号…</a></div><div class="kmeta">@Soaring · 主页 · 👍1113</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/video/7714213130968487267" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Mrouter每日调用500次至明年三月 实测ds4.1flash达到300tk/s#magpie#mrouter">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/video/7714341395624395136" target="_blank" rel="noopener">Mrouter每日调用500次至明年三月 实测ds4.1flash达到300tk/s#magpie#mrouter</a></div><div class="kmeta">@Soaring · 主页 · 👍876</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/video/7714341395624395136" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="给 AI Agent 一个专属工位 · ego lite 独立 Space 不抢控：每个任务单独跑在隔离 Space 里，你前台照常刷网页，它后台干活，还能多任务并行，随时一键接管或终止">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/video/7714353098612854026" target="_blank" rel="noopener">给 AI Agent 一个专属工位 · ego lite 独立 Space 不抢控：每个任务单独跑在隔离 Space 里，你前台…</a></div><div class="kmeta">@Soaring · 主页 · 👍72</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/video/7714353098612854026" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="支付宝glm、Telnyx、百度搭子积分 1️⃣ 支付宝 AI 钱包 × 智谱 BigModel">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/video/7714601023864137280" target="_blank" rel="noopener">支付宝glm、Telnyx、百度搭子积分 1️⃣ 支付宝 AI 钱包 × 智谱 BigModel</a></div><div class="kmeta">@Soaring · 主页 · 👍617</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/video/7714601023864137280" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="千问办公福利羊毛">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/video/7714992483499275106" target="_blank" rel="noopener">千问办公福利羊毛</a></div><div class="kmeta">@Soaring · 主页 · 👍34</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/video/7714992483499275106" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="有道龙虾+讯飞 +Tokenrouter 01｜有道龙虾 LobsterAI（速度与缓存主力）">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/video/7715756064456958528" target="_blank" rel="noopener">有道龙虾+讯飞 +Tokenrouter 01｜有道龙虾 LobsterAI（速度与缓存主力）</a></div><div class="kmeta">@Soaring · 主页 · 👍69</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/video/7715756064456958528" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Ai模型免费用？满血GPT！ #Ai模型 #ai工具 #gpt #ai大模型 #免费ai">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/search/%E5%AE%87%E6%98%9F%E8%BE%B0%20Ai%E6%A8%A1%E5%9E%8B%E5%85%8D%E8%B4%B9%E7%94%A8%20%E6%BB%A1%E8%A1%80GPT" target="_blank" rel="noopener">Ai模型免费用？满血GPT！ #Ai模型 #ai工具 #gpt #ai大模型 #免费ai</a></div><div class="kmeta">@宇星辰 · 3小时前 · 👍36</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/search/%E5%AE%87%E6%98%9F%E8%BE%B0%20Ai%E6%A8%A1%E5%9E%8B%E5%85%8D%E8%B4%B9%E7%94%A8%20%E6%BB%A1%E8%A1%80GPT" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="永久免费的token真香 #token #workbuddy #codex #cursor #antigravity">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/search/AI%E9%9D%A0%E8%B0%B1%E5%8F%94%EF%BC%88%E7%A7%81%E4%BF%A1%E4%B8%8D%E5%9B%9E%E7%89%88%EF%BC%89%20%E6%B0%B8%E4%B9%85%E5%85%8D%E8%B4%B9%E7%9A%84token%E7%9C%9F%E9%A6%99" target="_blank" rel="noopener">永久免费的token真香 #token #workbuddy #codex #cursor #antigravity</a></div><div class="kmeta">@AI靠谱叔（私信不回版） · 5小时前 · 👍16</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/search/AI%E9%9D%A0%E8%B0%B1%E5%8F%94%EF%BC%88%E7%A7%81%E4%BF%A1%E4%B8%8D%E5%9B%9E%E7%89%88%EF%BC%89%20%E6%B0%B8%E4%B9%85%E5%85%8D%E8%B4%B9%E7%9A%84token%E7%9C%9F%E9%A6%99" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="2026年五大Token落地应用场景！ 还有哪些？欢迎补充#token #workbuddy #智能体 #科技改变生活 #ai资讯">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/search/%E7%AE%97%E5%8A%9B%E5%B0%8F%E9%B1%BC%202026%E5%B9%B4%E4%BA%94%E5%A4%A7Token%E8%90%BD%E5%9C%B0%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E8%BF%98%E6%9C%89%E5%93%AA%E4%BA%9B%20%E6%AC%A2%E8%BF%8E%E8%A1%A5%E5%85%85" target="_blank" rel="noopener">2026年五大Token落地应用场景！ 还有哪些？欢迎补充#token #workbuddy #智能体 #科技改变生活 #ai资…</a></div><div class="kmeta">@算力小鱼 · 7小时前 · 👍18</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/search/%E7%AE%97%E5%8A%9B%E5%B0%8F%E9%B1%BC%202026%E5%B9%B4%E4%BA%94%E5%A4%A7Token%E8%90%BD%E5%9C%B0%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E8%BF%98%E6%9C%89%E5%93%AA%E4%BA%9B%20%E6%AC%A2%E8%BF%8E%E8%A1%A5%E5%85%85" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="免费token日报|12月5日 免费token日报|12月5日📅 今天最急：WorkBuddy DeepSeek 免费只剩 9 天，ChatGPT 免费版不限条数聊天，Gemini 免费版 5 小时一刷，Grok 免费版每周共用额度池，Claude Max / Ultra 别忘领每月 100 / 200 美元 API 额度！ 每天一个AI工具，帮你把羊毛薅明白🐑 #AI工具 #免费额度 #ChatGPT #Gemini #Claude">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/search/%E9%98%BF%E9%A2%9C%E7%8E%A9%20AI%20%E5%85%8D%E8%B4%B9token%E6%97%A5%E6%8A%A5%2012%E6%9C%885%E6%97%A5%20%E5%85%8D%E8%B4%B9token%E6%97%A5%E6%8A%A5%2012%E6%9C%885%E6%97%A5%20%E4%BB%8A%E5%A4%A9%E6%9C%80%E6%80%A5%20WorkBuddy%20DeepSe" target="_blank" rel="noopener">免费token日报|12月5日 免费token日报|12月5日📅 今天最急：WorkBuddy DeepSeek 免费只剩 9…</a></div><div class="kmeta">@阿颜玩 AI · 8小时前 · 👍20</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/search/%E9%98%BF%E9%A2%9C%E7%8E%A9%20AI%20%E5%85%8D%E8%B4%B9token%E6%97%A5%E6%8A%A5%2012%E6%9C%885%E6%97%A5%20%E5%85%8D%E8%B4%B9token%E6%97%A5%E6%8A%A5%2012%E6%9C%885%E6%97%A5%20%E4%BB%8A%E5%A4%A9%E6%9C%80%E6%80%A5%20WorkBuddy%20DeepSe" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="魔搭免费领8核32G电脑 今天讲魔搭免费云电脑，八核三十二 G 长期免费，再说说显卡怎么领、怎么用。 魔搭是阿里家的模型社区，里面的 Notebook 能云端跑代码，自带 Jupyter 和网页版 VS Code。 CPU 环境 8 核 32G，长期免费，没有时长上限。100G 存储挂在工作目录，关机之后文件都还在。 显卡是 A10，显存 24G，免费 36 小时，一次性的。用完就没有了，千万别空跑浪费。单次最长 10 小时，空闲 1 小时自动关。 注册登录魔搭，绑定阿里云账号，授权全都勾上，进我的 Notebook。选好环境，点一下启动就能跑。需要实名认证，但不用绑卡。官网 modelscope.cn，进去点“我的 Notebook”选环境启动。 每天还有 250 魔粒额度，能免费调模型，是另一项福利，别跟 Notebook 额度混了。 八核三十二 G 长期免费，显卡三十六小时一次性的。关注我，每天分享一个能省钱、能提效的干货，我们下条视频再见。 #AI #薅羊毛 #AI教程">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/search/%E8%8A%B1%E5%8D%B7%E5%85%88%E7%94%9F%20%E9%AD%94%E6%90%AD%E5%85%8D%E8%B4%B9%E9%A2%868%E6%A0%B832G%E7%94%B5%E8%84%91%20%E4%BB%8A%E5%A4%A9%E8%AE%B2%E9%AD%94%E6%90%AD%E5%85%8D%E8%B4%B9%E4%BA%91%E7%94%B5%E8%84%91%20%E5%85%AB%E6%A0%B8%E4%B8%89%E5%8D%81%E4%BA%8C%20G%20%E9%95%BF%E6%9C%9F%E5%85%8D%E8%B4%B9%20%E5%86%8D%E8%AF%B4%E8%AF%B4%E6%98%BE%E5%8D%A1%E6%80%8E%E4%B9%88%E9%A2%86%20%E6%80%8E%E4%B9%88%E7%94%A8%20%E9%AD%94%E6%90%AD%E6%98%AF%E9%98%BF%E9%87%8C" target="_blank" rel="noopener">魔搭免费领8核32G电脑 今天讲魔搭免费云电脑，八核三十二 G 长期免费，再说说显卡怎么领、怎么用。 魔搭是阿里家的模型社区，里…</a></div><div class="kmeta">@花卷先生 · 16小时前 · 👍217</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/search/%E8%8A%B1%E5%8D%B7%E5%85%88%E7%94%9F%20%E9%AD%94%E6%90%AD%E5%85%8D%E8%B4%B9%E9%A2%868%E6%A0%B832G%E7%94%B5%E8%84%91%20%E4%BB%8A%E5%A4%A9%E8%AE%B2%E9%AD%94%E6%90%AD%E5%85%8D%E8%B4%B9%E4%BA%91%E7%94%B5%E8%84%91%20%E5%85%AB%E6%A0%B8%E4%B8%89%E5%8D%81%E4%BA%8C%20G%20%E9%95%BF%E6%9C%9F%E5%85%8D%E8%B4%B9%20%E5%86%8D%E8%AF%B4%E8%AF%B4%E6%98%BE%E5%8D%A1%E6%80%8E%E4%B9%88%E9%A2%86%20%E6%80%8E%E4%B9%88%E7%94%A8%20%E9%AD%94%E6%90%AD%E6%98%AF%E9%98%BF%E9%87%8C" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="今天3个AI羊毛，第一个不限量 今天的3条AI羊毛： ① 讯飞星辰：Qwen系列Token不限量，可用到2026年（腾讯云开发者渠道汇总） ② NVIDIA NIM：70+模型免费调用，官方平台 ③ Cerebras：每天免费100万token，天天刷新（长期羊毛，和一次性额度不一样） 🎁 加餐：GMI Cloud×MiniMax新号14天免费API（OpenAI兼容）；Leonardo AI画图积分每日刷新 抽奖：linux.do有人放Muse 10亿token成品账号抽奖（以站内为准） 每天晚上9点，AI羊毛帮你盯着。关注不迷路。 #AI #白嫖 #羊毛 #免费">
   
   <div class="kbody"><span class="ktag">抖音</span><div class="ktitle"><a href="https://www.douyin.com/search/AI%E7%9C%81%E5%8A%9B%E4%BA%BA%20%E4%BB%8A%E5%A4%A93%E4%B8%AAAI%E7%BE%8A%E6%AF%9B%20%E7%AC%AC%E4%B8%80%E4%B8%AA%E4%B8%8D%E9%99%90%E9%87%8F%20%E4%BB%8A%E5%A4%A9%E7%9A%843%E6%9D%A1AI%E7%BE%8A%E6%AF%9B%20%E8%AE%AF%E9%A3%9E%E6%98%9F%E8%BE%B0%20Qwen%E7%B3%BB%E5%88%97Token%E4%B8%8D%E9%99%90%E9%87%8F%20%E5%8F%AF%E7%94%A8%E5%88%B02026%E5%B9%B4" target="_blank" rel="noopener">今天3个AI羊毛，第一个不限量 今天的3条AI羊毛： ① 讯飞星辰：Qwen系列Token不限量，可用到2026年（腾讯云开发者…</a></div><div class="kmeta">@AI省力人 · 20小时前 · 👍0</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.douyin.com/search/AI%E7%9C%81%E5%8A%9B%E4%BA%BA%20%E4%BB%8A%E5%A4%A93%E4%B8%AAAI%E7%BE%8A%E6%AF%9B%20%E7%AC%AC%E4%B8%80%E4%B8%AA%E4%B8%8D%E9%99%90%E9%87%8F%20%E4%BB%8A%E5%A4%A9%E7%9A%843%E6%9D%A1AI%E7%BE%8A%E6%AF%9B%20%E8%AE%AF%E9%A3%9E%E6%98%9F%E8%BE%B0%20Qwen%E7%B3%BB%E5%88%97Token%E4%B8%8D%E9%99%90%E9%87%8F%20%E5%8F%AF%E7%94%A8%E5%88%B02026%E5%B9%B4" target="_blank" rel="noopener">去抖音看</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 </div>
@@ -545,127 +551,127 @@ body{transition:background .7s ease}
 <div class="krow" data-key="商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta" target="_blank" rel="noopener">商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）</a></div><div class="kmeta">可跑：DeepSeek V4.1、GLM-5.3</div></div>
-  <div class="kside"><span class="kquota">12万积分/5h·120万/周</span><a class="kbtn" href="https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">12万积分/5h·120万/周</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="微信小程序成长计划 AI 资源包">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/cloudbase-miniapp-ai-plan" target="_blank" rel="noopener">微信小程序成长计划 AI 资源包</a></div><div class="kmeta">可跑：Hy4、DeepSeek V4.1</div></div>
-  <div class="kside"><span class="kquota">微信小程序成长计划：报名得混元 Token + 生图 AI 资源包（6 个月有效）…</span><a class="kbtn" href="https://saibodan.com/deals/cloudbase-miniapp-ai-plan" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">微信小程序成长计划：报名得混元 Token + 生图 AI 资源包（6 个月有效）…</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="超算互联网 SCNet：新用户免费 1,000 万 Tokens">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/scnet-maas-new-user-token-offer" target="_blank" rel="noopener">超算互联网 SCNet：新用户免费 1,000 万 Tokens</a></div><div class="kmeta">可跑：DeepSeek V4.1</div></div>
-  <div class="kside"><span class="kquota">新客免费 1,000 万 Token；部分指定模型包按量计费</span><a class="kbtn" href="https://saibodan.com/deals/scnet-maas-new-user-token-offer" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">新客免费 1,000 万 Token；部分指定模型包按量计费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="移动云 MoMA 新用户 2,500 万 Tokens 试用">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/yidong-moma-25m-free-tokens" target="_blank" rel="noopener">移动云 MoMA 新用户 2,500 万 Tokens 试用</a></div><div class="kmeta">可跑：DeepSeek V4.1</div></div>
-  <div class="kside"><span class="kquota">2,500 万 tokens，领取后 30 天内有效，活动期至 12-31</span><a class="kbtn" href="https://saibodan.com/deals/yidong-moma-25m-free-tokens" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">2,500 万 tokens，领取后 30 天内有效，活动期至 12-31</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="阿里云秒悟 Meoo 免费版（注册送 5,000 积分、每日再送 500）">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/aliyun-meoo-free-credits" target="_blank" rel="noopener">阿里云秒悟 Meoo 免费版（注册送 5,000 积分、每日再送 500）</a></div><div class="kmeta">可跑：DeepSeek V4.1</div></div>
-  <div class="kside"><span class="kquota">十几款语言与图像模型可自选；新人 5,000 积分起，每日登录再送 500 积分起</span><a class="kbtn" href="https://saibodan.com/deals/aliyun-meoo-free-credits" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">十几款语言与图像模型可自选；新人 5,000 积分起，每日登录再送 500 积分起</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="华为云码道 个人版：每日签到领积分">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/huawei-codearts-daily-checkin" target="_blank" rel="noopener">华为云码道 个人版：每日签到领积分</a></div><div class="kmeta">可跑：DeepSeek V4.1、GLM-5.3</div></div>
-  <div class="kside"><span class="kquota">每日签到 50/100/150；新人 300、学生 4,000、套餐升级 10,000 积分（至 12-31）</span><a class="kbtn" href="https://saibodan.com/deals/huawei-codearts-daily-checkin" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">每日签到 50/100/150；新人 300、学生 4,000、套餐升级 10,000 积分（至 12-31）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens" target="_blank" rel="noopener">智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens</a></div><div class="kmeta">可跑：GLM-5.3</div></div>
-  <div class="kside"><span class="kquota">每日3亿tokens</span><a class="kbtn" href="https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">每日3亿tokens</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="TRAE 新用户注册送 2,000 积分，每月再送 500 积分">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/trae-cn-new-user-credits" target="_blank" rel="noopener">TRAE 新用户注册送 2,000 积分，每月再送 500 积分</a></div><div class="kmeta">可跑：GLM-5.3</div></div>
-  <div class="kside"><span class="kquota">免费档每月 500 积分、所有功能可用；注册另送 2,000 积分，可切换多家模型</span><a class="kbtn" href="https://saibodan.com/deals/trae-cn-new-user-credits" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">免费档每月 500 积分、所有功能可用；注册另送 2,000 积分，可切换多家模型</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="智谱 AutoClaw 新用户注册领 2 亿 Tokens">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/zhipu-autoclaw" target="_blank" rel="noopener">智谱 AutoClaw 新用户注册领 2 亿 Tokens</a></div><div class="kmeta">可跑：GLM-5.3</div></div>
-  <div class="kside"><span class="kquota">新用户注册领 2 亿 Tokens；另有每周登录领 1 亿 Tokens 与 Coding Plan 每月登录领积分</span><a class="kbtn" href="https://saibodan.com/deals/zhipu-autoclaw" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">新用户注册领 2 亿 Tokens；另有每周登录领 1 亿 Tokens 与 Coding Plan 每月登录领积分</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="腾讯 CodeBuddy 体验版：每月 500 积分免费">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/codebuddy-free-tier" target="_blank" rel="noopener">腾讯 CodeBuddy 体验版：每月 500 积分免费</a></div><div class="kmeta">可跑：Hy4、DeepSeek V4.1</div></div>
-  <div class="kside"><span class="kquota">每月 500 积分免费</span><a class="kbtn" href="https://saibodan.com/deals/codebuddy-free-tier" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">每月 500 积分免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="OpenAI 部分模型按量单价">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/openai-promo-price" target="_blank" rel="noopener">OpenAI 部分模型按量单价</a></div><div class="kmeta">可跑：GPT-6</div></div>
-  <div class="kside"><span class="kquota">GPT-5.6 Sol、GPT-6 Astra for Law 等模型</span><a class="kbtn" href="https://saibodan.com/deals/openai-promo-price" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">GPT-5.6 Sol、GPT-6 Astra for Law 等模型</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="GitHub Student Developer Pack">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/github-student-pack" target="_blank" rel="noopener">GitHub Student Developer Pack</a></div><div class="kmeta">可跑：GPT-6</div></div>
-  <div class="kside"><span class="kquota">学生包免费领：Copilot 无限补全 + AI Credits 额度，Codespaces 享 Pro 级免费访问</span><a class="kbtn" href="https://saibodan.com/deals/github-student-pack" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">学生包免费领：Copilot 无限补全 + AI Credits 额度，Codespaces 享 Pro 级免费访问</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Azure for Students 额度">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/azure-for-students" target="_blank" rel="noopener">Azure for Students 额度</a></div><div class="kmeta">可跑：GPT-6</div></div>
-  <div class="kside"><span class="kquota">在校学生 100 美元额度，12 个月有效，含 Azure OpenAI</span><a class="kbtn" href="https://saibodan.com/deals/azure-for-students" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">在校学生 100 美元额度，12 个月有效，含 Azure OpenAI</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="阿里云云工开物 高校学生专属权益">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/aliyun-university-student-coupon" target="_blank" rel="noopener">阿里云云工开物 高校学生专属权益</a></div><div class="kmeta">可跑：DeepSeek V4.1</div></div>
-  <div class="kside"><span class="kquota">学生认证后每 12 个月可领专属优惠券</span><a class="kbtn" href="https://saibodan.com/deals/aliyun-university-student-coupon" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">学生认证后每 12 个月可领专属优惠券</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="ChatGPT for Teachers 教师版免费（美国 K–12，至 2028 年 6 月）">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/openai-chatgpt-for-teachers" target="_blank" rel="noopener">ChatGPT for Teachers 教师版免费（美国 K–12，至 2028 年 6 月）</a></div><div class="kmeta">可跑：GPT-6</div></div>
-  <div class="kside"><span class="kquota">教师版免费至 2028-06</span><a class="kbtn" href="https://saibodan.com/deals/openai-chatgpt-for-teachers" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">教师版免费至 2028-06</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="ChatGPT Plus 军人/退伍军人免费一年（美国，ID.me 验证）">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/openai-plus-military-free-year" target="_blank" rel="noopener">ChatGPT Plus 军人/退伍军人免费一年（美国，ID.me 验证）</a></div><div class="kmeta">可跑：GPT-6</div></div>
-  <div class="kside"><span class="kquota">免费一年 Plus</span><a class="kbtn" href="https://saibodan.com/deals/openai-plus-military-free-year" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">免费一年 Plus</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="ChatGPT for Academic Researchers：5 万个免费 ChatGPT Plus 名额（11-23 开放申请）">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/openai-academic-researchers-2026" target="_blank" rel="noopener">ChatGPT for Academic Researchers：5 万个免费 ChatGPT Plus 名额（11-23 开放申请）</a></div><div class="kmeta">可跑：GPT-6</div></div>
-  <div class="kside"><span class="kquota">免费Plus名额</span><a class="kbtn" href="https://saibodan.com/deals/openai-academic-researchers-2026" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">免费Plus名额</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="智谱 Flash 系列免费模型">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/zhipu-free-models" target="_blank" rel="noopener">智谱 Flash 系列免费模型</a></div><div class="kmeta">可跑：GLM-5.3</div></div>
-  <div class="kside"><span class="kquota">GLM-4.7-Flash、GLM-4.6V-Flash 等文本与视觉 Flash 模型免费，CogView-3-Flash / CogVideoX-Flash 也标免费</span><a class="kbtn" href="https://saibodan.com/deals/zhipu-free-models" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">GLM-4.7-Flash、GLM-4.6V-Flash 等文本与视觉 Flash 模型免费，CogView-3-Flash / CogVideoX-Flash 也标免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Claude API 代码执行工具：每组织每月 1,550 小时免费">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/anthropic-code-execution-free-hours" target="_blank" rel="noopener">Claude API 代码执行工具：每组织每月 1,550 小时免费</a></div><div class="kmeta">可跑：Opus 5.5</div></div>
-  <div class="kside"><span class="kquota">每月 1,550 小时免费执行</span><a class="kbtn" href="https://saibodan.com/deals/anthropic-code-execution-free-hours" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">每月 1,550 小时免费执行</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-04 至 12-07）">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/zcode-glm54-weekend-100m" target="_blank" rel="noopener">智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-04 至 12-07）</a></div><div class="kmeta">可跑：GLM-5.3</div></div>
-  <div class="kside"><span class="kquota">GLM-5.4 1亿tokens</span><a class="kbtn" href="https://saibodan.com/deals/zcode-glm54-weekend-100m" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">GLM-5.4 1亿tokens</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="AWS SageMaker Studio 社交登录免注册送免费额度">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/aws-sagemaker-social-signin" target="_blank" rel="noopener">AWS SageMaker Studio 社交登录免注册送免费额度</a></div><div class="kmeta">可跑：Opus 5.5</div></div>
-  <div class="kside"><span class="kquota">AWS：用 Google/GitHub/Apple 登录即可免注册开 SageMaker Studio，含 Free Tier 免费额度</span><a class="kbtn" href="https://saibodan.com/deals/aws-sagemaker-social-signin" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">AWS：用 Google/GitHub/Apple 登录即可免注册开 SageMaker Studio，含 Free Tier 免费额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 </div>
@@ -677,31 +683,31 @@ body{transition:background .7s ease}
 <div class="krow" data-key="硅基流动 免费模型与分时段价格">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/siliconflow-free-models" target="_blank" rel="noopener">硅基流动 免费模型与分时段价格</a></div><div class="kmeta">可跑：DeepSeek V4.1、GLM-5.3</div></div>
-  <div class="kside"><span class="kquota">Embedding、OCR、语音、图像类一批免费模型</span><a class="kbtn" href="https://saibodan.com/deals/siliconflow-free-models" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">Embedding、OCR、语音、图像类一批免费模型</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="OpenRouter：HeyGen Voice Turbo 免费开放">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/openrouter-heygen-voice-turbo-free" target="_blank" rel="noopener">OpenRouter：HeyGen Voice Turbo 免费开放</a></div><div class="kmeta">可跑：DeepSeek V4.1、GLM-5.3</div></div>
-  <div class="kside"><span class="kquota">TTS 免费开放</span><a class="kbtn" href="https://saibodan.com/deals/openrouter-heygen-voice-turbo-free" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">TTS 免费开放</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="OpenRouter 免费模型与免费档限速">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/openrouter-free" target="_blank" rel="noopener">OpenRouter 免费模型与免费档限速</a></div><div class="kmeta">可跑：DeepSeek V4.1、GLM-5.3</div></div>
-  <div class="kside"><span class="kquota">当天 12 个 :free 免费模型（零价共 16 个，新增 stealth/tinsel-alpha），免费档 20 次/分、50 次/天，充值满 10 credits 升至 1,000 次/天</span><a class="kbtn" href="https://saibodan.com/deals/openrouter-free" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">当天 12 个 :free 免费模型（零价共 16 个，新增 stealth/tinsel-alpha），免费档 20 次/分、50 次/天，充值满 10 credits 升至 1,000 次/天</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="七牛云 Conatus Free：每日 1 亿 Token 免费模型">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/qiniu-conatus-free" target="_blank" rel="noopener">七牛云 Conatus Free：每日 1 亿 Token 免费模型</a></div><div class="kmeta">可跑：DeepSeek V4.1</div></div>
-  <div class="kside"><span class="kquota">每日 1 亿 Token，实名即用</span><a class="kbtn" href="https://saibodan.com/deals/qiniu-conatus-free" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">每日 1 亿 Token，实名即用</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Recursive Flint 1.1：OpenRouter 免费模型">
   
   <div class="kbody"><div class="ktitle"><a href="https://saibodan.com/deals/flint-40b-free-openrouter-opencode" target="_blank" rel="noopener">Recursive Flint 1.1：OpenRouter 免费模型</a></div><div class="kmeta">可跑：DeepSeek V4.1、GLM-5.3</div></div>
-  <div class="kside"><span class="kquota">recursive/flint-v1.1:free 免费，262K 上下文；原 v1.0 已无 provider</span><a class="kbtn" href="https://saibodan.com/deals/flint-40b-free-openrouter-opencode" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kquota">recursive/flint-v1.1:free 免费，262K 上下文；原 v1.0 已无 provider</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 </div>
@@ -713,433 +719,433 @@ body{transition:background .7s ease}
 <div class="krow" data-key="Mistral La Plateforme">
   
   <div class="kbody"><div class="ktitle"><a href="https://console.mistral.ai/" target="_blank" rel="noopener">Mistral La Plateforme</a></div><div class="kmeta">免费层有速率限制，够跑个人项目 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费实验层 + 官方额度活动</span><a class="kbtn" href="https://console.mistral.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费实验层 + 官方额度活动</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Wiro AI">
   
   <div class="kbody"><div class="ktitle"><a href="https://wiro.ai/" target="_blank" rel="noopener">Wiro AI</a></div><div class="kmeta">学生认证后申请 · 要注册</div></div>
-  <div class="kside"><span class="kquota">学生可申请 $200 额度</span><a class="kbtn" href="https://wiro.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">学生可申请 $200 额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Capy AI">
   
   <div class="kbody"><div class="ktitle"><a href="https://capy.ai/" target="_blank" rel="noopener">Capy AI</a></div><div class="kmeta">额度以站内为准 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费调用 DeepSeek</span><a class="kbtn" href="https://capy.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费调用 DeepSeek</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Qoder">
   
   <div class="kbody"><div class="ktitle"><a href="https://qoder.com/" target="_blank" rel="noopener">Qoder</a></div><div class="kmeta">客户端内直接用，匿名模型时常换 · 免注册</div></div>
-  <div class="kside"><span class="kquota">免费匿名模型（qd 系列）</span><a class="kbtn" href="https://qoder.com/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费匿名模型（qd 系列）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="阶跃星辰 StepFun">
   
   <div class="kbody"><div class="ktitle"><a href="https://platform.stepfun.com/" target="_blank" rel="noopener">阶跃星辰 StepFun</a></div><div class="kmeta">音频/音乐模型长期限时免费 · 要注册</div></div>
-  <div class="kside"><span class="kquota">step 系列限时免费</span><a class="kbtn" href="https://platform.stepfun.com/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">step 系列限时免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="TRAE">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.trae.ai/" target="_blank" rel="noopener">TRAE</a></div><div class="kmeta">客户端内免费模型 · 免注册</div></div>
-  <div class="kside"><span class="kquota">免费额度 + 学生优惠</span><a class="kbtn" href="https://www.trae.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费额度 + 学生优惠</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Zed">
   
   <div class="kbody"><div class="ktitle"><a href="https://zed.dev/pricing" target="_blank" rel="noopener">Zed</a></div><div class="kmeta">教育认证后发放 · 要注册</div></div>
-  <div class="kside"><span class="kquota">学生每月 $10 额度</span><a class="kbtn" href="https://zed.dev/pricing" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">学生每月 $10 额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="LongCat（美团）">
   
   <div class="kbody"><div class="ktitle"><a href="https://longcat.chat/" target="_blank" rel="noopener">LongCat（美团）</a></div><div class="kmeta">LongCat-2.5，长上下文 · 要注册</div></div>
-  <div class="kside"><span class="kquota">注册送 token，API 免费尝鲜</span><a class="kbtn" href="https://longcat.chat/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">注册送 token，API 免费尝鲜</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="ModelScope 魔搭">
   
   <div class="kbody"><div class="ktitle"><a href="https://modelscope.cn/" target="_blank" rel="noopener">ModelScope 魔搭</a></div><div class="kmeta">绑阿里云账号，模型池很大 · 要注册</div></div>
-  <div class="kside"><span class="kquota">每日 2000 次免费 API 调用</span><a class="kbtn" href="https://modelscope.cn/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">每日 2000 次免费 API 调用</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Tavily">
   
   <div class="kbody"><div class="ktitle"><a href="https://tavily.com/" target="_blank" rel="noopener">Tavily</a></div><div class="kmeta">给 Agent 用的搜索 API · 要注册</div></div>
-  <div class="kside"><span class="kquota">每月 1000 credits 免费</span><a class="kbtn" href="https://tavily.com/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">每月 1000 credits 免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Deepgram">
   
   <div class="kbody"><div class="ktitle"><a href="https://deepgram.com/" target="_blank" rel="noopener">Deepgram</a></div><div class="kmeta">语音转写/合成，用完转按量 · 要注册</div></div>
-  <div class="kside"><span class="kquota">$200 免费额度</span><a class="kbtn" href="https://deepgram.com/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">$200 免费额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Google AI Studio">
   
   <div class="kbody"><div class="ktitle"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a></div><div class="kmeta">免费层按分钟/天限流 · 要注册</div></div>
-  <div class="kside"><span class="kquota">Gemini 免费层</span><a class="kbtn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">Gemini 免费层</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Groq">
   
   <div class="kbody"><div class="ktitle"><a href="https://console.groq.com/" target="_blank" rel="noopener">Groq</a></div><div class="kmeta">推理速度最快的一档 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费层（每日限额）</span><a class="kbtn" href="https://console.groq.com/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费层（每日限额）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Cerebras">
   
   <div class="kbody"><div class="ktitle"><a href="https://cloud.cerebras.ai/" target="_blank" rel="noopener">Cerebras</a></div><div class="kmeta">超快推理，额度按天重置 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费层（每日 token 限额）</span><a class="kbtn" href="https://cloud.cerebras.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费层（每日 token 限额）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Cloudflare Workers AI">
   
   <div class="kbody"><div class="ktitle"><a href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener">Cloudflare Workers AI</a></div><div class="kmeta">边缘跑开源模型，按神经元计费 · 要注册</div></div>
-  <div class="kside"><span class="kquota">每日免费 neurons 额度</span><a class="kbtn" href="https://dash.cloudflare.com/profile/api-tokens" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">每日免费 neurons 额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Together AI">
   
   <div class="kbody"><div class="ktitle"><a href="https://api.together.xyz/" target="_blank" rel="noopener">Together AI</a></div><div class="kmeta">开源模型托管，送完转按量 · 要注册</div></div>
-  <div class="kside"><span class="kquota">注册送额度</span><a class="kbtn" href="https://api.together.xyz/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">注册送额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Coarena">
   
   <div class="kbody"><div class="ktitle"><a href="https://coarena.ai/account/api/keys" target="_blank" rel="noopener">Coarena</a></div><div class="kmeta">不绑卡，33 个模型（DeepSeek/GPT/Gemini/Kimi），额度每天重置 · 免注册</div></div>
-  <div class="kside"><span class="kquota">Google 登录每天 $5 免费额度</span><a class="kbtn" href="https://coarena.ai/account/api/keys" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">Google 登录每天 $5 免费额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Meoo 秒悟（阿里）">
   
   <div class="kbody"><div class="ktitle"><a href="https://meoo.com/" target="_blank" rel="noopener">Meoo 秒悟（阿里）</a></div><div class="kmeta">免建 Key，Magpie 搜插件登录即用，速度 236 token/s · 免注册</div></div>
-  <div class="kside"><span class="kquota">新用户送 5000 积分，每日登录送 2000 积分</span><a class="kbtn" href="https://meoo.com/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">新用户送 5000 积分，每日登录送 2000 积分</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Cohere">
   
   <div class="kbody"><div class="ktitle"><a href="https://cohere.com/pricing" target="_blank" rel="noopener">Cohere</a></div><div class="kmeta">仅限评测，不能商用 · 要注册</div></div>
-  <div class="kside"><span class="kquota">Trial API key 免费（chat/embed/rerank）</span><a class="kbtn" href="https://cohere.com/pricing" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">Trial API key 免费（chat/embed/rerank）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="OVHcloud AI Endpoints">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/" target="_blank" rel="noopener">OVHcloud AI Endpoints</a></div><div class="kmeta">免注册匿名 2 req/min，注册需 Public Cloud 项目 · 免注册</div></div>
-  <div class="kside"><span class="kquota">10 个免费模型（Qwen3Guard/SD XL/Riva TTS），匿名可用</span><a class="kbtn" href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">10 个免费模型（Qwen3Guard/SD XL/Riva TTS），匿名可用</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Fireworks AI">
   
   <div class="kbody"><div class="ktitle"><a href="https://fireworks.ai/" target="_blank" rel="noopener">Fireworks AI</a></div><div class="kmeta">预付费信用，送完需充值才能继续 · 要注册</div></div>
-  <div class="kside"><span class="kquota">$1 试用额度</span><a class="kbtn" href="https://fireworks.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">$1 试用额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="AI21 Labs">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.ai21.com/pricing" target="_blank" rel="noopener">AI21 Labs</a></div><div class="kmeta">Jamba 模型，仅评测用途 · 要注册</div></div>
-  <div class="kside"><span class="kquota">$10 试用额度（3 个月有效）</span><a class="kbtn" href="https://www.ai21.com/pricing" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">$10 试用额度（3 个月有效）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="AssemblyAI">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.assemblyai.com/pricing" target="_blank" rel="noopener">AssemblyAI</a></div><div class="kmeta">语音转写，LLM Gateway 不含在内 · 要注册</div></div>
-  <div class="kside"><span class="kquota">$50 注册免费额度</span><a class="kbtn" href="https://www.assemblyai.com/pricing" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">$50 注册免费额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Mixedbread">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.mixedbread.com/pricing" target="_blank" rel="noopener">Mixedbread</a></div><div class="kmeta">搜索/嵌入/重排 · 要注册</div></div>
-  <div class="kside"><span class="kquota">$5 试用额度</span><a class="kbtn" href="https://www.mixedbread.com/pricing" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">$5 试用额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="AI Horde">
   
   <div class="kbody"><div class="ktitle"><a href="https://aihorde.net/" target="_blank" rel="noopener">AI Horde</a></div><div class="kmeta">社区 GPU 池，排队等，速度看运气 · 免注册</div></div>
-  <div class="kside"><span class="kquota">免费（匿名/worker 模式）</span><a class="kbtn" href="https://aihorde.net/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费（匿名/worker 模式）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Pollinations.ai">
   
   <div class="kbody"><div class="ktitle"><a href="https://pollinations.ai/" target="_blank" rel="noopener">Pollinations.ai</a></div><div class="kmeta">文生图/文生视频，无 API key 直接用 · 免注册</div></div>
-  <div class="kside"><span class="kquota">免费（匿名）</span><a class="kbtn" href="https://pollinations.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费（匿名）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Runware">
   
   <div class="kbody"><div class="ktitle"><a href="https://runware.ai/" target="_blank" rel="noopener">Runware</a></div><div class="kmeta">模型市场，指定模型免费 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费模型（部分）</span><a class="kbtn" href="https://runware.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费模型（部分）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Fish Audio">
   
   <div class="kbody"><div class="ktitle"><a href="https://fish.audio/" target="_blank" rel="noopener">Fish Audio</a></div><div class="kmeta">10 秒录音克隆声音，批量配音用 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费层（语音合成）</span><a class="kbtn" href="https://fish.audio/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费层（语音合成）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Upstage">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.upstage.ai/" target="_blank" rel="noopener">Upstage</a></div><div class="kmeta">Solar 文档解析/检索 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费层（文档 AI）</span><a class="kbtn" href="https://www.upstage.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费层（文档 AI）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Requesty">
   
   <div class="kbody"><div class="ktitle"><a href="https://requesty.ai/" target="_blank" rel="noopener">Requesty</a></div><div class="kmeta">一个 key 调多家模型 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费层（路由聚合）</span><a class="kbtn" href="https://requesty.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费层（路由聚合）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Kilo Gateway">
   
   <div class="kbody"><div class="ktitle"><a href="https://kilogateway.ai/" target="_blank" rel="noopener">Kilo Gateway</a></div><div class="kmeta">OpenAI 兼容，美国网关 · 要注册</div></div>
-  <div class="kside"><span class="kquota">qwen3-coder-30b 免费 10 万 token/天（前 7 天）</span><a class="kbtn" href="https://kilogateway.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">qwen3-coder-30b 免费 10 万 token/天（前 7 天）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Inception (Mercury)">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.inceptionlabs.ai/" target="_blank" rel="noopener">Inception (Mercury)</a></div><div class="kmeta">Mercury 推理模型 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费层（Mercury 模型）</span><a class="kbtn" href="https://www.inceptionlabs.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费层（Mercury 模型）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="MegaNova AI">
   
   <div class="kbody"><div class="ktitle"><a href="https://meganova.ai/" target="_blank" rel="noopener">MegaNova AI</a></div><div class="kmeta">多模型路由 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费层</span><a class="kbtn" href="https://meganova.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费层</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Lightning AI">
   
   <div class="kbody"><div class="ktitle"><a href="https://lightning.ai/" target="_blank" rel="noopener">Lightning AI</a></div><div class="kmeta">Notebook 环境 + 模型 API · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费层（模型 API）</span><a class="kbtn" href="https://lightning.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费层（模型 API）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Nscale">
   
   <div class="kbody"><div class="ktitle"><a href="https://nscale.ai/" target="_blank" rel="noopener">Nscale</a></div><div class="kmeta">GPU 云 + 模型推理 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费层</span><a class="kbtn" href="https://nscale.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费层</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Synap by Linkrra">
   
   <div class="kbody"><div class="ktitle"><a href="https://synap.linkrra.ai/" target="_blank" rel="noopener">Synap by Linkrra</a></div><div class="kmeta">美国网关，OpenAI 兼容 · 要注册</div></div>
-  <div class="kside"><span class="kquota">qwen3-coder-30b 每天 10 万 token（前 7 天）</span><a class="kbtn" href="https://synap.linkrra.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">qwen3-coder-30b 每天 10 万 token（前 7 天）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="SambaNova">
   
   <div class="kbody"><div class="ktitle"><a href="https://sambanova.ai/" target="_blank" rel="noopener">SambaNova</a></div><div class="kmeta">DeepSeek/Llama 等模型，超快推理 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费层（每日限额）</span><a class="kbtn" href="https://sambanova.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费层（每日限额）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="腾讯云 ADP">
   
   <div class="kbody"><div class="ktitle"><a href="https://cloud.tencent.com/product/adp" target="_blank" rel="noopener">腾讯云 ADP</a></div><div class="kmeta">国内少见的企业级 Agent 免费档 · 要注册</div></div>
-  <div class="kside"><span class="kquota">15,000 PU/月免费（企业级 Agent 平台）</span><a class="kbtn" href="https://cloud.tencent.com/product/adp" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">15,000 PU/月免费（企业级 Agent 平台）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Siliconflow（硅基流动）">
   
   <div class="kbody"><div class="ktitle"><a href="https://cloud.siliconflow.cn/" target="_blank" rel="noopener">Siliconflow（硅基流动）</a></div><div class="kmeta">邀请注册双方都有奖励 · 要注册</div></div>
-  <div class="kside"><span class="kquota">注册送 16 元抵扣额度（截至 12-31）</span><a class="kbtn" href="https://cloud.siliconflow.cn/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">注册送 16 元抵扣额度（截至 12-31）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="GitHub Student Pack">
   
   <div class="kbody"><div class="ktitle"><a href="https://education.github.com/pack/" target="_blank" rel="noopener">GitHub Student Pack</a></div><div class="kmeta">学生认证，GitHub Education · 免注册</div></div>
-  <div class="kside"><span class="kquota">$100 Azure 额度 + $100 Codex 额度</span><a class="kbtn" href="https://education.github.com/pack/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">$100 Azure 额度 + $100 Codex 额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Google Cloud">
   
   <div class="kbody"><div class="ktitle"><a href="https://cloud.google.com/free" target="_blank" rel="noopener">Google Cloud</a></div><div class="kmeta">需绑卡但 $300 不扣 · 要注册</div></div>
-  <div class="kside"><span class="kquota">$300 试用额度（90 天）</span><a class="kbtn" href="https://cloud.google.com/free" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">$300 试用额度（90 天）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="AWS">
   
   <div class="kbody"><div class="ktitle"><a href="https://aws.amazon.com/bedrock/" target="_blank" rel="noopener">AWS</a></div><div class="kmeta">新账户 30 天免费试用 · 要注册</div></div>
-  <div class="kside"><span class="kquota">$100 试用额度（Bedrock 模型）</span><a class="kbtn" href="https://aws.amazon.com/bedrock/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">$100 试用额度（Bedrock 模型）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="OrcaRouter">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.orcarouter.ai/offers" target="_blank" rel="noopener">OrcaRouter</a></div><div class="kmeta">免注册浏览，live voucher drops · 免注册</div></div>
-  <div class="kside"><span class="kquota">免费 AI API credits + 学生额度 + hackathon 赞助</span><a class="kbtn" href="https://www.orcarouter.ai/offers" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费 AI API credits + 学生额度 + hackathon 赞助</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="火山引擎（方舟）">
   
   <div class="kbody"><div class="ktitle"><a href="https://console.volcengine.com/ark" target="_blank" rel="noopener">火山引擎（方舟）</a></div><div class="kmeta">豆包系列模型，每日重置 · 要注册</div></div>
-  <div class="kside"><span class="kquota">每日 200 万 Tokens 免费</span><a class="kbtn" href="https://console.volcengine.com/ark" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">每日 200 万 Tokens 免费</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="百度千帆">
   
   <div class="kbody"><div class="ktitle"><a href="https://console.bce.baidu.com/qianfan/" target="_blank" rel="noopener">百度千帆</a></div><div class="kmeta">每模型 100 万 Token，3 个月有效 · 要注册</div></div>
-  <div class="kside"><span class="kquota">新用户 9000 万 Tokens（Ernie 4.5 系列）</span><a class="kbtn" href="https://console.bce.baidu.com/qianfan/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">新用户 9000 万 Tokens（Ernie 4.5 系列）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="阿里百炼">
   
   <div class="kbody"><div class="ktitle"><a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener">阿里百炼</a></div><div class="kmeta">通义千问全系列 · 要注册</div></div>
-  <div class="kside"><span class="kquota">每模型 100 万 Token，永久有效</span><a class="kbtn" href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">每模型 100 万 Token，永久有效</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="腾讯混元">
   
   <div class="kbody"><div class="ktitle"><a href="https://cloud.tencent.com/product/hunyuan" target="_blank" rel="noopener">腾讯混元</a></div><div class="kmeta">视频/3D 模型另有积分额度 · 要注册</div></div>
-  <div class="kside"><span class="kquota">所有语言模型各 100 万 Tokens/年</span><a class="kbtn" href="https://cloud.tencent.com/product/hunyuan" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">所有语言模型各 100 万 Tokens/年</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="智谱 GLM">
   
   <div class="kbody"><div class="ktitle"><a href="https://open.bigmodel.cn/" target="_blank" rel="noopener">智谱 GLM</a></div><div class="kmeta">GLM-4-Flash / GLM-Z1 等百万上下文模型免费调用 · 要注册</div></div>
-  <div class="kside"><span class="kquota">新用户 2000 万 Tokens 体验包</span><a class="kbtn" href="https://open.bigmodel.cn/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">新用户 2000 万 Tokens 体验包</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Moonshot AI（月之暗面）">
   
   <div class="kbody"><div class="ktitle"><a href="https://platform.moonshot.cn/" target="_blank" rel="noopener">Moonshot AI（月之暗面）</a></div><div class="kmeta">Kimi-K2.5 / K2-thinking，长文本强 · 要注册</div></div>
-  <div class="kside"><span class="kquota">实名认证送 15 元（约 3 个月）</span><a class="kbtn" href="https://platform.moonshot.cn/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">实名认证送 15 元（约 3 个月）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="MiniMax（稀宇科技）">
   
   <div class="kbody"><div class="ktitle"><a href="https://platform.minimaxi.com/" target="_blank" rel="noopener">MiniMax（稀宇科技）</a></div><div class="kmeta">MiniMax-M2.7 / M2.5 · 要注册</div></div>
-  <div class="kside"><span class="kquota">实名认证送 15 元代金券（约 2 个月）</span><a class="kbtn" href="https://platform.minimaxi.com/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">实名认证送 15 元代金券（约 2 个月）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="超算互联网">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.scnet.cn/" target="_blank" rel="noopener">超算互联网</a></div><div class="kmeta">Qwen3-30B-A3B · 要注册</div></div>
-  <div class="kside"><span class="kquota">新用户送 100 万 Tokens（1 个月）</span><a class="kbtn" href="https://www.scnet.cn/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">新用户送 100 万 Tokens（1 个月）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="AI Ping">
   
   <div class="kbody"><div class="ktitle"><a href="https://aiping.cn/" target="_blank" rel="noopener">AI Ping</a></div><div class="kmeta">MiniMax-M2.7 / GLM-5-Turbo 等 · 要注册</div></div>
-  <div class="kside"><span class="kquota">注册送 1 元 + 认证再得 5 元</span><a class="kbtn" href="https://aiping.cn/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">注册送 1 元 + 认证再得 5 元</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Sophnet">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.sophnet.com/" target="_blank" rel="noopener">Sophnet</a></div><div class="kmeta">用户中心福利中心 · 要注册</div></div>
-  <div class="kside"><span class="kquota">签到/做任务积累 Tokens</span><a class="kbtn" href="https://www.sophnet.com/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">签到/做任务积累 Tokens</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="OrcaRouter">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.orcarouter.ai/offers" target="_blank" rel="noopener">OrcaRouter</a></div><div class="kmeta">免注册浏览，live voucher drops · 免注册</div></div>
-  <div class="kside"><span class="kquota">免费 API credits + 学生额度 + hackathon 赞助</span><a class="kbtn" href="https://www.orcarouter.ai/offers" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费 API credits + 学生额度 + hackathon 赞助</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="NVIDIA NIM">
   
   <div class="kbody"><div class="ktitle"><a href="https://build.nvidia.com/explore/discover" target="_blank" rel="noopener">NVIDIA NIM</a></div><div class="kmeta">Kimi/MiniMax/GLM/Step 等开源模型，可用国内手机号 · 要注册</div></div>
-  <div class="kside"><span class="kquota">无限次调用，40 RPM</span><a class="kbtn" href="https://build.nvidia.com/explore/discover" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">无限次调用，40 RPM</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="无问芯穹（Infini-AI）">
   
   <div class="kbody"><div class="ktitle"><a href="https://cloud.infini-ai.com/" target="_blank" rel="noopener">无问芯穹（Infini-AI）</a></div><div class="kmeta">GLM/Kimi/MiniMax 等，适合预算敏感型 · 要注册</div></div>
-  <div class="kside"><span class="kquota">¥19.9 入门档，1000 次/5 小时</span><a class="kbtn" href="https://cloud.infini-ai.com/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">¥19.9 入门档，1000 次/5 小时</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="科大讯飞星火">
   
   <div class="kbody"><div class="ktitle"><a href="https://xinghuo.xfyun.cn/" target="_blank" rel="noopener">科大讯飞星火</a></div><div class="kmeta">星火 Ultra/Max/Pro，含 128K 长文本版 · 要注册</div></div>
-  <div class="kside"><span class="kquota">每个模型 20 万 Tokens</span><a class="kbtn" href="https://xinghuo.xfyun.cn/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">每个模型 20 万 Tokens</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Aion Labs">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.aionlabs.ai/app/api-keys/" target="_blank" rel="noopener">Aion Labs</a></div><div class="kmeta">角色扮演/故事专用，需验卡但不扣费 · 要注册</div></div>
-  <div class="kside"><span class="kquota">永久免费层，15 RPM，20K tokens/天</span><a class="kbtn" href="https://www.aionlabs.ai/app/api-keys/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">永久免费层，15 RPM，20K tokens/天</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="AxForge">
   
   <div class="kbody"><div class="ktitle"><a href="https://console.axforge.ai/" target="_blank" rel="noopener">AxForge</a></div><div class="kmeta">EU 托管，需验卡不扣费，OpenAI 兼容 · 要注册</div></div>
-  <div class="kside"><span class="kquota">300 万 tokens/30 天（共享）</span><a class="kbtn" href="https://console.axforge.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">300 万 tokens/30 天（共享）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Kilo Code">
   
   <div class="kbody"><div class="ktitle"><a href="https://app.kilo.ai/profile" target="_blank" rel="noopener">Kilo Code</a></div><div class="kmeta">免卡免 Key，自动路由免费模型 · 免注册</div></div>
-  <div class="kside"><span class="kquota">免费模型池，200 req/hr</span><a class="kbtn" href="https://app.kilo.ai/profile" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费模型池，200 req/hr</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="LLM7.io">
   
   <div class="kbody"><div class="ktitle"><a href="https://token.llm7.io" target="_blank" rel="noopener">LLM7.io</a></div><div class="kmeta">gpt-oss:20b / codestral，随时可能变 · 免注册</div></div>
-  <div class="kside"><span class="kquota">turbo 模型免 Key免账号</span><a class="kbtn" href="https://token.llm7.io" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">turbo 模型免 Key免账号</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Runcrate">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.runcrate.ai/dashboard/api-keys" target="_blank" rel="noopener">Runcrate</a></div><div class="kmeta">GitHub 登录免卡，DeepSeek/GLM/Qwen/gpt-oss · 要注册</div></div>
-  <div class="kside"><span class="kquota">5 个开源模型免费，每周额度</span><a class="kbtn" href="https://www.runcrate.ai/dashboard/api-keys" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">5 个开源模型免费，每周额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="OpenAI">
   
   <div class="kbody"><div class="ktitle"><a href="https://platform.openai.com/signup" target="_blank" rel="noopener">OpenAI</a></div><div class="kmeta">GPT-4o/4.1/5/o3，免卡 · 要注册</div></div>
-  <div class="kside"><span class="kquota">$5 试用额度（3 个月有效）</span><a class="kbtn" href="https://platform.openai.com/signup" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">$5 试用额度（3 个月有效）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Anthropic">
   
   <div class="kbody"><div class="ktitle"><a href="https://console.anthropic.com/" target="_blank" rel="noopener">Anthropic</a></div><div class="kmeta">Claude Haiku/Sonnet/Opus，免卡，需手机验证 · 要注册</div></div>
-  <div class="kside"><span class="kquota">$5 试用额度</span><a class="kbtn" href="https://console.anthropic.com/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">$5 试用额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="xAI (Grok)">
   
   <div class="kbody"><div class="ktitle"><a href="https://console.x.ai/" target="_blank" rel="noopener">xAI (Grok)</a></div><div class="kmeta">Grok-3/Mini，免卡 · 要注册</div></div>
-  <div class="kside"><span class="kquota">$25 注册 + $150/月（数据共享计划）</span><a class="kbtn" href="https://console.x.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">$25 注册 + $150/月（数据共享计划）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="DeepSeek">
   
   <div class="kbody"><div class="ktitle"><a href="https://platform.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a></div><div class="kmeta">DeepSeek-V3/R1，免卡 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费层（按分钟/天限流）</span><a class="kbtn" href="https://platform.deepseek.com/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费层（按分钟/天限流）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Stability AI">
   
   <div class="kbody"><div class="ktitle"><a href="https://platform.stability.ai/" target="_blank" rel="noopener">Stability AI</a></div><div class="kmeta">SD 系列图像模型 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费层（图像生成）</span><a class="kbtn" href="https://platform.stability.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费层（图像生成）</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="fal.ai">
   
   <div class="kbody"><div class="ktitle"><a href="https://fal.ai/" target="_blank" rel="noopener">fal.ai</a></div><div class="kmeta">图像/视频 AI 模型 · 要注册</div></div>
-  <div class="kside"><span class="kquota">注册免费额度</span><a class="kbtn" href="https://fal.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">注册免费额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Molili">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.molili.com.cn/" target="_blank" rel="noopener">Molili</a></div><div class="kmeta">国产 AI Agent 平台，OpenClaw 兼容，微信/钉钉远程指令 · 免注册</div></div>
-  <div class="kside"><span class="kquota">每日 2000 免费积分</span><a class="kbtn" href="https://www.molili.com.cn/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">每日 2000 免费积分</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="TokenHub">
   
   <div class="kbody"><div class="ktitle"><a href="https://tokenhub.ai/" target="_blank" rel="noopener">TokenHub</a></div><div class="kmeta">一个 key 调 Kimi/GLM/DeepSeek/Qwen/混元 · 要注册</div></div>
-  <div class="kside"><span class="kquota">统一 LLM 网关试用层</span><a class="kbtn" href="https://tokenhub.ai/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">统一 LLM 网关试用层</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="RunPod">
   
   <div class="kbody"><div class="ktitle"><a href="https://runpod.io/" target="_blank" rel="noopener">RunPod</a></div><div class="kmeta">GPU 云，创业计划 · 要注册</div></div>
-  <div class="kside"><span class="kquota">$25K 创业额度</span><a class="kbtn" href="https://runpod.io/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">$25K 创业额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="联通云">
   
   <div class="kbody"><div class="ktitle"><a href="https://www.cucloud.cn/" target="_blank" rel="noopener">联通云</a></div><div class="kmeta">国内运营商 AI 平台 · 要注册</div></div>
-  <div class="kside"><span class="kquota">免费 API 额度</span><a class="kbtn" href="https://www.cucloud.cn/" target="_blank" rel="noopener">去官网</a></div>
+  <div class="kside"><span class="kquota">免费 API 额度</span><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 </div>
@@ -1151,61 +1157,61 @@ body{transition:background .7s ease}
 <div class="krow" data-key="Amazon Bedrock (opens in a new tab)">
   
   <div class="kbody"><span class="ktag">AIHOT</span><div class="ktitle"><a href="https://aws.amazon.com/free/" target="_blank" rel="noopener">Amazon Bedrock (opens in a new tab)</a></div><div class="kmeta">FreeLLM API Hub</div></div>
-  <div class="kside"><a class="kbtn" href="https://aws.amazon.com/free/" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="认证用户每日 1 亿 Token 免费额度（充值后最高 10 亿/日），调用 qiniu/conatus-free">
   
   <div class="kbody"><span class="ktag">AIHOT</span><div class="ktitle"><a href="https://www.aihivetools.com/deal/qiniu-conatus-free-1024-daily" target="_blank" rel="noopener">认证用户每日 1 亿 Token 免费额度（充值后最高 10 亿/日），调用 qiniu/conatus-free</a></div><div class="kmeta">AI Hive 羊毛站</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.aihivetools.com/deal/qiniu-conatus-free-1024-daily" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="14 天 Pro 试用：$5 GPT-6 Luna 额度 + 无限 Edit Predictions">
   
   <div class="kbody"><span class="ktag">AIHOT</span><div class="ktitle"><a href="https://www.aihivetools.com/deal/zed-pro-14-day-trial-5usd-no-card" target="_blank" rel="noopener">14 天 Pro 试用：$5 GPT-6 Luna 额度 + 无限 Edit Predictions</a></div><div class="kmeta">AI Hive 羊毛站</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.aihivetools.com/deal/zed-pro-14-day-trial-5usd-no-card" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="ChatGPT Free（$0/月）包含 Codex；用量上限官方未公布">
   
   <div class="kbody"><span class="ktag">AIHOT</span><div class="ktitle"><a href="https://www.aihivetools.com/deal/codex-chatgpt-free-plan-included" target="_blank" rel="noopener">ChatGPT Free（$0/月）包含 Codex；用量上限官方未公布</a></div><div class="kmeta">AI Hive 羊毛站</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.aihivetools.com/deal/codex-chatgpt-free-plan-included" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="OpenAI-compatible free LLM APIs">
   
   <div class="kbody"><span class="ktag">AIHOT</span><div class="ktitle"><a href="https://freellmapihub.com/collections/openai-compatible" target="_blank" rel="noopener">OpenAI-compatible free LLM APIs</a></div><div class="kmeta">FreeLLM API Hub</div></div>
-  <div class="kside"><a class="kbtn" href="https://freellmapihub.com/collections/openai-compatible" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="所有语言模型各 100 万 tokens；视频生成、混元生 3D 等视觉模型另有积分额度">
   
   <div class="kbody"><span class="ktag">AIHOT</span><div class="ktitle"><a href="https://www.aihivetools.com/deal/tencent-hunyuan-free-quota" target="_blank" rel="noopener">所有语言模型各 100 万 tokens；视频生成、混元生 3D 等视觉模型另有积分额度</a></div><div class="kmeta">AI Hive 羊毛站</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.aihivetools.com/deal/tencent-hunyuan-free-quota" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="$100 Azure 额度">
   
   <div class="kbody"><span class="ktag">AIHOT</span><div class="ktitle"><a href="https://www.aihivetools.com/deal/github-student-pack-azure-100" target="_blank" rel="noopener">$100 Azure 额度</a></div><div class="kmeta">AI Hive 羊毛站</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.aihivetools.com/deal/github-student-pack-azure-100" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="How to Get a Free Anthropic API Key in 2026 (Plus Free Credits)">
   
   <div class="kbody"><span class="ktag">AIHOT</span><div class="ktitle"><a href="https://www.getaiperks.com/en/ai/free-anthropic-api-key" target="_blank" rel="noopener">How to Get a Free Anthropic API Key in 2026 (Plus Free Credi…</a></div><div class="kmeta">GetAI Perks</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.getaiperks.com/en/ai/free-anthropic-api-key" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Free Claude Credits for Students 2026: Complete Guide">
   
   <div class="kbody"><span class="ktag">AIHOT</span><div class="ktitle"><a href="https://www.getaiperks.com/en/ai/claude-credits-for-students" target="_blank" rel="noopener">Free Claude Credits for Students 2026: Complete Guide</a></div><div class="kmeta">GetAI Perks</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.getaiperks.com/en/ai/claude-credits-for-students" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 <div class="krow" data-key="Claude Student Discount 2026: Free Pro Access &amp; Credits Guide">
   
   <div class="kbody"><span class="ktag">AIHOT</span><div class="ktitle"><a href="https://www.getaiperks.com/en/ai/claude-student-discount-guide" target="_blank" rel="noopener">Claude Student Discount 2026: Free Pro Access &amp; Credits Guid…</a></div><div class="kmeta">GetAI Perks</div></div>
-  <div class="kside"><a class="kbtn" href="https://www.getaiperks.com/en/ai/claude-student-discount-guide" target="_blank" rel="noopener">去领取</a></div>
+  <div class="kside"><span class="kgo">›</span></div>
   <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
 </div>
 </div>
@@ -1333,10 +1339,10 @@ body{transition:background .7s ease}
       if(off>n/2) off-=n; if(off<-n/2) off+=n;
       const a=Math.abs(off);
       if(a>2){ c.style.opacity='0'; c.style.pointerEvents='none'; c.style.zIndex='1'; c.style.transform='translateX(0) scale(.5)'; c.classList.remove('kb-active'); return; }
-      const dx = off===0?0:(off>0?440+(a-1)*300:-(440+(a-1)*300));
-      const ry = off===0?0:(off>0?-52-(a-1)*10:52+(a-1)*10);
-      const dz = off===0?0:-70*a;
-      const sc=[1,.82,.64][a], op=[1,.74,.44][a];
+      const dx = off===0?0:(off>0?330+(a-1)*270:-(330+(a-1)*270));
+      const ry = off===0?0:(off>0?-35-(a-1)*12:35+(a-1)*12);
+      const dz = off===0?0:-60*a;
+      const sc=[1,.82,.66][a], op=[1,.9,.58][a];
       c.style.transform='translateX('+dx+'px) translateZ('+dz+'px) rotateY('+ry+'deg) scale('+sc+')';
       c.style.opacity=op;
       c.style.filter=a===0?'none':'blur(.5px)';
