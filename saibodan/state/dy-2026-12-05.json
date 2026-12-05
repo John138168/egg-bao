@@ -1,75 +1,11 @@
 {
   "date": "2026-12-05",
-  "fetchedAt": "2026-12-05T11:20:25.799Z",
+  "fetchedAt": "2026-12-05T12:34:42.682Z",
   "source": "douyin search (publish_time=1) · keywords: 免费token/免费额度/白嫖AI/AI羊毛",
-  "count": 9,
-  "droppedVsYesterday": 13,
+  "count": 6,
+  "droppedVsYesterday": 16,
   "prevDate": "2026-12-04",
   "items": [
-    {
-      "author": "星知然",
-      "title": "【免费token 日报|11月22日】 阶跃星辰憋出大招？！新匿名免费模型疑似step 5正式版；aws quick首月免费十小时opus！",
-      "likes": 326,
-      "postedAgo": "主页",
-      "searchUrl": "https://www.douyin.com/video/7711358617366039871",
-      "source": "博主"
-    },
-    {
-      "author": "星知然",
-      "title": "【免费token 日报|11月24日】 mistral豪送300刀额度；qoder上新匿名模型免费至月底；wiro学生可申请200刀",
-      "likes": 410,
-      "postedAgo": "主页",
-      "searchUrl": "https://www.douyin.com/video/7711757253087357425",
-      "source": "博主"
-    },
-    {
-      "author": "星知然",
-      "title": "【免费token 日报|11月26日】 gpt官方送五个双倍plus；千问办公限免一周minimax；依旧国外免费ds；电信xing4.1preview免费送十亿#ChatGPT #DeepSeek #免费token #赛博鸡蛋 #千问办公",
-      "likes": 107,
-      "postedAgo": "主页",
-      "searchUrl": "https://www.douyin.com/video/7712493878225456384",
-      "source": "博主"
-    },
-    {
-      "author": "星知然",
-      "title": "【免费token 日报|11月27日】 千问支持开源项目开发者一个月ultra；kimi和千问接连支持国内科研；电信星辰xing4.1preview限时免费。",
-      "likes": 48,
-      "postedAgo": "主页",
-      "searchUrl": "https://www.douyin.com/video/7712876512961187099",
-      "source": "博主"
-    },
-    {
-      "author": "星知然",
-      "title": "【免费token 日报|11月29日】 deepseek的免费token就像路边的野狗一样多啊，感谢梁圣开源#免费token #赛博鸡蛋 #deepseek #开源",
-      "likes": 199,
-      "postedAgo": "主页",
-      "searchUrl": "https://www.douyin.com/video/7713614200186162467",
-      "source": "博主"
-    },
-    {
-      "author": "星知然",
-      "title": "【免费token 日报|12月1日】 不愧是月初，免费token就是多（实则有三个都是延期）#deepseek #workbuddy #免费token #赛博鸡蛋 #抖音精选app征稿中",
-      "likes": 4036,
-      "postedAgo": "主页",
-      "searchUrl": "https://www.douyin.com/video/7714296048860007699",
-      "source": "博主"
-    },
-    {
-      "author": "星知然",
-      "title": "【免费token 日报|12月2日】 好像都是尝鲜...那就推荐使用magpie了#deepseek #免费token #赛博鸡蛋 #千问办公 #抖音精选app征稿中",
-      "likes": 69,
-      "postedAgo": "主页",
-      "searchUrl": "https://www.douyin.com/video/7714721661941009699",
-      "source": "博主"
-    },
-    {
-      "author": "星知然",
-      "title": "【免费token 日报|12月4日】 trae怎么一直排队；step我好像发晚了；fish audio我喜欢你",
-      "likes": 232,
-      "postedAgo": "主页",
-      "searchUrl": "https://www.douyin.com/video/7715399909200923904",
-      "source": "博主"
-    },
     {
       "author": "Soaring",
       "title": "本期ai福利羊毛汇总 ① Meoo 秒悟（最省事 + 速度最快）",
@@ -113,7 +49,7 @@
     {
       "author": "Soaring",
       "title": "支付宝glm、Telnyx、百度搭子积分 1️⃣ 支付宝 AI 钱包 × 智谱 BigModel",
-      "likes": 614,
+      "likes": 615,
       "postedAgo": "主页",
       "searchUrl": "https://www.douyin.com/video/7714601023864137280",
       "source": "博主"
@@ -129,34 +65,10 @@
     {
       "author": "Soaring",
       "title": "有道龙虾+讯飞 +Tokenrouter 01｜有道龙虾 LobsterAI（速度与缓存主力）",
-      "likes": 63,
+      "likes": 65,
       "postedAgo": "主页",
       "searchUrl": "https://www.douyin.com/video/7715756064456958528",
       "source": "博主"
-    },
-    {
-      "author": "小金讲AI",
-      "duration": "00:35",
-      "likes": 265,
-      "postedAgo": "23小时前",
-      "title": "AI界的天塌了！ 77家大模型免费额度一句话打包进WorkBuddy #WorkBuddy#开源工具 #大模型 #开源项目",
-      "searchUrl": "https://www.douyin.com/search/%E5%B0%8F%E9%87%91%E8%AE%B2AI%20AI%E7%95%8C%E7%9A%84%E5%A4%A9%E5%A1%8C%E4%BA%86%2077%E5%AE%B6%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%85%8D%E8%B4%B9%E9%A2%9D%E5%BA%A6%E4%B8%80%E5%8F%A5%E8%AF%9D%E6%89%93%E5%8C%85%E8%BF%9BWorkBuddy"
-    },
-    {
-      "author": "花卷先生",
-      "duration": "01:19",
-      "likes": 217,
-      "postedAgo": "16小时前",
-      "title": "魔搭免费领8核32G电脑 今天讲魔搭免费云电脑，八核三十二 G 长期免费，再说说显卡怎么领、怎么用。 魔搭是阿里家的模型社区，里面的 Notebook 能云端跑代码，自带 Jupyter 和网页版 VS Code。 CPU 环境 8 核 32G，长期免费，没有时长上限。100G 存储挂在工作目录，关机之后文件都还在。 显卡是 A10，显存 24G，免费 36 小时，一次性的。用完就没有了，千万别空跑浪费。单次最长 10 小时，空闲 1 小时自动关。 注册登录魔搭，绑定阿里云账号，授权全都勾上，进我的 Notebook。选好环境，点一下启动就能跑。需要实名认证，但不用绑卡。官网 modelscope.cn，进去点“我的 Notebook”选环境启动。 每天还有 250 魔粒额度，能免费调模型，是另一项福利，别跟 Notebook 额度混了。 八核三十二 G 长期免费，显卡三十六小时一次性的。关注我，每天分享一个能省钱、能提效的干货，我们下条视频再见。 #AI #薅羊毛 #AI教程",
-      "searchUrl": "https://www.douyin.com/search/%E8%8A%B1%E5%8D%B7%E5%85%88%E7%94%9F%20%E9%AD%94%E6%90%AD%E5%85%8D%E8%B4%B9%E9%A2%868%E6%A0%B832G%E7%94%B5%E8%84%91%20%E4%BB%8A%E5%A4%A9%E8%AE%B2%E9%AD%94%E6%90%AD%E5%85%8D%E8%B4%B9%E4%BA%91%E7%94%B5%E8%84%91%20%E5%85%AB%E6%A0%B8%E4%B8%89%E5%8D%81%E4%BA%8C%20G%20%E9%95%BF%E6%9C%9F%E5%85%8D%E8%B4%B9%20%E5%86%8D%E8%AF%B4%E8%AF%B4%E6%98%BE%E5%8D%A1%E6%80%8E%E4%B9%88%E9%A2%86%20%E6%80%8E%E4%B9%88%E7%94%A8%20%E9%AD%94%E6%90%AD%E6%98%AF%E9%98%BF%E9%87%8C"
-    },
-    {
-      "author": "JimmyCat",
-      "duration": "06:16",
-      "likes": 126,
-      "postedAgo": "21小时前",
-      "title": "免费领阿里8核32G国内云主机！附36小时GPU领取全流程 不用花钱租服务器！今天手把手带你领阿里魔搭社区 8核32G 免费国内云主机，CPU 长期免费，还附赠 36 小时 GPU 算力，支持支付宝扫码实名认证（单人最多可认证 6 个账号）。视频里把最容易卡住启动的邮箱验证和绑定步骤全演示了一遍，跟着做几分钟就能进后台跑 AI 测试！ #阿里云电脑 #免费云主机 #魔搭社区 #AI算力 #实用教程 #干货分享",
-      "searchUrl": "https://www.douyin.com/search/JimmyCat%20%E5%85%8D%E8%B4%B9%E9%A2%86%E9%98%BF%E9%87%8C8%E6%A0%B832G%E5%9B%BD%E5%86%85%E4%BA%91%E4%B8%BB%E6%9C%BA%20%E9%99%8436%E5%B0%8F%E6%97%B6GPU%E9%A2%86%E5%8F%96%E5%85%A8%E6%B5%81%E7%A8%8B%20%E4%B8%8D%E7%94%A8%E8%8A%B1%E9%92%B1%E7%A7%9F%E6%9C%8D%E5%8A%A1%E5%99%A8%20%E4%BB%8A%E5%A4%A9%E6%89%8B%E6%8A%8A%E6%89%8B%E5%B8%A6%E4%BD%A0%E9%A2%86%E9%98%BF%E9%87%8C%E9%AD%94%E6%90%AD"
     },
     {
       "author": "宇星辰",
@@ -167,20 +79,12 @@
       "searchUrl": "https://www.douyin.com/search/%E5%AE%87%E6%98%9F%E8%BE%B0%20Ai%E6%A8%A1%E5%9E%8B%E5%85%8D%E8%B4%B9%E7%94%A8%20%E6%BB%A1%E8%A1%80GPT"
     },
     {
-      "author": "赛博蛋",
-      "duration": "00:41",
-      "likes": 28,
-      "postedAgo": "23小时前",
-      "title": "ZCode 上线 GLM 5.4，今天发 1 亿 token 今天只讲一条，但这条是真的大。 智谱 ZCode 今天上线 GLM 5.4，同时发放 1 亿 token 额度。 GLM 5.4 是智谱最新的旗舰代码模型，写代码、改 bug、跑 agent 都能用。用法也简单：登录 ZCode，选中 GLM 5.4，额度直接到账，不用先充钱。 1 亿 token 是什么概念？按日常写代码的用量，够你跑很久。想试 GLM 5.4 又不想先付费的，今天这个机会别错过。 这种量级的免费额度不会长期放，领完可能就恢复原价。 #GLM #智谱",
-      "searchUrl": "https://www.douyin.com/search/%E8%B5%9B%E5%8D%9A%E8%9B%8B%20ZCode%20%E4%B8%8A%E7%BA%BF%20GLM%205%204%20%E4%BB%8A%E5%A4%A9%E5%8F%91%201%20%E4%BA%BF%20token%20%E4%BB%8A%E5%A4%A9%E5%8F%AA%E8%AE%B2%E4%B8%80%E6%9D%A1%20%E4%BD%86%E8%BF%99%E6%9D%A1%E6%98%AF%E7%9C%9F%E7%9A%84%E5%A4%A7%20%E6%99%BA%E8%B0%B1%20ZCode%20%E4%BB%8A"
-    },
-    {
-      "author": "阿颜玩 AI",
-      "duration": "00:51",
-      "likes": 20,
-      "postedAgo": "8小时前",
-      "title": "免费token日报|12月5日 免费token日报|12月5日📅 今天最急：WorkBuddy DeepSeek 免费只剩 9 天，ChatGPT 免费版不限条数聊天，Gemini 免费版 5 小时一刷，Grok 免费版每周共用额度池，Claude Max / Ultra 别忘领每月 100 / 200 美元 API 额度！ 每天一个AI工具，帮你把羊毛薅明白🐑 #AI工具 #免费额度 #ChatGPT #Gemini #Claude",
-      "searchUrl": "https://www.douyin.com/search/%E9%98%BF%E9%A2%9C%E7%8E%A9%20AI%20%E5%85%8D%E8%B4%B9token%E6%97%A5%E6%8A%A5%2012%E6%9C%885%E6%97%A5%20%E5%85%8D%E8%B4%B9token%E6%97%A5%E6%8A%A5%2012%E6%9C%885%E6%97%A5%20%E4%BB%8A%E5%A4%A9%E6%9C%80%E6%80%A5%20WorkBuddy%20DeepSe"
+      "author": "AI靠谱叔（私信不回版）",
+      "duration": "02:27",
+      "likes": 16,
+      "postedAgo": "5小时前",
+      "title": "永久免费的token真香 #token #workbuddy #codex #cursor #antigravity",
+      "searchUrl": "https://www.douyin.com/search/AI%E9%9D%A0%E8%B0%B1%E5%8F%94%EF%BC%88%E7%A7%81%E4%BF%A1%E4%B8%8D%E5%9B%9E%E7%89%88%EF%BC%89%20%E6%B0%B8%E4%B9%85%E5%85%8D%E8%B4%B9%E7%9A%84token%E7%9C%9F%E9%A6%99"
     },
     {
       "author": "算力小鱼",
@@ -191,12 +95,20 @@
       "searchUrl": "https://www.douyin.com/search/%E7%AE%97%E5%8A%9B%E5%B0%8F%E9%B1%BC%202026%E5%B9%B4%E4%BA%94%E5%A4%A7Token%E8%90%BD%E5%9C%B0%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF%20%E8%BF%98%E6%9C%89%E5%93%AA%E4%BA%9B%20%E6%AC%A2%E8%BF%8E%E8%A1%A5%E5%85%85"
     },
     {
-      "author": "AI靠谱叔（私信不回版）",
-      "duration": "02:27",
-      "likes": 16,
-      "postedAgo": "5小时前",
-      "title": "永久免费的token真香 #token #workbuddy #codex #cursor #antigravity",
-      "searchUrl": "https://www.douyin.com/search/AI%E9%9D%A0%E8%B0%B1%E5%8F%94%EF%BC%88%E7%A7%81%E4%BF%A1%E4%B8%8D%E5%9B%9E%E7%89%88%EF%BC%89%20%E6%B0%B8%E4%B9%85%E5%85%8D%E8%B4%B9%E7%9A%84token%E7%9C%9F%E9%A6%99"
+      "author": "阿颜玩 AI",
+      "duration": "00:51",
+      "likes": 20,
+      "postedAgo": "8小时前",
+      "title": "免费token日报|12月5日 免费token日报|12月5日📅 今天最急：WorkBuddy DeepSeek 免费只剩 9 天，ChatGPT 免费版不限条数聊天，Gemini 免费版 5 小时一刷，Grok 免费版每周共用额度池，Claude Max / Ultra 别忘领每月 100 / 200 美元 API 额度！ 每天一个AI工具，帮你把羊毛薅明白🐑 #AI工具 #免费额度 #ChatGPT #Gemini #Claude",
+      "searchUrl": "https://www.douyin.com/search/%E9%98%BF%E9%A2%9C%E7%8E%A9%20AI%20%E5%85%8D%E8%B4%B9token%E6%97%A5%E6%8A%A5%2012%E6%9C%885%E6%97%A5%20%E5%85%8D%E8%B4%B9token%E6%97%A5%E6%8A%A5%2012%E6%9C%885%E6%97%A5%20%E4%BB%8A%E5%A4%A9%E6%9C%80%E6%80%A5%20WorkBuddy%20DeepSe"
+    },
+    {
+      "author": "花卷先生",
+      "duration": "01:19",
+      "likes": 217,
+      "postedAgo": "16小时前",
+      "title": "魔搭免费领8核32G电脑 今天讲魔搭免费云电脑，八核三十二 G 长期免费，再说说显卡怎么领、怎么用。 魔搭是阿里家的模型社区，里面的 Notebook 能云端跑代码，自带 Jupyter 和网页版 VS Code。 CPU 环境 8 核 32G，长期免费，没有时长上限。100G 存储挂在工作目录，关机之后文件都还在。 显卡是 A10，显存 24G，免费 36 小时，一次性的。用完就没有了，千万别空跑浪费。单次最长 10 小时，空闲 1 小时自动关。 注册登录魔搭，绑定阿里云账号，授权全都勾上，进我的 Notebook。选好环境，点一下启动就能跑。需要实名认证，但不用绑卡。官网 modelscope.cn，进去点“我的 Notebook”选环境启动。 每天还有 250 魔粒额度，能免费调模型，是另一项福利，别跟 Notebook 额度混了。 八核三十二 G 长期免费，显卡三十六小时一次性的。关注我，每天分享一个能省钱、能提效的干货，我们下条视频再见。 #AI #薅羊毛 #AI教程",
+      "searchUrl": "https://www.douyin.com/search/%E8%8A%B1%E5%8D%B7%E5%85%88%E7%94%9F%20%E9%AD%94%E6%90%AD%E5%85%8D%E8%B4%B9%E9%A2%868%E6%A0%B832G%E7%94%B5%E8%84%91%20%E4%BB%8A%E5%A4%A9%E8%AE%B2%E9%AD%94%E6%90%AD%E5%85%8D%E8%B4%B9%E4%BA%91%E7%94%B5%E8%84%91%20%E5%85%AB%E6%A0%B8%E4%B8%89%E5%8D%81%E4%BA%8C%20G%20%E9%95%BF%E6%9C%9F%E5%85%8D%E8%B4%B9%20%E5%86%8D%E8%AF%B4%E8%AF%B4%E6%98%BE%E5%8D%A1%E6%80%8E%E4%B9%88%E9%A2%86%20%E6%80%8E%E4%B9%88%E7%94%A8%20%E9%AD%94%E6%90%AD%E6%98%AF%E9%98%BF%E9%87%8C"
     },
     {
       "author": "AI省力人",
