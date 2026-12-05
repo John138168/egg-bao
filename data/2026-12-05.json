@@ -1,20 +1,28 @@
 {
   "date": "2026-12-05",
-  "generatedAt": "2026-12-05T02:53:24.815Z",
+  "generatedAt": "2026-12-05T11:05:12.796Z",
   "counts": {
-    "new": 0,
-    "changed": 0,
-    "ended": 0,
+    "new": 1,
+    "changed": 6,
+    "ended": 1,
     "net": 0
   },
   "top5": [
     {
       "title": "智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens",
-      "detail": "每日3亿tokens",
+      "detail": "官方账号 12-04 新增周末加场：100M GLM-5.4 tokens（每账号一次，12-04 11:00 UTC 起领、12-07 0…",
       "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
       "official": "",
-      "kindName": "在售",
-      "score": 89.6
+      "kindName": "调整",
+      "score": 91.6
+    },
+    {
+      "title": "智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-04 至 12-07）",
+      "detail": "GLM-5.4 1亿tokens",
+      "deal": "https://saibodan.com/deals/zcode-glm54-weekend-100m",
+      "official": "",
+      "kindName": "新增",
+      "score": 83
     },
     {
       "title": "七牛云 Conatus Free：每日 1 亿 Token 免费模型",
@@ -33,21 +41,86 @@
       "score": 78.4
     },
     {
-      "title": "移动云 MoMA 新用户 2,500 万 Tokens 试用",
-      "detail": "2,500 万 tokens，领取后 30 天内有效，活动期至 12-31",
-      "deal": "https://saibodan.com/deals/yidong-moma-25m-free-tokens",
-      "official": "",
-      "kindName": "在售",
-      "score": 49.6
-    },
-    {
-      "title": "商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）",
-      "detail": "12万积分/5h·120万/周",
-      "deal": "https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta",
-      "official": "",
-      "kindName": "在售",
-      "score": 42.4
+      "title": "超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包",
+      "detail": "新客首单 0.1 元量包中 Qwen3.8-Flash 1000万Tokens 已换成 GLM-5.4 1000万Tokens，其余三款 0…",
+      "deal": "https://saibodan.com/deals/scnet-maas-new-user-token-offer",
+      "official": "https://www.scnet.cn/home/subject/maas/index.html",
+      "kindName": "调整",
+      "score": 65
     }
   ],
-  "all": []
+  "all": [
+    {
+      "title": "智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-04 至 12-07）",
+      "detail": "GLM-5.4 1亿tokens",
+      "deal": "https://saibodan.com/deals/zcode-glm54-weekend-100m",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 83
+    },
+    {
+      "title": "火山引擎方舟 Coding Plan 限时低价",
+      "detail": "glm-5.4 活动实际自 2026-11-23 00:00:00 开始（台账原写 11-25）；kimi-k3.1-pro 官方只写开始 …",
+      "deal": "https://saibodan.com/deals/ark-coding-plan",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 3
+    },
+    {
+      "title": "硅基流动 免费模型与分时段价格",
+      "detail": "免费模型由 15 个减为 14 个（Xing4.0-29B 已不在价目页），价目页改版为「模型价格中心」并只展示可用模型",
+      "deal": "https://saibodan.com/deals/siliconflow-free-models",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "OpenRouter 免费模型与免费档限速",
+      "detail": "目录新增零价模型 stealth/tinsel-alpha（1M 上下文），模型总数由 468 增至 472、零价条目由 15 增至 16，…",
+      "deal": "https://saibodan.com/deals/openrouter-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 45
+    },
+    {
+      "title": "超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包",
+      "detail": "新客首单 0.1 元量包中 Qwen3.8-Flash 1000万Tokens 已换成 GLM-5.4 1000万Tokens，其余三款 0…",
+      "deal": "https://saibodan.com/deals/scnet-maas-new-user-token-offer",
+      "official": "https://www.scnet.cn/home/subject/maas/index.html",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 65
+    },
+    {
+      "title": "AMD Token Factory 共享模型 API 免费（不消耗 credits）",
+      "detail": "模型目录新增 Qwen4-35B-A3B、Hy4-flash、Inkling-2-Mini，Qwen3.8-Flash-Next 仍在列（台…",
+      "deal": "https://saibodan.com/deals/amd-radeon-token-factory-free-models",
+      "official": "https://developer.amd.com.cn/radeon/tokenfactory",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 11
+    },
+    {
+      "title": "智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens",
+      "detail": "官方账号 12-04 新增周末加场：100M GLM-5.4 tokens（每账号一次，12-04 11:00 UTC 起领、12-07 0…",
+      "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 91.6
+    },
+    {
+      "title": "百度千帆 ERNIE-Speed / Lite / Tiny 预置服务免费",
+      "detail": "千帆 ERNIE-Speed / Lite / Tiny 共 7 款预置服务曾对实名认证客户免费，官方原称长期开放；模型已下线停服，权益已结…",
+      "deal": "https://saibodan.com/deals/qianfan-ernie-free-models",
+      "official": "https://cloud.baidu.com/news/notice_c7a145b9-5c99-4870-939f-e09ba506aab3",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992
+    }
+  ]
 }
