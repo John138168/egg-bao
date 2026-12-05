@@ -523,6 +523,8 @@ ${b.rows.join('\n')}
 page.push(`<h2>信息来源</h2><div class="src">
 <div><h4>每天真实抓取</h4>
 <a href="https://saibodan.com/" target="_blank">赛博鸡蛋（变动 + 免费榜）</a>
+<a href="https://www.douyin.com/user/MS4wLjABAAAAWC29GG_pBKDt9WEFEzURDyUVwyvZW4wlciIdgtFI41ap6CIuVR9ASF2nEsF9q1h-" target="_blank" rel="noopener">抖音博主 · 星知然</a>
+<a href="https://www.douyin.com/user/MS4wLjABAAAAYU_yZZgDJI0qijQQapTbMo6NhCsVkEg4_w741Bnq5BqpbZIMbDap074KyviYu5QK" target="_blank" rel="noopener">抖音博主 · Soaring</a>
 <span style="color:#9c8a66">每条额度都回链到官方页面核验</span></div>
 <div><h4>官方注册入口</h4>
 <a href="https://open.bigmodel.cn/" target="_blank">智谱 BigModel</a>
