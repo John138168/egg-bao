@@ -31,10 +31,15 @@ if [ -n "$(git status --porcelain)" ]; then
   # schannel 经代理常握手失败 -> 固定 openssl 后端；代理 7897 时好时坏 -> 多轮重试；先 pull -X ours 兼容 09:00 Actions 远端提交
   pushed=""
   for attempt in 1 2 3 4 5 6; do
-    for P in 7897; do
-      GX="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy=http://127.0.0.1:$P"
+    # 通道顺序：直连(实测稳定) -> 7897 -> 7890，通了就停
+    for P in DIRECT 7897 7890; do
+      if [ "$P" = "DIRECT" ]; then
+        GX="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy="
+      else
+        GX="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy=http://127.0.0.1:$P"
+      fi
       git $GX pull -q --no-rebase -X ours origin master >> "$LOG" 2>&1
-      if git $GX push -q origin master >> "$LOG" 2>&1; then echo "推送成功(代理$P,第${attempt}轮)" >> "$LOG"; pushed=1; break 2; fi
+      if git $GX push -q origin master >> "$LOG" 2>&1; then echo "推送成功(${P},第${attempt}轮)" >> "$LOG"; pushed=1; break 2; fi
     done
     sleep 6
   done
