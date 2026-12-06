@@ -767,6 +767,132 @@
       "deal": "https://saibodan.com/deals/cohere-trial-key"
     },
     {
+      "href": "https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta",
+      "name": "商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）",
+      "value": "12万积分/5h·120万/周",
+      "change": "down",
+      "changeMark": "↓4",
+      "tag": "免费·旗舰",
+      "deal": "https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta"
+    },
+    {
+      "href": "https://saibodan.com/deals/gcp-300-free-credit-new-customers",
+      "name": "Google Cloud 新客户 $300 免费额度",
+      "value": "新客 $300 额度，可用于 AI API 与 20+ 云产品",
+      "change": "down",
+      "changeMark": "↓3",
+      "tag": "试用额度",
+      "deal": "https://saibodan.com/deals/gcp-300-free-credit-new-customers"
+    },
+    {
+      "href": "https://saibodan.com/deals/tavily-researcher-free",
+      "name": "Tavily AI Researcher 免费计划每月 1,000 API Credits",
+      "value": "Tavily 每月 1,000 API credits 免信用卡；另设学生免费通道",
+      "change": "down",
+      "changeMark": "↓3",
+      "tag": "免费·主流",
+      "deal": "https://saibodan.com/deals/tavily-researcher-free"
+    },
+    {
+      "href": "https://saibodan.com/deals/deepgram-200-free-credit",
+      "name": "Deepgram Free 档 $200 免费额度，用完后按量付费",
+      "value": "Deepgram Free 档送 $200 额度，无到期、免信用卡",
+      "change": "down",
+      "changeMark": "↓3",
+      "tag": "免费·主流",
+      "deal": "https://saibodan.com/deals/deepgram-200-free-credit"
+    },
+    {
+      "href": "https://saibodan.com/deals/docker-cloud-sandbox-250-credit",
+      "name": "Docker Cloud Sandboxes：$250 算力领取额度（按 $0.07/小时计费）",
+      "value": "$250 云沙箱额度",
+      "change": "up",
+      "changeMark": "↑68",
+      "tag": "免费·主流",
+      "deal": "https://saibodan.com/deals/docker-cloud-sandbox-250-credit"
+    },
+    {
+      "href": "https://saibodan.com/deals/ovhcloud-public-cloud-200-credit",
+      "name": "OVHcloud 首建 Public Cloud 项目领 US$200 体验金",
+      "value": "US$200 体验金",
+      "change": "up",
+      "changeMark": "↑48",
+      "tag": "免费·主流",
+      "deal": "https://saibodan.com/deals/ovhcloud-public-cloud-200-credit"
+    },
+    {
+      "href": "https://saibodan.com/deals/aws-free-plan-200-credits",
+      "name": "AWS 新账号 Free 计划：最高 $200 credits，6 个月",
+      "value": "最高 $200 credits",
+      "change": "up",
+      "changeMark": "↑48",
+      "tag": "免费·主流",
+      "deal": "https://saibodan.com/deals/aws-free-plan-200-credits"
+    },
+    {
+      "href": "https://saibodan.com/deals/cloudbase-miniapp-ai-plan",
+      "name": "微信小程序成长计划 AI 资源包",
+      "value": "微信小程序成长计划：报名得混元 Token + 生图 AI 资源包（6 个月有效）…",
+      "change": "down",
+      "changeMark": "↓6",
+      "tag": "免费·主流",
+      "deal": "https://saibodan.com/deals/cloudbase-miniapp-ai-plan"
+    },
+    {
+      "href": "https://saibodan.com/deals/groq-free-tier",
+      "name": "Groq 免费层限速",
+      "value": "存在免费档，限速规则见官方档位表",
+      "change": "up",
+      "changeMark": "↑11",
+      "tag": "免费·主流",
+      "deal": "https://saibodan.com/deals/groq-free-tier"
+    },
+    {
+      "href": "https://saibodan.com/deals/gonka-broker-monthly-free-1m-tokens",
+      "name": "Gonka Broker 每月免费 100 万 Tokens（免绑卡，按月重置）",
+      "value": "每月 100 万 Tokens",
+      "change": "up",
+      "changeMark": "↑53",
+      "tag": "额度·主流",
+      "deal": "https://saibodan.com/deals/gonka-broker-monthly-free-1m-tokens"
+    },
+    {
+      "href": "https://saibodan.com/deals/scnet-maas-new-user-token-offer",
+      "name": "超算互联网 SCNet：新用户免费 1,000 万 Tokens",
+      "value": "新客免费 1,000 万 Token；部分指定模型包按量计费",
+      "change": "down",
+      "changeMark": "↓8",
+      "tag": "免费·主流",
+      "deal": "https://saibodan.com/deals/scnet-maas-new-user-token-offer"
+    },
+    {
+      "href": "https://saibodan.com/deals/yidong-moma-25m-free-tokens",
+      "name": "移动云 MoMA 新用户 2,500 万 Tokens 试用",
+      "value": "2,500 万 tokens，领取后 30 天内有效，活动期至 12-31",
+      "change": "down",
+      "changeMark": "↓8",
+      "tag": "试用额度",
+      "deal": "https://saibodan.com/deals/yidong-moma-25m-free-tokens"
+    },
+    {
+      "href": "https://saibodan.com/deals/cerebras-5usd-credit",
+      "name": "Cerebras 一次性 $5 体验额度（30 天）",
+      "value": "$5 / 30 天",
+      "change": "down",
+      "changeMark": "↓8",
+      "tag": "免费·主流",
+      "deal": "https://saibodan.com/deals/cerebras-5usd-credit"
+    },
+    {
+      "href": "https://saibodan.com/deals/cohere-trial-key",
+      "name": "Cohere 免费 evaluation/trial API key",
+      "value": "免费 key，1000 次/月",
+      "change": "up",
+      "changeMark": "↑3",
+      "tag": "免费·主流",
+      "deal": "https://saibodan.com/deals/cohere-trial-key"
+    },
+    {
       "href": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
       "name": "OpenRouter：HeyGen Voice Turbo 免费开放",
       "value": "TTS 免费开放",
@@ -914,8 +1040,8 @@
       "href": "https://saibodan.com/deals/shlab-inkstone-token-plan",
       "name": "书生·端砚 墨点计划（Token Plan）测试期每月免费 Token",
       "value": "10,000 墨点 + 4 个模型免费",
-      "change": "flat",
-      "changeMark": "→",
+      "change": "down",
+      "changeMark": "↓3",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/shlab-inkstone-token-plan"
     },
