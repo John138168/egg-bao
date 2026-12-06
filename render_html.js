@@ -625,6 +625,14 @@ const SCRIPT = `<script>
       bar.style.display=uniq.size?'flex':'none';
       const c=bar.querySelector('.cnt'); if(c)c.textContent=uniq.size;
     }
+    // 每个榜卡右上角的「N 条」跟着隐藏实时减：按当前可见行数重算
+    document.querySelectorAll('.kbcard').forEach(card=>{
+      const rows=[...card.querySelectorAll('.krow[data-key]')];
+      if(!rows.length) return;
+      const hid=rows.filter(el=>el.style.display==='none').length;
+      const cnt=card.querySelector('.kbcnt');
+      if(cnt) cnt.textContent=(rows.length-hid)+' 条';
+    });
   };
   apply();
 

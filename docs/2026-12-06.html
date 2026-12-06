@@ -257,7 +257,7 @@ body{transition:background .7s ease}
 .kgo{color:var(--acc,#b8860b);font-size:18px;line-height:1;opacity:.85}
 </style></head><body><div class="wrap">
 <div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
-<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-06 · 抓取 2026-12-06 23:08 (UTC+8)</div></div>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-06 · 抓取 2026-12-06 23:20 (UTC+8)</div></div>
 <div class="verdict">今天免费额度<b>进出持平</b>：0 条新增、0 条结束，另有 3 条口径变动。</div>
 <div class="stats">
 <div class="stat"><div class="k">今日变动</div><div class="v">3</div></div>
@@ -1254,6 +1254,14 @@ body{transition:background .7s ease}
       bar.style.display=uniq.size?'flex':'none';
       const c=bar.querySelector('.cnt'); if(c)c.textContent=uniq.size;
     }
+    // 每个榜卡右上角的「N 条」跟着隐藏实时减：按当前可见行数重算
+    document.querySelectorAll('.kbcard').forEach(card=>{
+      const rows=[...card.querySelectorAll('.krow[data-key]')];
+      if(!rows.length) return;
+      const hid=rows.filter(el=>el.style.display==='none').length;
+      const cnt=card.querySelector('.kbcnt');
+      if(cnt) cnt.textContent=(rows.length-hid)+' 条';
+    });
   };
   apply();
 
