@@ -1,9 +1,9 @@
 {
   "date": "2026-12-06",
-  "generatedAt": "2026-12-06T00:07:42.686Z",
+  "generatedAt": "2026-12-06T08:34:17.323Z",
   "counts": {
     "new": 0,
-    "changed": 0,
+    "changed": 3,
     "ended": 0,
     "net": 0
   },
@@ -25,14 +25,6 @@
       "score": 81
     },
     {
-      "title": "智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-04 至 12-07）",
-      "detail": "GLM-5.4 1亿tokens",
-      "deal": "https://saibodan.com/deals/zcode-glm54-weekend-100m",
-      "official": "",
-      "kindName": "在售",
-      "score": 81
-    },
-    {
       "title": "智谱 AutoClaw 新用户注册领 2 亿 Tokens",
       "detail": "新用户注册领 2 亿 Tokens；另有每周登录领 1 亿 Tokens 与 Coding Plan 每月登录领积分",
       "deal": "https://saibodan.com/deals/zhipu-autoclaw",
@@ -47,7 +39,43 @@
       "official": "",
       "kindName": "在售",
       "score": 49.6
+    },
+    {
+      "title": "腾讯混元生文首次开通免费 100 万 tokens（1 年有效）",
+      "detail": "混元生文首次开通送 100 万 tokens（1 年有效）；与 TokenHub 新用户额度是两份，不叠加",
+      "deal": "https://saibodan.com/deals/tencent-hunyuan-free-tokens",
+      "official": "",
+      "kindName": "在售",
+      "score": 45
     }
   ],
-  "all": []
+  "all": [
+    {
+      "title": "火山引擎方舟 Coding Plan 限时低价",
+      "detail": "kimi-k3.1-pro 官方补上结束时间 2027-01-31 23:59:59（台账原写「未写结束时间」）；其余折扣档与长期档未变",
+      "deal": "https://saibodan.com/deals/ark-coding-plan",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "z.ai（智谱国际）邀请好友得 Credits 与受邀首订九折",
+      "detail": "台账称基础 10%＋满 3 位＋每 30 位再加 10% 的分档未再出现 → 规则页明确列出这三条，合计最高 20%，Credits 长期有…",
+      "deal": "https://saibodan.com/deals/zai-invite-credits",
+      "official": "https://z.ai/subscribe?invitedialog=true",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "腾讯 CodeBuddy 体验版：每月 500 积分免费",
+      "detail": "更正付费档积分口径：原写「标准版…每月实得 4,000 积分」→ 今日表为基础积分 标准版 2,000、高级版 4,000、旗舰版 20,0…",
+      "deal": "https://saibodan.com/deals/codebuddy-free-tier",
+      "official": "http://www.codebuddy.cn/docs/ide/Account/pricing",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    }
+  ]
 }
