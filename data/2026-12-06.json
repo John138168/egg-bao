@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-06",
+  "generatedAt": "2026-12-06T00:07:42.686Z",
+  "counts": {
+    "new": 0,
+    "changed": 0,
+    "ended": 0,
+    "net": 0
+  },
+  "top5": [
+    {
+      "title": "智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens",
+      "detail": "每日3亿tokens",
+      "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+      "official": "",
+      "kindName": "在售",
+      "score": 89.6
+    },
+    {
+      "title": "七牛云 Conatus Free：每日 1 亿 Token 免费模型",
+      "detail": "每日 1 亿 Token，实名即用",
+      "deal": "https://saibodan.com/deals/qiniu-conatus-free",
+      "official": "",
+      "kindName": "在售",
+      "score": 81
+    },
+    {
+      "title": "智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-04 至 12-07）",
+      "detail": "GLM-5.4 1亿tokens",
+      "deal": "https://saibodan.com/deals/zcode-glm54-weekend-100m",
+      "official": "",
+      "kindName": "在售",
+      "score": 81
+    },
+    {
+      "title": "智谱 AutoClaw 新用户注册领 2 亿 Tokens",
+      "detail": "新用户注册领 2 亿 Tokens；另有每周登录领 1 亿 Tokens 与 Coding Plan 每月登录领积分",
+      "deal": "https://saibodan.com/deals/zhipu-autoclaw",
+      "official": "",
+      "kindName": "在售",
+      "score": 78.4
+    },
+    {
+      "title": "移动云 MoMA 新用户 2,500 万 Tokens 试用",
+      "detail": "2,500 万 tokens，领取后 30 天内有效，活动期至 12-31",
+      "deal": "https://saibodan.com/deals/yidong-moma-25m-free-tokens",
+      "official": "",
+      "kindName": "在售",
+      "score": 49.6
+    }
+  ],
+  "all": []
+}
