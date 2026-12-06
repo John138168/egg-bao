@@ -2116,5 +2116,89 @@
     "deal": "https://saibodan.com/deals/ideogram-illustrator-plugin-free",
     "url": "https://saibodan.com/deals/ideogram-illustrator-plugin-free",
     "official": "https://exchange.adobe.com/apps/cc/206258"
+  },
+  {
+    "title": "SWE 模型：Pro 档订阅免费用",
+    "deal": "https://saibodan.com/deals/devin-swe2-free",
+    "url": "https://saibodan.com/deals/devin-swe2-free",
+    "official": "https://devin.ai/"
+  },
+  {
+    "title": "（智谱国际）邀请好友得 Credits 与受邀首订九折",
+    "deal": "https://saibodan.com/deals/zai-invite-credits",
+    "url": "https://saibodan.com/deals/zai-invite-credits",
+    "official": "https://z.ai/subscribe?invitedialog=true"
+  },
+  {
+    "title": "免费 evaluation/trial API key",
+    "deal": "https://saibodan.com/deals/cohere-trial-key",
+    "url": "https://saibodan.com/deals/cohere-trial-key",
+    "official": "https://dashboard.cohere.com/api-keys"
+  },
+  {
+    "title": "免费档：每日赠送 credits（网页免绑卡，API 需验证支付卡）",
+    "deal": "https://saibodan.com/deals/aion-labs-free-tier-daily-credits",
+    "url": "https://saibodan.com/deals/aion-labs-free-tier-daily-credits",
+    "official": "https://www.aionlabs.ai/pricing"
+  },
+  {
+    "title": "免费档：每月 250,000 条评测事件",
+    "deal": "https://saibodan.com/deals/evalship-free-plan",
+    "url": "https://saibodan.com/deals/evalship-free-plan",
+    "official": "https://evalship.com/pricing"
+  },
+  {
+    "title": "黑五：Pro 年付省 20% 并送首月 1,000 Credits（11-25 至 12-04）",
+    "deal": "https://saibodan.com/deals/workbuddy-black-friday-pro-annual",
+    "url": "https://saibodan.com/deals/workbuddy-black-friday-pro-annual",
+    "official": "https://x.com/WorkBuddy_AI"
+  },
+  {
+    "title": "Devin SWE 模型：Pro 档订阅免费用",
+    "deal": "https://saibodan.com/deals/devin-swe2-free",
+    "url": "https://saibodan.com/deals/devin-swe2-free",
+    "official": "https://devin.ai/"
+  },
+  {
+    "title": "fal FLUX 3 Max 视频生成按量单价",
+    "deal": "https://saibodan.com/deals/fal-flux-3-max-free-weekend",
+    "url": "https://saibodan.com/deals/fal-flux-3-max-free-weekend",
+    "official": "https://fal.ai/flux-3-max"
+  },
+  {
+    "title": "Evalship 免费档：每月 250,000 条评测事件",
+    "deal": "https://saibodan.com/deals/evalship-free-plan",
+    "url": "https://saibodan.com/deals/evalship-free-plan",
+    "official": "https://evalship.com/pricing"
+  },
+  {
+    "title": "蚂蚁百灵 新用户 Token 消费券与月度抵扣券",
+    "deal": "https://saibodan.com/deals/antling-token-coupon",
+    "url": "https://saibodan.com/deals/antling-token-coupon",
+    "official": "https://chat.ant-ling.com/chat"
+  },
+  {
+    "title": "青椒云 新用户福利包与免费试用",
+    "deal": "https://saibodan.com/deals/qingjiao-new-user-60-credit",
+    "url": "https://saibodan.com/deals/qingjiao-new-user-60-credit",
+    "official": "https://www.qingjiaocloud.com/pricing"
+  },
+  {
+    "title": "GitHub Advanced Security 自助试用（Team 组织 owner，30 天）",
+    "deal": "https://saibodan.com/deals/github-ghas-team-trial",
+    "url": "https://saibodan.com/deals/github-ghas-team-trial",
+    "official": "https://github.com/settings/organizations"
+  },
+  {
+    "title": "WorkBuddy 企业版双倍 Credits 活动",
+    "deal": "https://saibodan.com/deals/tencent-workbuddy-double-credits",
+    "url": "https://saibodan.com/deals/tencent-workbuddy-double-credits",
+    "official": "https://cloud.tencent.com/product/workbuddy"
+  },
+  {
+    "title": "Google 学生 12 个月 AI Pro / AI Plus 试用",
+    "deal": "https://saibodan.com/deals/google-student-ai-pro",
+    "url": "https://saibodan.com/deals/google-student-ai-pro",
+    "official": "https://one.google.com/ai-student"
   }
 ]
