@@ -2416,5 +2416,71 @@
     "deal": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
     "url": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
     "official": "https://app.klingai.com/cn/membership/membership-plan"
+  },
+  {
+    "title": "Pass 订阅",
+    "deal": "https://saibodan.com/deals/cline-pass",
+    "url": "https://saibodan.com/deals/cline-pass",
+    "official": "https://cline.bot/"
+  },
+  {
+    "title": "Fireworks：Muse Glimmer 30B 的 SFT / DPO / RL 训练免费至 12-07",
+    "deal": "https://saibodan.com/deals/fireworks-muse-glimmer-sft-free",
+    "url": "https://saibodan.com/deals/fireworks-muse-glimmer-sft-free",
+    "official": "https://fireworks.ai/blog/train-muse-glimmer-for-free"
+  },
+  {
+    "title": "Responses API background 模式：2 小时窗口省 30%、8 小时省 40%",
+    "deal": "https://saibodan.com/deals/openai-background-mode-discount",
+    "url": "https://saibodan.com/deals/openai-background-mode-discount",
+    "official": "https://developers.openai.com/api/docs/guides/background"
+  },
+  {
+    "title": "学生计划免费 12 个月，每月 $10 GPT Luna 托管额度",
+    "deal": "https://saibodan.com/deals/zed-student-plan",
+    "url": "https://saibodan.com/deals/zed-student-plan",
+    "official": "https://zed.dev/education"
+  },
+  {
+    "title": "可灵 AI 黄金会员新客 3 折试用：7 天 ¥5.99，试用后首月 ¥46",
+    "deal": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
+    "url": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
+    "official": "https://app.klingai.com/cn/membership/membership-plan"
+  },
+  {
+    "title": "扣子 Coze 个人免费版每日登录领 60 积分（2026-12-11 起更名 TRAE 轻量版）",
+    "deal": "https://saibodan.com/deals/coze-free-daily-credits",
+    "url": "https://saibodan.com/deals/coze-free-daily-credits",
+    "official": "https://docs.coze.cn/guides_20260119_coze_premium_upgraded"
+  },
+  {
+    "title": "Conductor 内 Meta Muse Ember 模型免费使用（本地工作区，无需 Meta 订阅）",
+    "deal": "https://saibodan.com/deals/conductor-muse-ember-free",
+    "url": "https://saibodan.com/deals/conductor-muse-ember-free",
+    "official": "https://www.conductor.build/changelog"
+  },
+  {
+    "title": "OpenRouter 免费开放百度 ERNIE-5.5-Flash-Preview（:free 端点）",
+    "deal": "https://saibodan.com/deals/openrouter-ernie-55-flash-preview-free",
+    "url": "https://saibodan.com/deals/openrouter-ernie-55-flash-preview-free",
+    "official": "https://openrouter.ai/baidu/ernie-5.5-flash-preview:free"
+  },
+  {
+    "title": "OpenRouter 免费开放 Tinsel Alpha 隐身模型（1M 上下文，:free 端点）",
+    "deal": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
+    "url": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
+    "official": "https://openrouter.ai/stealth/tinsel-alpha"
+  },
+  {
+    "title": "OpenRouter 免费开放 ScaleDown Toolcall 约束解码模型（:free 端点）",
+    "deal": "https://saibodan.com/deals/openrouter-scaledown-toolcall-free",
+    "url": "https://saibodan.com/deals/openrouter-scaledown-toolcall-free",
+    "official": "https://openrouter.ai/scaledown/toolcall:free"
+  },
+  {
+    "title": "OpenRouter 免费开放 LiquidAI LFM3-1.7B（:free 端点）",
+    "deal": "https://saibodan.com/deals/openrouter-liquid-lfm3-1-7b-free",
+    "url": "https://saibodan.com/deals/openrouter-liquid-lfm3-1-7b-free",
+    "official": "https://openrouter.ai/liquid/lfm-3-1.7b:free"
   }
 ]

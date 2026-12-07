@@ -1,11 +1,11 @@
 {
   "date": "2026-12-07",
-  "generatedAt": "2026-12-07T02:55:54.023Z",
+  "generatedAt": "2026-12-07T14:43:15.409Z",
   "counts": {
-    "new": 0,
-    "changed": 0,
-    "ended": 0,
-    "net": 0
+    "new": 4,
+    "changed": 5,
+    "ended": 6,
+    "net": -2
   },
   "top5": [
     {
@@ -18,11 +18,11 @@
     },
     {
       "title": "智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens",
-      "detail": "每日3亿tokens",
+      "detail": "12-04 周末加场 100M GLM-5.4（使用至 12-07 01:00 UTC）已结束 → 从每日福利条目清出该已结束子活动，回归 …",
       "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
       "official": "",
-      "kindName": "在售",
-      "score": 89.6
+      "kindName": "调整",
+      "score": 91.6
     },
     {
       "title": "智谱 AutoClaw 新用户注册领 2 亿 Tokens",
@@ -49,5 +49,141 @@
       "score": 63
     }
   ],
-  "all": []
+  "all": [
+    {
+      "title": "OpenRouter 免费开放 Tinsel Alpha 隐身模型（1M 上下文，:free 端点）",
+      "detail": "Tinsel 隐身模型免费用",
+      "deal": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 47
+    },
+    {
+      "title": "OpenRouter 免费开放 ScaleDown Toolcall 约束解码模型（:free 端点）",
+      "detail": "ScaleDown Toolcall 免费",
+      "deal": "https://saibodan.com/deals/openrouter-scaledown-toolcall-free",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 11
+    },
+    {
+      "title": "OpenRouter 免费开放百度 ERNIE-5.5-Flash-Preview（:free 端点）",
+      "detail": "ERNIE 5.5 Flash 免费",
+      "deal": "https://saibodan.com/deals/openrouter-ernie-55-flash-preview-free",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 11
+    },
+    {
+      "title": "OpenRouter 免费开放 LiquidAI LFM3-1.7B（:free 端点）",
+      "detail": "LFM3-1.7B 免费",
+      "deal": "https://saibodan.com/deals/openrouter-liquid-lfm3-1-7b-free",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 11
+    },
+    {
+      "title": "智谱 GLM Coding Plan",
+      "detail": "删去官方页已不展示的「连续包季 8 折、包年 7 折（Lite 刊例价 118 元/月，包年折后约 82.6 元/月）」价格口径；三档积分、…",
+      "deal": "https://saibodan.com/deals/zhipu-coding-plan",
+      "official": "https://docs.bigmodel.cn/cn/coding-plan/overview",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "火山引擎方舟 Coding Plan 限时低价",
+      "detail": "glm-5.4 限时折扣起始日按官方折扣文档由 summary 的「11-25」订正为 2026-11-23（结束 2026-12-07 2…",
+      "deal": "https://saibodan.com/deals/ark-coding-plan",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "GitHub Copilot 免费档",
+      "detail": "台账模型池写「Claude Haiku 4.5、Gemini 4 Hydrogen、GPT-5.6 等」，今日官方 Free 档页面只点名「…",
+      "deal": "https://saibodan.com/deals/github-copilot-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 11
+    },
+    {
+      "title": "智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens",
+      "detail": "12-04 周末加场 100M GLM-5.4（使用至 12-07 01:00 UTC）已结束 → 从每日福利条目清出该已结束子活动，回归 …",
+      "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 91.6
+    },
+    {
+      "title": "OpenAI Responses API background 模式：2 小时窗口省 30%、8 小时省 40%",
+      "detail": "折扣窗口状态由 public preview 更正为 public beta（文档原文），折扣比例与适用模型不变",
+      "deal": "https://saibodan.com/deals/openai-background-mode-discount",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "ChatGPT 邀请好友得奖励（待核验）",
+      "detail": "ChatGPT 邀请好友得奖励：应用内「Invite a friend」发邀请，好友完成指定动作后双方得奖（奖励数额待核验）",
+      "deal": "https://docs.saibodan.com/gpt/",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -1000
+    },
+    {
+      "title": "ZCode 订阅 8 折展示价（性质待核验）",
+      "detail": "ZCode 三档订阅官网 8 折展示价挂牌（94.4 元/月起），是否限时优惠待核验",
+      "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -1000
+    },
+    {
+      "title": "Builders Week 免费周末：GLM 5.3 Flash 全账号免费",
+      "detail": "Bolt 免费周末：10-18 23:59 PT 前 GLM 5.3 Flash 全账号免费",
+      "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992
+    },
+    {
+      "title": "WorkBuddy Hy4 Challenge：报名即得 200 credits（Round 2 至 11-20）",
+      "detail": "WorkBuddy Hy4 Challenge Round 2：报名即得 200 credits，前三名最高 20,000，截止 11-20…",
+      "deal": "https://saibodan.com/deals/workbuddy-deepseek-v41-flash-holiday-free",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -1000
+    },
+    {
+      "title": "Ideogram 免费额度：Google / Apple / Microsoft 登录的免费账号每周发 credits（邮箱注册没有）",
+      "detail": "Ideogram 免费档：用 Google/Apple/Microsoft 登录每周发 credits（文档口径 30/周），邮箱注册没有，…",
+      "deal": "https://saibodan.com/deals/ideogram-illustrator-plugin-free",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992
+    },
+    {
+      "title": "智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-04 至 12-07）",
+      "detail": "ZCode 周末 GLM-5.4：每账号免费领 1 亿 Tokens，12-04 11:00 UTC 起领、12-07 01:00 UTC …",
+      "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -920
+    }
+  ]
 }
