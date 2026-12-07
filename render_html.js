@@ -430,6 +430,16 @@ const aihotItems = AIHOT ? filterList(AIHOT) : [];
 
 // ===== 万花筒主容器：6 个榜（今日TOP / 抖音羊毛 / 大厂 / 小厂 / 海外 / AIHOT） =====
 // 每行：序号或标签 + 可点标题 + 描述 + 右侧金色额度/标签 + 一个去处按钮 + 隐藏 7 天
+// 隐藏用的稳定 key：优先用链接里的固定 ID（deal slug / 视频 id / 域名路径），标题怎么改都不变
+function stableKey(href, title){
+  try{
+    const u = new URL(String(href||''));
+    let m = u.pathname.match(/\/deals?\/([^\/?#]+)/i); if(m) return 'd:'+m[1].toLowerCase();
+    m = u.pathname.match(/\/video\/(\d+)/); if(m) return 'v:'+m[1];
+    if(u.host) return 'u:'+u.host.toLowerCase()+(u.pathname||'').toLowerCase().replace(/\/$/,'');
+  }catch(e){}
+  return 't:'+String(title||'').replace(/\s+/g,'').replace(/[（(][^）)]*[)）]/g,'').slice(0,50);
+}
 const krowHtml = o => `<div class="krow" data-key="${esc(o.key || '')}">
   ${o.num ? `<span class="knum">${esc(o.num)}</span>` : ''}
   <div class="kbody">${o.tag ? `<span class="ktag">${esc(o.tag)}</span>` : ''}<div class="ktitle">${o.href ? `<a href="${esc(o.href)}" target="_blank" rel="noopener">${esc(o.title)}</a>` : esc(o.title)}</div>${o.meta ? `<div class="kmeta">${esc(o.meta)}</div>` : ''}</div>
@@ -446,7 +456,7 @@ const topRows = ranked.map((it, i) => krowHtml({
   meta: trim(it.detail, 120),
   quota: quotaLabel(it).big,
   btns: linkBtns(it),
-  key: it.title,
+  key: stableKey(it.deal, it.title),
 }));
 
 // 2) 抖音羊毛：DY.items
@@ -457,7 +467,7 @@ const dyRows = dyItems.map(it => krowHtml({
   href: it.searchUrl,
   meta: `@${it.author || ''} · ${it.postedAgo || ''} · 👍${it.likes || 0}`,
   btns: it.searchUrl ? `<a class="kbtn" href="${esc(it.searchUrl)}" target="_blank" rel="noopener">去抖音看</a>` : '',
-  key: it.title,
+  key: stableKey(it.searchUrl, it.title),
 }));
 
 // 3) / 4) 大厂 · 小厂：freeAll 拆分，行里带可跑模型
@@ -470,7 +480,7 @@ const freeRows = arr => arr.map(it => {
     meta: models ? `可跑：${models}` : '',
     quota: it.value || '',
     btns: deal ? `<a class="kbtn" href="${esc(deal)}" target="_blank" rel="noopener">去领取</a>` : '',
-    key: it.name || it.title || '',
+    key: stableKey(deal, it.name || it.title),
   });
 });
 
@@ -480,8 +490,8 @@ const exRows = exItems.map(it => krowHtml({
   href: it.link,
   meta: [it.note || '', it.needKey ? '要注册' : '免注册'].filter(Boolean).join(' · '),
   quota: it.quota || '',
-  btns: it.link ? `<a class="kbtn" href="${esc(it.link)}" target="_blank" rel="noopener">去官网</a>` : '',
-  key: it.name || '',
+    btns: it.link ? `<a class="kbtn" href="${esc(it.link)}" target="_blank" rel="noopener">去官网</a>` : '',
+    key: stableKey(it.link, it.name),
 }));
 
 // 6) AIHOT：filterList 之后的结果
@@ -491,7 +501,7 @@ const aihotRows = aihotItems.map(it => krowHtml({
   href: it.url,
   meta: it.source || '',
   btns: it.url ? `<a class="kbtn" href="${esc(it.url)}" target="_blank" rel="noopener">去领取</a>` : '',
-  key: it.title,
+  key: stableKey(it.url, it.title),
 }));
 
 // 空榜整块不输出（tab + panel 都不出），总数按实际非空榜算
