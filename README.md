@@ -10,16 +10,16 @@
 
 ## 最新一期 · [2026-12-07](daily/2026-12-07.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-07 10:55 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-07 17:28 (UTC+8)
 
-**一句话**：免费额度**进出持平**：0 条新增，0 条结束。
+**一句话**：免费额度**净流出 -2**：4 条新增，6 条结束。
 
 ## 🥚 今日 TOP5
 
 | # | 项目 | 一句话 | 状态 | 链接 |
 |---|---|---|---|---|
 | 01 | 七牛云 Conatus Free：每日 1 亿 Token 免费模型（10-24 至 12-31） | 七牛云 Conatus Free：10-24 至 12-31 每日 1 亿… | 在售 | [站内](https://saibodan.com/deals/qiniu-conatus-free) |
-| 02 | 智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens | 每日3亿tokens | 在售 | [站内](https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens) |
+| 02 | 智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens | 12-04 周末加场 100M GLM-5.4（使用至 12-07 01:00… | 调整 | [站内](https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens) |
 | 03 | 智谱 AutoClaw 新用户注册领 2 亿 Tokens | 新用户注册领 2 亿 Tokens；升级 2.2.0 及以上并登录领 5000… | 在售 | [站内](https://saibodan.com/deals/zhipu-autoclaw) |
 | 04 | 移动云 MoMA 未领过的新老用户 2500 万 Tokens 免费试用（确认后 30 天） | 2500万tokens免费 | 在售 | [站内](https://saibodan.com/deals/yidong-moma-25m-free-tokens) |
 | 05 | 超算互联网 SCNet：新用户免费 1000 万 Tokens 及首单模型包 | 新客免费1000万Token；部分指定模型包 | 在售 | [站内](https://saibodan.com/deals/scnet-maas-new-user-token-offer) |

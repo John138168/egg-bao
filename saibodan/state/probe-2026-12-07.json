@@ -1,0 +1,6 @@
+[
+{"model":"zcode/GLM-5.3-Flash","http":"000","secs":"0.000141","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"},
+{"model":"zcode/GLM-5.4","http":"000","secs":"0.000071","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"},
+{"model":"xfyun-maas/spark-x2.6","http":"000","secs":"0.000089","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"},
+{"model":"sensenova/sensenova-6.8-flash-lite","http":"000","secs":"0.000081","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"},
+{"model":"tokenrhythm/xing4.1-preview","http":"000","secs":"0.000077","snippet":"curl: (7) Failed to connect to 127.0.0.1 port 3425 after 0 ms: Could not connect to server"}]
