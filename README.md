@@ -8,9 +8,9 @@
 
 一个模型一条、每一条都带官方链接，不给「听说」这种货。
 
-## 最新一期 · [2026-12-06](daily/2026-12-06.md)
+## 最新一期 · [2026-12-07](daily/2026-12-07.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-06 23:20 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-07 09:57 (UTC+8)
 
 **一句话**：免费额度**进出持平**：0 条新增，0 条结束。
 
@@ -18,17 +18,18 @@
 
 | # | 项目 | 一句话 | 状态 | 链接 |
 |---|---|---|---|---|
-| 01 | 智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens | 每日3亿tokens | 在售 | [站内](https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens) |
-| 02 | 七牛云 Conatus Free：每日 1 亿 Token 免费模型 | 每日 1 亿 Token，实名即用 | 在售 | [站内](https://saibodan.com/deals/qiniu-conatus-free) |
-| 03 | 智谱 AutoClaw 新用户注册领 2 亿 Tokens | 新用户注册领 2 亿 Tokens；另有每周登录领 1 亿 Tokens 与… | 在售 | [站内](https://saibodan.com/deals/zhipu-autoclaw) |
-| 04 | 移动云 MoMA 新用户 2,500 万 Tokens 试用 | 2,500 万 tokens，领取后 30 天内有效，活动期至 12-31 | 在售 | [站内](https://saibodan.com/deals/yidong-moma-25m-free-tokens) |
-| 05 | 腾讯混元生文首次开通免费 100 万 tokens（1 年有效） | 混元生文首次开通送 100 万 tokens（1 年有效）；与… | 在售 | [站内](https://saibodan.com/deals/tencent-hunyuan-free-tokens) |
+| 01 | 七牛云 Conatus Free：每日 1 亿 Token 免费模型（10-24 至 12-31） | 七牛云 Conatus Free：10-24 至 12-31 每日 1 亿… | 在售 | [站内](https://saibodan.com/deals/qiniu-conatus-free) |
+| 02 | 智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens | 每日3亿tokens | 在售 | [站内](https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens) |
+| 03 | 智谱 AutoClaw 新用户注册领 2 亿 Tokens | 新用户注册领 2 亿 Tokens；升级 2.2.0 及以上并登录领 5000… | 在售 | [站内](https://saibodan.com/deals/zhipu-autoclaw) |
+| 04 | 移动云 MoMA 未领过的新老用户 2500 万 Tokens 免费试用（确认后 30 天） | 2500万tokens免费 | 在售 | [站内](https://saibodan.com/deals/yidong-moma-25m-free-tokens) |
+| 05 | 超算互联网 SCNet：新用户免费 1000 万 Tokens 及首单模型包 | 新客免费1000万Token；部分指定模型包 | 在售 | [站内](https://saibodan.com/deals/scnet-maas-new-user-token-offer) |
 
 > 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，按大厂 / 中小厂分开：
 
 
 ## 往期
 
+- [2026-12-07](daily/2026-12-07.md)
 - [2026-12-06](daily/2026-12-06.md)
 - [2026-12-05](daily/2026-12-05.md)
 - [2026-12-04](daily/2026-12-04.md)

@@ -2200,5 +2200,221 @@
     "deal": "https://saibodan.com/deals/google-student-ai-pro",
     "url": "https://saibodan.com/deals/google-student-ai-pro",
     "official": "https://one.google.com/ai-student"
+  },
+  {
+    "title": "移动云 MoMA 未领过的新老用户 2500 万 Tokens 免费试用（确认后 30 天）",
+    "deal": "https://saibodan.com/deals/yidong-moma-25m-free-tokens",
+    "url": "https://saibodan.com/deals/yidong-moma-25m-free-tokens",
+    "official": "https://ecloud.10086.cn/op-help-center/doc/article/92837"
+  },
+  {
+    "title": "腾讯 WorkBuddy Code（CodeBuddy）体验版：每月 500 积分免费",
+    "deal": "https://saibodan.com/deals/codebuddy-free-tier",
+    "url": "https://saibodan.com/deals/codebuddy-free-tier",
+    "official": "http://www.codebuddy.cn/docs/ide/Account/pricing"
+  },
+  {
+    "title": "ChatGPT Plus ¥15.5 起",
+    "deal": "https://docs.saibodan.com/gpt/",
+    "url": "https://docs.saibodan.com/gpt/",
+    "official": ""
+  },
+  {
+    "title": "日区 Gemini 学生价 ¥50 起",
+    "deal": "https://docs.saibodan.com/gemini-student/",
+    "url": "https://docs.saibodan.com/gemini-student/",
+    "official": ""
+  },
+  {
+    "title": "Meta Muse ¥3.8 起",
+    "deal": "https://docs.saibodan.com/muse/",
+    "url": "https://docs.saibodan.com/muse/",
+    "official": ""
+  },
+  {
+    "title": "Notion 会员 ¥11.25",
+    "deal": "https://docs.saibodan.com/notion/",
+    "url": "https://docs.saibodan.com/notion/",
+    "official": ""
+  },
+  {
+    "title": "Grok Plus ¥39.88 起",
+    "deal": "https://docs.saibodan.com/grok/",
+    "url": "https://docs.saibodan.com/grok/",
+    "official": ""
+  },
+  {
+    "title": "OpenCode Go 低价订阅",
+    "deal": "https://saibodan.com/deals/opencode-go",
+    "url": "https://saibodan.com/deals/opencode-go",
+    "official": "https://opencode.ai/go"
+  },
+  {
+    "title": "阿里云开发者专属 Token Plan（ 优惠价）",
+    "deal": "https://saibodan.com/deals/aliyun-token-plan",
+    "url": "https://saibodan.com/deals/aliyun-token-plan",
+    "official": "https://www.aliyun.com/benefit"
+  },
+  {
+    "title": "火山引擎方舟 Coding Plan 低价",
+    "deal": "https://saibodan.com/deals/ark-coding-plan",
+    "url": "https://saibodan.com/deals/ark-coding-plan",
+    "official": "https://www.volcengine.com/activity/codingplan"
+  },
+  {
+    "title": "fal FLUX 3 Max 40% off 视频单价（至 12-07）",
+    "deal": "https://saibodan.com/deals/fal-flux-3-max-free-weekend",
+    "url": "https://saibodan.com/deals/fal-flux-3-max-free-weekend",
+    "official": "https://fal.ai/flux-3-max"
+  },
+  {
+    "title": "LibTV：SD2.5 Flash 每秒最低 5 分钱与年卡优惠",
+    "deal": "https://saibodan.com/deals/libtv-double11-zero-credit",
+    "url": "https://saibodan.com/deals/libtv-double11-zero-credit",
+    "official": "https://libtv.cgref.cn/aibot"
+  },
+  {
+    "title": "阿里云云工开物 高校学生专属优惠券",
+    "deal": "https://saibodan.com/deals/aliyun-university-student-coupon",
+    "url": "https://saibodan.com/deals/aliyun-university-student-coupon",
+    "official": "https://university.aliyun.com/"
+  },
+  {
+    "title": "智谱 Flash 系列免费模型与 Batch 优惠",
+    "deal": "https://saibodan.com/deals/zhipu-free-models",
+    "url": "https://saibodan.com/deals/zhipu-free-models",
+    "official": "https://bigmodel.cn/console/modelcenter/square"
+  },
+  {
+    "title": "Playground AI 免费档：Playground v3 每 3 小时 5 张图，另有每月 6 积分",
+    "deal": "https://saibodan.com/deals/playgroundai-free-plan",
+    "url": "https://saibodan.com/deals/playgroundai-free-plan",
+    "official": "https://playgroundai.com/pricing"
+  },
+  {
+    "title": "超算互联网 SCNet：新用户免费 1000 万 Tokens 及首单模型包",
+    "deal": "https://saibodan.com/deals/scnet-maas-new-user-token-offer",
+    "url": "https://saibodan.com/deals/scnet-maas-new-user-token-offer",
+    "official": "https://www.scnet.cn/home/subject/maas/index.html"
+  },
+  {
+    "title": "七牛云 Conatus Free：每日 1 亿 Token 免费模型（10-24 至 12-31）",
+    "deal": "https://saibodan.com/deals/qiniu-conatus-free",
+    "url": "https://saibodan.com/deals/qiniu-conatus-free",
+    "official": ""
+  },
+  {
+    "title": "摩尔线程 AI Coding Plan 30 天免费体验（每日限量 100 名）",
+    "deal": "https://saibodan.com/deals/mthreads-coding-plan-free-trial",
+    "url": "https://saibodan.com/deals/mthreads-coding-plan-free-trial",
+    "official": "https://code.mthreads.com/"
+  },
+  {
+    "title": "Recursive Flint 1.1（原 Flint 40B）：OpenRouter 免费开放",
+    "deal": "https://saibodan.com/deals/flint-40b-free-openrouter-opencode",
+    "url": "https://saibodan.com/deals/flint-40b-free-openrouter-opencode",
+    "official": "https://openrouter.ai/recursive/flint-v1.1:free"
+  },
+  {
+    "title": "Vercel AI Gateway：免费开放模型合集",
+    "deal": "https://saibodan.com/deals/vercel-ai-gateway",
+    "url": "https://saibodan.com/deals/vercel-ai-gateway",
+    "official": "https://vercel.com/changelog/reflection-ai-beam-now-available-on-ai-gateway-for-free"
+  },
+  {
+    "title": "OpenCode Console 按量付费与免费开放模型",
+    "deal": "https://saibodan.com/deals/opencode-zen",
+    "url": "https://saibodan.com/deals/opencode-zen",
+    "official": "https://opencode.ai/zen"
+  },
+  {
+    "title": "Aion Labs 免费档：每日赠送 credits（激活需验卡、不扣费）",
+    "deal": "https://saibodan.com/deals/aion-labs-free-tier-daily-credits",
+    "url": "https://saibodan.com/deals/aion-labs-free-tier-daily-credits",
+    "official": "https://www.aionlabs.ai/pricing"
+  },
+  {
+    "title": "PolyAI Platform 起步赠 $20 免费额度",
+    "deal": "https://saibodan.com/deals/polyai-new-account-100-api-credit",
+    "url": "https://saibodan.com/deals/polyai-new-account-100-api-credit",
+    "official": "https://poly.ai/pricing"
+  },
+  {
+    "title": "蚂蚁百灵 新用户 Token 消费券＋抵扣券",
+    "deal": "https://saibodan.com/deals/antling-token-coupon",
+    "url": "https://saibodan.com/deals/antling-token-coupon",
+    "official": "https://chat.ant-ling.com/chat"
+  },
+  {
+    "title": "商汤小浣熊 免费版每日 300 积分（ 永久）",
+    "deal": "https://saibodan.com/deals/sensetime-xiaohuanxiong-free-plan",
+    "url": "https://saibodan.com/deals/sensetime-xiaohuanxiong-free-plan",
+    "official": "https://xiaohuanxiong.com/pricing"
+  },
+  {
+    "title": "Grok Build 免费档",
+    "deal": "https://saibodan.com/deals/cursor-hobby-free",
+    "url": "https://saibodan.com/deals/cursor-hobby-free",
+    "official": "https://grok.com/pricing"
+  },
+  {
+    "title": "Ideogram for Adobe Illustrator 插件免费安装（图片转 SVG 按工作区积分消耗）",
+    "deal": "https://saibodan.com/deals/ideogram-illustrator-plugin-free",
+    "url": "https://saibodan.com/deals/ideogram-illustrator-plugin-free",
+    "official": "https://exchange.adobe.com/apps/cc/206258"
+  },
+  {
+    "title": "青椒云 新用户福利包，享免费试用、首充 优惠价",
+    "deal": "https://saibodan.com/deals/qingjiao-new-user-60-credit",
+    "url": "https://saibodan.com/deals/qingjiao-new-user-60-credit",
+    "official": "https://www.qingjiaocloud.com/pricing"
+  },
+  {
+    "title": "WorkBuddy 双倍 Credits",
+    "deal": "https://saibodan.com/deals/tencent-workbuddy-double-credits",
+    "url": "https://saibodan.com/deals/tencent-workbuddy-double-credits",
+    "official": "https://cloud.tencent.com/product/workbuddy"
+  },
+  {
+    "title": "可灵 AI 黄金会员新客 优惠价试用：7 天 ¥5.99，试用后首期 ¥46",
+    "deal": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
+    "url": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
+    "official": "https://app.klingai.com/cn/membership/membership-plan"
+  },
+  {
+    "title": "z.ai（智谱国际）邀请好友得 Credits 与受邀首订优惠价",
+    "deal": "https://saibodan.com/deals/zai-invite-credits",
+    "url": "https://saibodan.com/deals/zai-invite-credits",
+    "official": "https://z.ai/subscribe?invitedialog=true"
+  },
+  {
+    "title": "ElevenLabs Creator 首期 优惠价（$11/月）",
+    "deal": "https://saibodan.com/deals/elevenlabs",
+    "url": "https://saibodan.com/deals/elevenlabs",
+    "official": "https://elevenlabs.io/sign-up"
+  },
+  {
+    "title": "OpenAI 部分模型促销价",
+    "deal": "https://saibodan.com/deals/openai-promo-price",
+    "url": "https://saibodan.com/deals/openai-promo-price",
+    "official": "https://platform.openai.com/"
+  },
+  {
+    "title": "Google 学生 12 个月 AI Pro / AI Plus 优惠（按地区开放）",
+    "deal": "https://saibodan.com/deals/google-student-ai-pro",
+    "url": "https://saibodan.com/deals/google-student-ai-pro",
+    "official": "https://one.google.com/ai-student"
+  },
+  {
+    "title": "Zed 学生计划免费 12 个月，每月 $10 GPT Luna 托管额度",
+    "deal": "https://saibodan.com/deals/zed-student-plan",
+    "url": "https://saibodan.com/deals/zed-student-plan",
+    "official": "https://zed.dev/education"
+  },
+  {
+    "title": "可灵 AI 黄金会员新客 优惠价试用：7 天，试用后首期",
+    "deal": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
+    "url": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
+    "official": "https://app.klingai.com/cn/membership/membership-plan"
   }
 ]
