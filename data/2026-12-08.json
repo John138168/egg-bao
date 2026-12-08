@@ -3,9 +3,9 @@
   "generatedAt": "2026-12-08T14:17:17.267Z",
   "counts": {
     "new": 0,
-    "changed": 0,
-    "ended": 0,
-    "net": 0
+    "changed": 3,
+    "ended": 1,
+    "net": -1
   },
   "top5": [
     {
@@ -49,5 +49,42 @@
       "score": 63
     }
   ],
-  "all": []
+  "all": [
+    {
+      "title": "火山引擎方舟 Coding Plan 限时低价",
+      "detail": "glm-5.4 的 8 折限时活动结束日由 2026-12-07 23:59:59 延长至 2027-01-31 23:59:59（官方原文…",
+      "deal": "https://saibodan.com/deals/ark-coding-plan",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "OpenRouter 免费模型与免费档限速",
+      "detail": ":free 免费模型 12 → 11，目录 472 → 471 条，零价条目 16 → 15；baidu/ernie-5.5-flash-p…",
+      "deal": "https://saibodan.com/deals/openrouter-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "OpenRouter 免费开放 Tinsel Alpha 隐身模型（1M 上下文，:free 端点）",
+      "detail": "页面新增明确下线日：Retiring December 8, 2026，此后停止处理请求（原台账写「官方未写截止日」）",
+      "deal": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 41
+    },
+    {
+      "title": "OpenRouter：混元 Hy4 Flash 上线限时五折（至 11-30）",
+      "detail": "混元 Hy4 Flash 在 OpenRouter 限时五折至 11-30：输入 $0.035、输出 $0.14（每百万 tokens）",
+      "deal": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -999
+    }
+  ]
 }
