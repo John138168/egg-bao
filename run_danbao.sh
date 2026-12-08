@@ -30,20 +30,25 @@ if [ -n "$(git status --porcelain)" ]; then
   export GIT_TERMINAL_PROMPT=0
   # schannel 经代理常握手失败 -> 固定 openssl 后端；代理 7897 时好时坏 -> 多轮重试；先 pull -X ours 兼容 09:00 Actions 远端提交
   pushed=""
-  for attempt in 1 2 3 4 5 6; do
-    # 通道顺序：直连(实测稳定) -> 7897 -> 7890，通了就停
-    for P in DIRECT 7897 7890; do
+  # 通道：直连 -> 7897。加固：openssl 后端 + HTTP/1.1 + 低速容忍；10 轮 x 两通道，每轮隔 15s，最长约 5-6 分钟。
+  for attempt in 1 2 3 4 5 6 7 8 9 10; do
+    for P in DIRECT 7897; do
       if [ "$P" = "DIRECT" ]; then
-        GX="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy="
+        GX="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy= -c http.version=HTTP/1.1 -c http.lowSpeedLimit=1 -c http.lowSpeedTime=60"
       else
-        GX="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy=http://127.0.0.1:$P"
+        GX="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy=http://127.0.0.1:$P -c http.version=HTTP/1.1 -c http.lowSpeedLimit=1 -c http.lowSpeedTime=60"
       fi
       git $GX pull -q --no-rebase -X ours origin master >> "$LOG" 2>&1
       if git $GX push -q origin master >> "$LOG" 2>&1; then echo "推送成功(${P},第${attempt}轮)" >> "$LOG"; pushed=1; break 2; fi
     done
-    sleep 6
+    sleep 15
   done
-  [ -z "$pushed" ] && echo "推送失败(重试用尽,待明日09:00 Actions兜底)" >> "$LOG"
+  if [ -z "$pushed" ]; then
+    echo "推送失败(重试用尽)—写入 push_pending 标记，等看门狗补推" >> "$LOG"
+    date +%s > "saibodan/state/push_pending"
+  else
+    rm -f "saibodan/state/push_pending" 2>/dev/null
+  fi
   unset GIT_TERMINAL_PROMPT
 else
   echo "无变化，跳过提交" >> "$LOG"

@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-08T20:47:16.315Z",
+  "keyed": [
+    {
+      "id": "zhipu",
+      "name": "智谱 BigModel",
+      "status": "no-key",
+      "signup": "https://open.bigmodel.cn/"
+    },
+    {
+      "id": "siliconflow",
+      "name": "硅基流动",
+      "status": "no-key",
+      "signup": "https://cloud.siliconflow.cn/"
+    },
+    {
+      "id": "dashscope",
+      "name": "阿里百炼",
+      "status": "no-key",
+      "signup": "https://bailian.console.aliyun.com/"
+    },
+    {
+      "id": "volcengine",
+      "name": "火山方舟",
+      "status": "no-key",
+      "signup": "https://console.volcengine.com/ark"
+    },
+    {
+      "id": "qianfan",
+      "name": "百度千帆",
+      "status": "no-key",
+      "signup": "https://console.bce.baidu.com/qianfan/"
+    },
+    {
+      "id": "xfyun",
+      "name": "讯飞星辰",
+      "status": "no-key",
+      "signup": "https://console.xfyun.cn/"
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "status": "no-key",
+      "signup": "https://console.groq.com/keys"
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras",
+      "status": "no-key",
+      "signup": "https://cloud.cerebras.ai/"
+    },
+    {
+      "id": "google",
+      "name": "Google AI Studio",
+      "status": "no-key",
+      "signup": "https://aistudio.google.com/apikey"
+    },
+    {
+      "id": "together",
+      "name": "Together",
+      "status": "no-key",
+      "signup": "https://api.together.xyz/settings/api-keys"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Workers AI",
+      "status": "no-key",
+      "signup": "https://dash.cloudflare.com/profile/api-tokens"
+    }
+  ]
+}
