@@ -3,7 +3,7 @@
   "episode": "https://saibodan.com/episodes/deals-2026-12-08",
   "counts": {
     "freeApis": 97,
-    "rankRows": 269
+    "rankRows": 271
   },
   "changes": {
     "new": [],
@@ -185,7 +185,7 @@
     {
       "href": "https://saibodan.com/deals/phanthy-work",
       "name": "PhanthyWork 注册送 3,000 积分",
-      "value": "范式智能万神殿的桌面 AI 工作台，体验版，手机号注册并登录桌面端通过设备奖励核验送 3,000 积分（官方 1,000 积分 = 1 美元模型额度），每天签到再得 300…",
+      "value": "范式智能万神殿的桌面 AI 工作台，免费套餐每 30 天发 3,000 积分（官方 1,000 积分 = 1 美元模型额度），邀请双方各得 3,000，每日签到 300，需大陆手机号与桌面端设备核验…",
       "change": "flat",
       "changeMark": "→",
       "tag": "免费",
@@ -203,7 +203,7 @@
     {
       "href": "https://docs.saibodan.com/gemini-student/",
       "name": "日区 Gemini 学生价 ¥50 起",
-      "value": "古法手搓认证 63 元/人（QQ 群 1138949478），人工通过率 90% 以上；协议认证 9.5 元，3 个月体验；学生认证渠道三 50 元/次慢速通道",
+      "value": "古法手搓认证 63 元/人（进交流群 374054786 看公告找对接群），人工通过率 90% 以上；协议认证 9.5 元，3 个月体验；学生认证渠道三 50 元/次慢速通道",
       "change": "flat",
       "changeMark": "→",
       "tag": "订阅参考",
@@ -293,7 +293,7 @@
     {
       "href": "https://saibodan.com/deals/opencode-go",
       "name": "OpenCode Go 低价订阅",
-      "value": "OpenCode Go：$10/月含 32 款模型配额…",
+      "value": "OpenCode Go：$10/月含 30 款模型配额…",
       "change": "flat",
       "changeMark": "→",
       "tag": "需付费",
@@ -329,7 +329,7 @@
     {
       "href": "https://saibodan.com/deals/ark-coding-plan",
       "name": "火山引擎方舟 Coding Plan 低价",
-      "value": "Coding Plan 优惠：DeepSeek V4.1 Flash 11-25 起升级为 优惠价口径至 2027-01-31，新模型 glm-5.4 优惠价至 12-07…",
+      "value": "Coding Plan 优惠：DeepSeek V4.1 Flash 11-25 起升级为 优惠价口径至 2027-01-31，glm-5.4 优惠价延期至 2027-01-31…",
       "change": "flat",
       "changeMark": "→",
       "tag": "需付费",
@@ -348,26 +348,26 @@
       "href": "https://saibodan.com/deals/conductor-muse-ember-free",
       "name": "Conductor 内 Meta Muse Ember 模型免费使用（本地工作区，无需 Meta 订阅）",
       "value": "Muse Ember 免费用",
-      "change": "new",
-      "changeMark": "新",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "需付费",
       "deal": "https://saibodan.com/deals/conductor-muse-ember-free"
     },
     {
       "href": "https://saibodan.com/deals/fal-flux-3-max-free-weekend",
-      "name": "fal FLUX 3 Max 40% off 视频单价（至 12-07）",
-      "value": "FLUX 3 Max 720p 视频生成 $0.102/秒（原价 $0.17/秒，40% off），该费率至 2026-12-07 结束",
-      "change": "down",
-      "changeMark": "↓1",
+      "name": "fal Seedance 2.5：订阅后最多 250 条免费视频",
+      "value": "订阅后最多赠 250 条免费 Seedance 2.5 视频（原新账号 2+3 条免费口径已不在页面）",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "API优惠",
       "deal": "https://saibodan.com/deals/fal-flux-3-max-free-weekend"
     },
     {
       "href": "https://saibodan.com/deals/libtv-double11-zero-credit",
       "name": "LibTV：SD2.5 Flash 每秒最低 5 分钱与年卡优惠",
-      "value": "SD2.5 Flash 每秒最低5分钱",
-      "change": "down",
-      "changeMark": "↓1",
+      "value": "SD2.5 Flash 单秒最低",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "API优惠",
       "deal": "https://saibodan.com/deals/libtv-double11-zero-credit"
     },
@@ -662,7 +662,7 @@
     {
       "href": "https://saibodan.com/deals/openrouter-free",
       "name": "OpenRouter 免费模型与免费档限速",
-      "value": "当天 12 个 :free 免费模型（零价共 16 个，新增 stealth/tinsel-alpha），免费档 20 次/分、50 次/天，充值满 10 credits 升至 1,000 次/天",
+      "value": "当天 11 个 :free 免费模型（零价共 15 个，ernie-5.5-flash-preview:free 已下架），免费档 20 次/分、50 次/天…",
       "change": "flat",
       "changeMark": "→",
       "tag": "免费·主流",
@@ -672,8 +672,8 @@
       "href": "https://saibodan.com/deals/cohere-trial-key",
       "name": "Cohere 免费 evaluation/trial API key",
       "value": "免费 key，1000 次/月",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/cohere-trial-key"
     },
@@ -681,8 +681,8 @@
       "href": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
       "name": "OpenRouter：HeyGen Voice Turbo 免费开放",
       "value": "TTS 仍免费，未标截止",
-      "change": "down",
-      "changeMark": "↓1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free"
     },
@@ -707,7 +707,7 @@
     {
       "href": "https://saibodan.com/deals/perplexity-decider-v13-openrouter-free",
       "name": "Perplexity Decider v1.3 / Flash v1.3 在 OpenRouter 免费（官方未写截止日）",
-      "value": "Decider v1.3 与 Decider Flash v1.3 以 :free 端点免费调用，免费端点限速；官方帖原写「免费一周」，模型页 11-20 仍标 Free、未写截止日",
+      "value": "以 :free 端点免费调用，官方未写截止日（原帖写一周，11-20 仍免费）",
       "change": "flat",
       "changeMark": "→",
       "tag": "免费·主流",
@@ -806,7 +806,7 @@
     {
       "href": "https://saibodan.com/deals/tencent-tokenhub-free-tokens",
       "name": "TokenHub 新用户免费 100 万 tokens",
-      "value": "TokenHub 新用户 100 万 tokens；与混元生文首次开通额度是两份，不叠加",
+      "value": "新用户 100 万 tokens",
       "change": "flat",
       "changeMark": "→",
       "tag": "免费·主流",
@@ -831,20 +831,11 @@
       "deal": "https://saibodan.com/deals/mthreads-coding-plan-free-trial"
     },
     {
-      "href": "https://saibodan.com/deals/fireworks-muse-glimmer-sft-free",
-      "name": "Fireworks：Muse Glimmer 30B 的 SFT / DPO / RL 训练免费至 12-07",
-      "value": "Fireworks 免费练 Muse Glimmer 30B 的 SFT / DPO / RL 至 12-07，无需信用卡，推理另计费",
-      "change": "mod",
-      "changeMark": "变动",
-      "tag": "免费·主流",
-      "deal": "https://saibodan.com/deals/fireworks-muse-glimmer-sft-free"
-    },
-    {
       "href": "https://saibodan.com/deals/shlab-inkstone-token-plan",
       "name": "书生·端砚 墨点计划（Token Plan）测试期每月免费 Token",
       "value": "11 款模型按墨点标价",
-      "change": "down",
-      "changeMark": "↓1",
+      "change": "up",
+      "changeMark": "↑1",
       "tag": "额度·主流",
       "deal": "https://saibodan.com/deals/shlab-inkstone-token-plan"
     },
@@ -852,8 +843,8 @@
       "href": "https://saibodan.com/deals/amd-radeon-token-factory-free-models",
       "name": "AMD Token Factory 共享模型 API 免费（不消耗 credits）",
       "value": "AMD Radeon Cloud 共享模型 API 免费，不扣 credits",
-      "change": "down",
-      "changeMark": "↓1",
+      "change": "up",
+      "changeMark": "↑1",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/amd-radeon-token-factory-free-models"
     },
@@ -861,8 +852,8 @@
       "href": "https://saibodan.com/deals/aws-sagemaker-social-signin",
       "name": "AWS SageMaker Studio 社交登录免注册送免费额度",
       "value": "AWS：用 Google/GitHub/Apple 登录即可免注册开 SageMaker Studio，含 Free Tier 免费额度",
-      "change": "down",
-      "changeMark": "↓1",
+      "change": "up",
+      "changeMark": "↑1",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/aws-sagemaker-social-signin"
     },
@@ -870,8 +861,8 @@
       "href": "https://saibodan.com/deals/flint-40b-free-openrouter-opencode",
       "name": "Recursive Flint 1.1（原 Flint 40B）：OpenRouter 免费开放",
       "value": "Flint 1.1 在 OpenRouter（recursive/flint-v1.1:free）免费，262K 上下文；原 v1.0 自 12-02 起无 provider 提供",
-      "change": "down",
-      "changeMark": "↓1",
+      "change": "up",
+      "changeMark": "↑1",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/flint-40b-free-openrouter-opencode"
     },
@@ -879,22 +870,31 @@
       "href": "https://saibodan.com/deals/databricks-free-edition",
       "name": "Databricks Free Edition 永久免费版",
       "value": "Databricks Free Edition：完整数据+AI 平台永久免费（限个人学习、非商用）",
-      "change": "down",
-      "changeMark": "↓1",
+      "change": "up",
+      "changeMark": "↑1",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/databricks-free-edition"
+    },
+    {
+      "href": "https://saibodan.com/deals/xfyun-spark-x26-4b-free",
+      "name": "星火 X2.6-4B 端侧模型免费开放",
+      "value": "星火 X2.6-4B 端侧模型：免费开放，可本地跑",
+      "change": "up",
+      "changeMark": "↑1",
+      "tag": "免费·主流",
+      "deal": "https://saibodan.com/deals/xfyun-spark-x26-4b-free"
     }
   ],
   "homeQuick": [
     "今日更新",
-    "12月7日",
+    "12月8日",
     "状态变动：新增",
-    "5",
+    "1",
     "· 更新",
-    "18",
+    "13",
     "· 结束",
-    "14",
+    "3",
     "往期归档 →",
-    "每天 60 积分（限时 120）"
+    "HappyWan 12… · 需绑卡"
   ]
 }

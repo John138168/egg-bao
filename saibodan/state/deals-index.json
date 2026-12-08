@@ -2482,5 +2482,41 @@
     "deal": "https://saibodan.com/deals/openrouter-liquid-lfm3-1-7b-free",
     "url": "https://saibodan.com/deals/openrouter-liquid-lfm3-1-7b-free",
     "official": "https://openrouter.ai/liquid/lfm-3-1.7b:free"
+  },
+  {
+    "title": "限时活动：SD2.5 Flash 每秒最低 5 分钱与年卡优惠",
+    "deal": "https://saibodan.com/deals/libtv-double11-zero-credit",
+    "url": "https://saibodan.com/deals/libtv-double11-zero-credit",
+    "official": "https://libtv.cgref.cn/aibot"
+  },
+  {
+    "title": "K-EXAONE API 免费开放（托管 API，申请 Key 即用）",
+    "deal": "https://saibodan.com/deals/lg-k-exaone-2-5-free-api",
+    "url": "https://saibodan.com/deals/lg-k-exaone-2-5-free-api",
+    "official": "https://docs.exaone.ai"
+  },
+  {
+    "title": "免费开放 Tinsel Alpha 隐身模型（1M 上下文，:free 端点）",
+    "deal": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
+    "url": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
+    "official": "https://openrouter.ai/stealth/tinsel-alpha"
+  },
+  {
+    "title": "fal Seedance 2.5：订阅后最多 250 条免费视频",
+    "deal": "https://saibodan.com/deals/fal-flux-3-max-free-weekend",
+    "url": "https://saibodan.com/deals/fal-flux-3-max-free-weekend",
+    "official": ""
+  },
+  {
+    "title": "LG AI Research：K-EXAONE API 免费开放（托管 API，申请 Key 即用）",
+    "deal": "https://saibodan.com/deals/lg-k-exaone-2-5-free-api",
+    "url": "https://saibodan.com/deals/lg-k-exaone-2-5-free-api",
+    "official": "https://docs.exaone.ai"
+  },
+  {
+    "title": "Pika 上线 HappyWan：12-20 前每天最多 10 次免费生成（45 秒 · 70 参考）",
+    "deal": "https://saibodan.com/deals/pika-happywan-daily-free-generations",
+    "url": "https://saibodan.com/deals/pika-happywan-daily-free-generations",
+    "official": ""
   }
 ]
