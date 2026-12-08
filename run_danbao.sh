@@ -8,6 +8,9 @@ D=$(date +%F)
 
 echo "===== $(date '+%F %T') 开始 $D =====" >> "$LOG"
 
+# 0) 断网自愈：Wi-Fi 没连/没网就先连上
+bash ensure_net.sh >/dev/null 2>&1 || true
+
 # 1) 只抓取 + 补官方入口（egg 出页面不需要 magpie 探活/战报，跳过易卡死的 [2/4][3/4]）
 ( cd saibodan && node scrape.js && node fill_official.js 6 >/dev/null 2>&1 ) >> "$LOG" 2>&1
 
@@ -44,7 +47,14 @@ if [ -n "$(git status --porcelain)" ]; then
     sleep 15
   done
   if [ -z "$pushed" ]; then
-    echo "推送失败(重试用尽)—写入 push_pending 标记，等看门狗补推" >> "$LOG"
+    # git 协议走不通时，改走 GitHub REST API（api.github.com 常仍可达）
+    echo "git 推送失败，改走 GitHub API 兜底…" >> "$LOG"
+    if node gh_api_push.js >> "$LOG" 2>&1; then
+      echo "API 推送成功" >> "$LOG"; pushed=1
+    fi
+  fi
+  if [ -z "$pushed" ]; then
+    echo "推送失败(含 API 兜底)—写入 push_pending 标记，等看门狗补推" >> "$LOG"
     date +%s > "saibodan/state/push_pending"
   else
     rm -f "saibodan/state/push_pending" 2>/dev/null

@@ -8,6 +8,9 @@ D=$(date +%F)
 STAMP=$(date '+%F %T')
 echo "[retry $STAMP] 检查 $D" >> "$LOG"
 
+# 0) 断网自愈：Wi-Fi 没连/没网就先连上
+bash ensure_net.sh >/dev/null 2>&1 || true
+
 # 1) 如果今天的页面还没生成本地文件，先完整跑一遍流水线
 if [ ! -f "docs/$D.html" ]; then
   echo "[retry $STAMP] 本地无 docs/$D.html，先跑 run_danbao.sh" >> "$LOG"
@@ -47,5 +50,13 @@ for attempt in 1 2 3; do
   done
   sleep 10
 done
+if [ -z "$pushed" ]; then
+  echo "[retry $STAMP] git 补推失败，试 API 兜底" >> "$LOG"
+  if node gh_api_push.js >> "$LOG" 2>&1; then
+    echo "[retry $STAMP] API 补推成功" >> "$LOG"
+    rm -f "saibodan/state/push_pending" 2>/dev/null
+    pushed=1
+  fi
+fi
 [ -z "$pushed" ] && echo "[retry $STAMP] 补推仍失败，留待下一轮" >> "$LOG"
 echo "[retry $STAMP] 结束 local=$(git rev-parse --short HEAD) remote=$(git rev-parse --short origin/master 2>/dev/null)" >> "$LOG"
