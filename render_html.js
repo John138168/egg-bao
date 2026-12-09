@@ -392,7 +392,7 @@ page.push(`<div class="stats">
 <div class="stat"><div class="k">净流入</div><div class="v ${net >= 0 ? 'up' : 'down'}">${net >= 0 ? '+' : ''}${net}</div></div>
 </div>`);
 
-page.push(`<div class=\"hiddenbar\" id=\"hiddenbar\"><span>已隐藏 <b class=\"cnt\">0</b> 项（卡片/板块），7 天内不再出现</span><button id=\"restoreall\">全部恢复</button></div>`);
+page.push(`<div class=\"hiddenbar\" id=\"hiddenbar\"><span>已隐藏 <b class=\"cnt\">0</b> 项（卡片/板块），已永久隐藏</span><button id=\"restoreall\">全部恢复</button></div>`);
 
 // 万花筒主容器：一个容器装 6 个榜（数据在下面统一装配，不再一屏堆多个横向轮播）
 
@@ -444,7 +444,7 @@ const krowHtml = o => `<div class="krow" data-key="${esc(o.key || '')}">
   ${o.num ? `<span class="knum">${esc(o.num)}</span>` : ''}
   <div class="kbody">${o.tag ? `<span class="ktag">${esc(o.tag)}</span>` : ''}<div class="ktitle">${o.href ? `<a href="${esc(o.href)}" target="_blank" rel="noopener">${esc(o.title)}</a>` : esc(o.title)}</div>${o.meta ? `<div class="kmeta">${esc(o.meta)}</div>` : ''}</div>
   <div class="kside">${o.quota ? `<span class="kquota">${esc(o.quota)}</span>` : ''}<span class="kgo">›</span></div>
-  <button class="krowhide" title="隐藏这条 7 天">隐藏</button>
+  <button class="krowhide" title="永久隐藏这条">隐藏</button>
 </div>`;
 
 // 1) 今日 TOP：ranked（序号 + 标题链 deal + detail + 金色额度 + 原有 linkBtns）
@@ -611,7 +611,7 @@ page.push(`<div class="foot">自动生成 · 数据源 <a href="https://saibodan
 const SCRIPT = `<script>
 // ---- A) 隐藏 7 天：仓库清单 SERVER_HIDDEN 优先，本地记录叠加，过期自动失效 ----
 (function(){
-  const KEY='eggbao:hidden:v1', TTL=7*24*3600*1000;
+  const KEY='eggbao:hidden:v1', TTL=3650*24*3600*1000; // 永久(10年)，不再7天过期
   const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
   const save=m=>{try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}};
   // 仓库清单优先，本地记录叠加；本地可临时恢复（写入过期时间戳覆盖）
