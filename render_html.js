@@ -433,7 +433,8 @@ const minorFree = freeAll.filter(it => !isMajor(it));
 // ===== 榜单外（海外）· 常驻免费额度 —— 用原始数组，不过 keepItem/filterList 闸门 =====
 let EXTRAS = null;
 try { EXTRAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'extras.json'), 'utf8')); } catch (e) {}
-const exItems = (EXTRAS && Array.isArray(EXTRAS.items) ? EXTRAS.items : []).filter(it => isFresh(it.link, it.name));
+// 海外榜是常驻清单（非新闻），不参与「只显示今天新增」过滤，整块常显
+const exItems = EXTRAS && Array.isArray(EXTRAS.items) ? EXTRAS.items : [];
 
 // ===== AIHOT 补充信源 =====
 let AIHOT = null;
