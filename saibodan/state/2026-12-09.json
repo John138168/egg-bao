@@ -3,12 +3,170 @@
   "episode": "https://saibodan.com/episodes/deals-2026-12-09",
   "counts": {
     "freeApis": 97,
-    "rankRows": 271
+    "rankRows": 268
   },
   "changes": {
     "new": [],
-    "changed": [],
-    "ended": []
+    "changed": [
+      {
+        "title": "火山引擎方舟 Coding Plan 限时低价",
+        "detail": "新增 minimax-m4 新模型限时活动：2026-12-08 00:00 至 2026-12-21 23:59:59，抵扣系数 1.6（…",
+        "deal": "https://saibodan.com/deals/ark-coding-plan",
+        "official": ""
+      },
+      {
+        "title": "星火 X2.6 新用户 10 亿 Tokens 体验额度",
+        "detail": "官方模型页补全条款：额度开通后 31 天内有效、每用户限领一次；限时 6 折截止 2026-12-31 10:00（台账原记领取截止日与额度…",
+        "deal": "https://saibodan.com/deals/xfyun-free-quota",
+        "official": "https://maas.xfyun.cn/modelSquare/base/2628905721051136"
+      },
+      {
+        "title": "OpenCode Console 按量付费与限时免费模型",
+        "detail": "免费名单：Tinsel Alpha Free（12-08 在列）→ 移除，新增 Muse Ember 1.1 Free（仅部分地区、自带每日…",
+        "deal": "https://saibodan.com/deals/opencode-go",
+        "official": ""
+      },
+      {
+        "title": "OpenRouter 免费模型与免费档限速",
+        "detail": "11 个 :free / 471 条 → 12 个 :free / 476 条；新增 meta/muse-ember-1.1:free（1,…",
+        "deal": "https://saibodan.com/deals/openrouter-free",
+        "official": ""
+      },
+      {
+        "title": "微信小程序成长计划 AI 资源包",
+        "detail": "台账「二期可抵扣文本模型六个」→ 官方文档明确 hy4-preview 于 2026-12-07 0 点下线并自动切 hy4，现可抵扣五个（…",
+        "deal": "https://saibodan.com/deals/cloudbase-miniapp-ai-plan",
+        "official": "https://tcb.cloud.tencent.com/"
+      },
+      {
+        "title": "Cohere 免费 evaluation/trial API key",
+        "detail": "Audio Transcriptions trial 限速由 5 req/min 更新为 20 req/min、1,000 req/月；新增…",
+        "deal": "https://saibodan.com/deals/cohere-trial-key",
+        "official": ""
+      },
+      {
+        "title": "Command Code GOAT 套餐（$10/月含 $100 额度）",
+        "detail": "免费模型由 5 个增至 7 个：新增 Crux Alpha（stealth preview 期间）与 Muse Ember 1.1（至 20…",
+        "deal": "https://saibodan.com/deals/commandcode-goat-plan",
+        "official": ""
+      },
+      {
+        "title": "LibTV 限时活动：SD2.5 Flash 每秒最低 5 分钱与年卡优惠",
+        "detail": "倒计时 02:10:14:19→01:10:57:00；conditions 删除今日页面已不存在的 12-07 旧价（月卡 0.25 元、…",
+        "deal": "https://saibodan.com/deals/libtv-double11-zero-credit",
+        "official": "https://libtv.cgref.cn/aibot"
+      },
+      {
+        "title": "Simular Box 免费云电脑给 AI 用",
+        "detail": "邀请好友权益由「每分享一位得 50 小时、最多 5 位」改为「邀请好友最高得 25,000 box credits」（官方 2026-12-…",
+        "deal": "https://saibodan.com/deals/simular-box",
+        "official": ""
+      },
+      {
+        "title": "Perplexity Decider v1.3 / Flash v1.3 在 OpenRouter 免费（官方未写截止日）",
+        "detail": "原「免费一周、约 11-19 结束」→ 模型页 2026-12-09 仍标 Price Free、未写截止日；把 expires 与展示文案…",
+        "deal": "https://saibodan.com/deals/perplexity-decider-v13-openrouter-free",
+        "official": ""
+      },
+      {
+        "title": "Otter.ai Basic 免费档：每月 300 分钟转写",
+        "detail": "Basic 档能力清单新增 AI meeting workflows 与 Otter MCP server（台账摘要原只列到 AI Chat…",
+        "deal": "https://saibodan.com/deals/otter-ai-free-basic",
+        "official": ""
+      },
+      {
+        "title": "Pika 上线 HappyWan：12-20 前每天最多 10 次免费生成（45 秒 · 70 参考）",
+        "detail": "档位口径由「Free 档 1 次、Starter/Creator 各 5 次」改为「Starter 1 次、Creator 5 次、Fanc…",
+        "deal": "https://saibodan.com/deals/pika-happywan-daily-free-generations",
+        "official": ""
+      }
+    ],
+    "ended": [
+      {
+        "title": "阶跃星辰 音频与音乐生成模型限时免费",
+        "detail": "StepAudio 3 系列（实时语音、语音合成、音频生成、音乐生成、语音识别）限时免费至 11-23，11-23 中午起正式计费",
+        "deal": "https://saibodan.com/deals/stepfun-free-models",
+        "official": "https://platform.stepfun.com/"
+      },
+      {
+        "title": "Hugging Face 每月免费推理额度",
+        "detail": "免费账号每月有推理额度，PRO 档更高",
+        "deal": "https://saibodan.com/deals/hf-inference-credit",
+        "official": "https://huggingface.co/settings/tokens"
+      },
+      {
+        "title": "华为小艺 Work 上线（福利未核验）",
+        "detail": "华为小艺 Work 上线：面向办公、代码与设计的 AI 工作助理，支持手机、平板与电脑跨端协同（免费 AI 点待官方确认）",
+        "deal": "https://saibodan.com/deals/huawei-xiaoyi-work",
+        "official": "https://xiaoyi.huawei.com/work"
+      },
+      {
+        "title": "ZCode Weekend Plan（额度待核验）",
+        "detail": "ZCode Weekend Plan：机制官方存在，网传赠 3 亿 tokens 无官方出处，待登录核验",
+        "deal": "https://saibodan.com/deals/zai-weekend-plan",
+        "official": ""
+      },
+      {
+        "title": "夸克教育计划：大学生与教师会员（官方细则未核）",
+        "detail": "夸克教育计划：大学生教师免费会员，仅阿里云列表口径，夸克官方细则未核",
+        "deal": "https://saibodan.com/deals/quark-education-member",
+        "official": "https://b.quark.cn/apps/qk_edu_certification/routes/home"
+      },
+      {
+        "title": "Claude 工件使用推广：会话限额少用 50%（至 10-15）",
+        "detail": "Claude 工件推广：创作工件后会话限额少用 50%（含免费计划），10-15 结束",
+        "deal": "https://saibodan.com/deals/claude-artifact-usage-promo",
+        "official": "https://claude.ai/"
+      },
+      {
+        "title": "Vercel AI Gateway：限时免费模型合集",
+        "detail": "Vercel AI Gateway 上线 1M 上下文开源推理模型 Beam，发布期限时免费调用",
+        "deal": "https://saibodan.com/deals/app-ai-gateway-free-tier",
+        "official": ""
+      },
+      {
+        "title": "华为云码道：每日 1,000 万免费 Token",
+        "detail": "华为云码道每日 1,000 万免费 Token，登录即用、当日 0 点清零，仅限码道内",
+        "deal": "https://saibodan.com/deals/gonka-broker-monthly-free-1m-tokens",
+        "official": ""
+      },
+      {
+        "title": "Runway：Kling 4.0 生成 25% 折扣（至 11-30）",
+        "detail": "Runway 全用户 Kling 4.0 生成 25% 折扣至 11-30，仅 App 内生成，API 与开发者平台不适用",
+        "deal": "https://saibodan.com/deals/runway-free-125-credits",
+        "official": ""
+      },
+      {
+        "title": "智谱 ZCode 邀请好友得 Token Boost（10-12 至 11-13）",
+        "detail": "ZCode 邀请好友活动 10-12 至 11-13：每次成功邀请得 Token Boost，新用户解锁 welcome gift",
+        "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+        "official": ""
+      },
+      {
+        "title": "Inference.net Pay as you go 免费层：每月 100 万网关请求",
+        "detail": "Inference.net 免费层：$0 起用，每月 100 万网关请求 + 100 万 tracing，30 req/min；模型调用另计…",
+        "deal": "https://saibodan.com/deals/inference-net-open-source-grants",
+        "official": ""
+      },
+      {
+        "title": "WorkBuddy 上线 Hy4 Flash：免费试用，每日免费额度",
+        "detail": "WorkBuddy 上线 Hy4 Flash，限时免费试用（每日免费额度，用完走 credits，未写截止日）",
+        "deal": "https://saibodan.com/deals/workbuddy-deepseek-v41-flash-holiday-free",
+        "official": ""
+      },
+      {
+        "title": "PixVerse 黑五四模型优惠：Nano Banana 不限量、MiniMax H3 免费（至 12-07）",
+        "detail": "PixVerse 黑五：Nano Banana 不限量、MiniMax H3 免费、Seedance 2.0/ Kling 4.0 大额折扣…",
+        "deal": "https://saibodan.com/deals/minimax-token-plan",
+        "official": ""
+      },
+      {
+        "title": "OpenRouter 免费开放 Tinsel Alpha 隐身模型（1M 上下文，:free 端点）",
+        "detail": "OpenRouter：Tinsel Alpha 隐身模型免费（1M 上下文，页面标 2026-12-08 后停止处理请求）",
+        "deal": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
+        "official": ""
+      }
+    ]
   },
   "freeApis": [
     {
@@ -203,7 +361,7 @@
     {
       "href": "https://docs.saibodan.com/gemini-student/",
       "name": "日区 Gemini 学生价 ¥50 起",
-      "value": "古法手搓认证 63 元/人（具体手搓对接群 1130511594，也可进交流二群 374054786 看公告），人工通过率 90% 以上；协议认证 9.5 元，3 个月体验；学生认证渠道三 50 元/次慢速通道，渠道四 51.5 元/张免插件通道",
+      "value": "古法手搓认证 63 元/人（具体手搓对接群 1102748029，也可进交流二群 374054786 看公告），人工通过率 90% 以上；协议认证 9.5 元，3 个月体验；学生认证渠道三 50 元/次慢速通道，渠道四 51.5 元/张免插件通道",
       "change": "flat",
       "changeMark": "→",
       "tag": "订阅参考",
@@ -662,18 +820,27 @@
     {
       "href": "https://saibodan.com/deals/openrouter-free",
       "name": "OpenRouter 免费模型与免费档限速",
-      "value": "当天 11 个 :free 免费模型（零价共 15 个，ernie-5.5-flash-preview:free 已下架），免费档 20 次/分、50 次/天…",
+      "value": "当天 12 个 :free 免费模型（零价共 15 个），免费档 20 次/分、50 次/天，充值满 10 credits 升至 1,000 次/天",
       "change": "flat",
       "changeMark": "→",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/openrouter-free"
     },
     {
+      "href": "https://saibodan.com/deals/perplexity-decider-v13-openrouter-free",
+      "name": "Perplexity Decider v1.3 / Flash v1.3 在 OpenRouter 免费（官方未写截止日）",
+      "value": "以 :free 端点免费调用，官方未写截止日",
+      "change": "up",
+      "changeMark": "↑4",
+      "tag": "免费·主流",
+      "deal": "https://saibodan.com/deals/perplexity-decider-v13-openrouter-free"
+    },
+    {
       "href": "https://saibodan.com/deals/cohere-trial-key",
       "name": "Cohere 免费 evaluation/trial API key",
       "value": "免费 key，1000 次/月",
-      "change": "flat",
-      "changeMark": "→",
+      "change": "down",
+      "changeMark": "↓1",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/cohere-trial-key"
     },
@@ -681,8 +848,8 @@
       "href": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
       "name": "OpenRouter：HeyGen Voice Turbo 免费开放",
       "value": "TTS 仍免费，未标截止",
-      "change": "flat",
-      "changeMark": "→",
+      "change": "down",
+      "changeMark": "↓1",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free"
     },
@@ -690,8 +857,8 @@
       "href": "https://saibodan.com/deals/cloudflare-workers-ai",
       "name": "Cloudflare Workers AI 每日免费额度",
       "value": "Workers AI 每天免费 10,000 Neurons，按 UTC 零点重置",
-      "change": "flat",
-      "changeMark": "→",
+      "change": "down",
+      "changeMark": "↓1",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/cloudflare-workers-ai"
     },
@@ -699,19 +866,10 @@
       "href": "https://saibodan.com/deals/agnes-free-api-access",
       "name": "Agnes AI 免费 API 访问（全模态模型，公平使用配额）",
       "value": "免费全模态API",
-      "change": "flat",
-      "changeMark": "→",
+      "change": "down",
+      "changeMark": "↓1",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/agnes-free-api-access"
-    },
-    {
-      "href": "https://saibodan.com/deals/perplexity-decider-v13-openrouter-free",
-      "name": "Perplexity Decider v1.3 / Flash v1.3 在 OpenRouter 免费（官方未写截止日）",
-      "value": "以 :free 端点免费调用，官方未写截止日（原帖写一周，11-20 仍免费）",
-      "change": "flat",
-      "changeMark": "→",
-      "tag": "免费·主流",
-      "deal": "https://saibodan.com/deals/perplexity-decider-v13-openrouter-free"
     },
     {
       "href": "https://saibodan.com/deals/webscraping-ai-free-credits",
@@ -834,8 +992,8 @@
       "href": "https://saibodan.com/deals/shlab-inkstone-token-plan",
       "name": "书生·端砚 墨点计划（Token Plan）测试期每月免费 Token",
       "value": "11 款模型按墨点标价",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "额度·主流",
       "deal": "https://saibodan.com/deals/shlab-inkstone-token-plan"
     },
@@ -843,8 +1001,8 @@
       "href": "https://saibodan.com/deals/amd-radeon-token-factory-free-models",
       "name": "AMD Token Factory 共享模型 API 免费（不消耗 credits）",
       "value": "AMD Radeon Cloud 共享模型 API 免费，不扣 credits",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/amd-radeon-token-factory-free-models"
     },
@@ -852,8 +1010,8 @@
       "href": "https://saibodan.com/deals/aws-sagemaker-social-signin",
       "name": "AWS SageMaker Studio 社交登录免注册送免费额度",
       "value": "AWS：用 Google/GitHub/Apple 登录即可免注册开 SageMaker Studio，含 Free Tier 免费额度",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/aws-sagemaker-social-signin"
     },
@@ -861,8 +1019,8 @@
       "href": "https://saibodan.com/deals/flint-40b-free-openrouter-opencode",
       "name": "Recursive Flint 1.1（原 Flint 40B）：OpenRouter 免费开放",
       "value": "Flint 1.1 在 OpenRouter（recursive/flint-v1.1:free）免费，262K 上下文；原 v1.0 自 12-02 起无 provider 提供",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/flint-40b-free-openrouter-opencode"
     },
@@ -870,8 +1028,8 @@
       "href": "https://saibodan.com/deals/databricks-free-edition",
       "name": "Databricks Free Edition 永久免费版",
       "value": "Databricks Free Edition：完整数据+AI 平台永久免费（限个人学习、非商用）",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/databricks-free-edition"
     },
@@ -879,22 +1037,22 @@
       "href": "https://saibodan.com/deals/xfyun-spark-x26-4b-free",
       "name": "星火 X2.6-4B 端侧模型免费开放",
       "value": "星火 X2.6-4B 端侧模型：免费开放，可本地跑",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "免费·主流",
       "deal": "https://saibodan.com/deals/xfyun-spark-x26-4b-free"
     }
   ],
   "homeQuick": [
     "今日更新",
-    "12月8日",
+    "12月9日",
     "状态变动：新增",
-    "1",
+    "0",
     "· 更新",
     "13",
     "· 结束",
-    "3",
+    "14",
     "往期归档 →",
-    "HappyWan 12… · 需绑卡"
+    "免费调 K-EXAONE API"
   ]
 }
