@@ -634,12 +634,16 @@ const SCRIPT = `<script>
   Object.keys(H).forEach(k=>{ if(!(H[k]>Date.now())){ delete H[k]; dirty=true; } });
   if(dirty) save(H);
 
-  // 只作用在万花筒的行上（.krow[data-key]），过期的 key 自动失效
+  // 同时认「链接 key」和「标题 key」：老版本按标题藏的记录也能生效
+  const norm=s=>String(s||'').replace(/\s+/g,'').replace(/[（(].*?[)）]/g,'').toLowerCase();
   const apply=()=>{
     const uniq=new Set();
+    const T=Object.keys(H).filter(k=>H[k]>Date.now()).map(k=>norm(k)).filter(x=>x.length>=6);
     document.querySelectorAll('.krow[data-key]').forEach(el=>{
       const k=el.dataset.key;
-      const hid=!!(H[k]&&H[k]>Date.now());
+      const nk=norm(el.dataset.title||'');
+      let hid=!!(H[k]&&H[k]>Date.now());
+      if(!hid && nk) hid=T.some(tk=>tk===nk||nk.includes(tk)||tk.includes(nk));
       el.style.display=hid?'none':'';
       if(hid) uniq.add(k);
     });
