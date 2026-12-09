@@ -1,11 +1,11 @@
 {
   "date": "2026-12-09",
-  "generatedAt": "2026-12-08T20:47:16.770Z",
+  "generatedAt": "2026-12-09T12:22:20.955Z",
   "counts": {
     "new": 0,
-    "changed": 0,
-    "ended": 0,
-    "net": 0
+    "changed": 4,
+    "ended": 7,
+    "net": -7
   },
   "top5": [
     {
@@ -49,5 +49,105 @@
       "score": 63
     }
   ],
-  "all": []
+  "all": [
+    {
+      "title": "火山引擎方舟 Coding Plan 限时低价",
+      "detail": "新增 minimax-m4 新模型限时活动：2026-12-08 00:00 至 2026-12-21 23:59:59，抵扣系数 1.6（…",
+      "deal": "https://saibodan.com/deals/ark-coding-plan",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "OpenRouter 免费模型与免费档限速",
+      "detail": "11 个 :free / 471 条 → 12 个 :free / 476 条；新增 meta/muse-ember-1.1:free（1,…",
+      "deal": "https://saibodan.com/deals/openrouter-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "微信小程序成长计划 AI 资源包",
+      "detail": "台账「二期可抵扣文本模型六个」→ 官方文档明确 hy4-preview 于 2026-12-07 0 点下线并自动切 hy4，现可抵扣五个（…",
+      "deal": "https://saibodan.com/deals/cloudbase-miniapp-ai-plan",
+      "official": "https://tcb.cloud.tencent.com/",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "Perplexity Decider v1.3 / Flash v1.3 在 OpenRouter 免费（官方未写截止日）",
+      "detail": "原「免费一周、约 11-19 结束」→ 模型页 2026-12-09 仍标 Price Free、未写截止日；把 expires 与展示文案…",
+      "deal": "https://saibodan.com/deals/perplexity-decider-v13-openrouter-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "ZCode Weekend Plan（额度待核验）",
+      "detail": "ZCode Weekend Plan：机制官方存在，网传赠 3 亿 tokens 无官方出处，待登录核验",
+      "deal": "https://saibodan.com/deals/zai-weekend-plan",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -919.4
+    },
+    {
+      "title": "夸克教育计划：大学生与教师会员（官方细则未核）",
+      "detail": "夸克教育计划：大学生教师免费会员，仅阿里云列表口径，夸克官方细则未核",
+      "deal": "https://saibodan.com/deals/quark-education-member",
+      "official": "https://b.quark.cn/apps/qk_edu_certification/routes/home",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992
+    },
+    {
+      "title": "Claude 工件使用推广：会话限额少用 50%（至 10-15）",
+      "detail": "Claude 工件推广：创作工件后会话限额少用 50%（含免费计划），10-15 结束",
+      "deal": "https://saibodan.com/deals/claude-artifact-usage-promo",
+      "official": "https://claude.ai/",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992
+    },
+    {
+      "title": "华为云码道：每日 1,000 万免费 Token",
+      "detail": "华为云码道每日 1,000 万免费 Token，登录即用、当日 0 点清零，仅限码道内",
+      "deal": "https://saibodan.com/deals/gonka-broker-monthly-free-1m-tokens",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992
+    },
+    {
+      "title": "智谱 ZCode 邀请好友得 Token Boost（10-12 至 11-13）",
+      "detail": "ZCode 邀请好友活动 10-12 至 11-13：每次成功邀请得 Token Boost，新用户解锁 welcome gift",
+      "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -1000
+    },
+    {
+      "title": "WorkBuddy 上线 Hy4 Flash：免费试用，每日免费额度",
+      "detail": "WorkBuddy 上线 Hy4 Flash，限时免费试用（每日免费额度，用完走 credits，未写截止日）",
+      "deal": "https://saibodan.com/deals/workbuddy-deepseek-v41-flash-holiday-free",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992
+    },
+    {
+      "title": "OpenRouter 免费开放 Tinsel Alpha 隐身模型（1M 上下文，:free 端点）",
+      "detail": "OpenRouter：Tinsel Alpha 隐身模型免费（1M 上下文，页面标 2026-12-08 后停止处理请求）",
+      "deal": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -956
+    }
+  ]
 }
