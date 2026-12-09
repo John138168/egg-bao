@@ -1,0 +1,5 @@
+@echo off
+REM 08:50 一顿全干完：抖音 morning -> 抓赛博鸡蛋+渲染蛋报+推送 -> 休眠
+"C:\Program Files\Git\bin\bash.exe" -lc "cd '/c/Users/Q/AppData/Roaming/alma/workspaces/default/saibodan' && bash dy_sweep.sh morning >> state/dy_sweep.log 2>&1"
+"C:\Program Files\Git\bin\bash.exe" -lc "cd '/c/Users/Q/AppData/Roaming/alma/workspaces/default/egg-daily' && bash run_danbao.sh >> state_cron.log 2>&1"
+rundll32.exe powrprof.dll,SetSuspendState 0,1,0
