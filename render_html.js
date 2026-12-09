@@ -16,6 +16,16 @@ const src = path.join(STATE_DIR, `${today}.json`);
 if (!fs.existsSync(src)) { console.error('缺 state: ' + src); process.exit(1); }
 const s = JSON.parse(fs.readFileSync(src, 'utf8'));
 
+// ===== 比对隐藏：默认只渲染「今天新增/调整」的，历史老条目一律不出（--all 生成全量页） =====
+const SHOW_ALL = process.argv.includes('--all');
+const visibleKeys = new Set();
+for (const k of ['new', 'changed']) {
+  for (const it of (s.changes && s.changes[k]) || []) {
+    visibleKeys.add(stableKey(it.deal || it.href, it.title || it.name));
+  }
+}
+const isFresh = (href, title) => SHOW_ALL || visibleKeys.has(stableKey(href, title));
+
 // ---------- 排序：量大 > 不收费 > 大模型多 ----------
 const { rankScore } = require('./lib/rank');
 const { keepItem, filterList, modelsFor, isPureFree } = require('./lib/filter'); // 主流模型白名单闸门
@@ -76,6 +86,7 @@ const push = (it, kind, label) => {
   if (/订阅/.test(text) && !/免费/.test(text)) return;
   if (!keepItem(it)) return; // 主流模型白名单闸门
   if (!isPureFree(it)) return; // 纯白嫖：剔订阅/付费档/折扣
+  if (!isFresh(o.deal || o.href, title)) return; // 老条目默认不出
   seen.add(key);
   pool.push({
     title, detail: o.detail || o.value || '',
@@ -392,7 +403,7 @@ page.push(`<div class="stats">
 <div class="stat"><div class="k">净流入</div><div class="v ${net >= 0 ? 'up' : 'down'}">${net >= 0 ? '+' : ''}${net}</div></div>
 </div>`);
 
-page.push(`<div class=\"hiddenbar\" id=\"hiddenbar\"><span>已隐藏 <b class=\"cnt\">0</b> 项（卡片/板块），已永久隐藏</span><button id=\"restoreall\">全部恢复</button></div>`);
+page.push(`<div class=\"hiddenbar\" id=\"hiddenbar\"><span>只显示今天<b>新增/变动</b>，其余历史老条目已隐藏 <b class=\"cnt\">0</b> 项</span>${SHOW_ALL ? `<a href=\"./${today}.html\" style=\"border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none\">返回今日</a>` : `<a href=\"./${today}-all.html\" style=\"border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none\">看全部</a>`}</div>`);
 
 // 万花筒主容器：一个容器装 6 个榜（数据在下面统一装配，不再一屏堆多个横向轮播）
 
@@ -412,6 +423,7 @@ for (const it of s.freeApis || []) {
   if (!isPureFree(it)) continue; // 纯白嫖
   const k = nm.replace(/\s+/g, '');
   if (seenFree.has(k)) continue;
+  if (!isFresh(it.deal || it.href, nm)) continue; // 老条目默认不出
   seenFree.add(k);
   freeAll.push(it);
 }
@@ -421,12 +433,12 @@ const minorFree = freeAll.filter(it => !isMajor(it));
 // ===== 榜单外（海外）· 常驻免费额度 —— 用原始数组，不过 keepItem/filterList 闸门 =====
 let EXTRAS = null;
 try { EXTRAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'extras.json'), 'utf8')); } catch (e) {}
-const exItems = EXTRAS && Array.isArray(EXTRAS.items) ? EXTRAS.items : [];
+const exItems = (EXTRAS && Array.isArray(EXTRAS.items) ? EXTRAS.items : []).filter(it => isFresh(it.link, it.name));
 
 // ===== AIHOT 补充信源 =====
 let AIHOT = null;
 try { AIHOT = JSON.parse(fs.readFileSync(path.join(__dirname, 'aihot', `${today}.json`), 'utf8')); } catch (e) {}
-const aihotItems = AIHOT ? filterList(AIHOT) : [];
+const aihotItems = (AIHOT ? filterList(AIHOT) : []).filter(it => isFresh(it.url, it.title));
 
 // ===== 万花筒主容器：6 个榜（今日TOP / 抖音羊毛 / 大厂 / 小厂 / 海外 / AIHOT） =====
 // 每行：序号或标签 + 可点标题 + 描述 + 右侧金色额度/标签 + 一个去处按钮 + 隐藏 7 天
@@ -440,7 +452,7 @@ function stableKey(href, title){
   }catch(e){}
   return 't:'+String(title||'').replace(/\s+/g,'').replace(/[（(][^）)]*[)）]/g,'').slice(0,50);
 }
-const krowHtml = o => `<div class="krow" data-key="${esc(o.key || '')}">
+const krowHtml = o => `<div class="krow" data-key="${esc(o.key || '')}" data-title="${esc(String(o.title||'').replace(/"/g,''))}">
   ${o.num ? `<span class="knum">${esc(o.num)}</span>` : ''}
   <div class="kbody">${o.tag ? `<span class="ktag">${esc(o.tag)}</span>` : ''}<div class="ktitle">${o.href ? `<a href="${esc(o.href)}" target="_blank" rel="noopener">${esc(o.title)}</a>` : esc(o.title)}</div>${o.meta ? `<div class="kmeta">${esc(o.meta)}</div>` : ''}</div>
   <div class="kside">${o.quota ? `<span class="kquota">${esc(o.quota)}</span>` : ''}<span class="kgo">›</span></div>
@@ -722,7 +734,9 @@ const SCRIPT = `<script>
 page.push(SCRIPT);
 page.push('</div></body></html>');
 
-fs.writeFileSync(path.join(OUT, `${today}.html`), page.join('\n'));
+fs.writeFileSync(path.join(OUT, SHOW_ALL ? `${today}-all.html` : `${today}.html`), page.join('\n'));
+// 非全量页时，顺带生成一份「看全部」页
+if (!SHOW_ALL) { try { require('child_process').execFileSync(process.execPath, [__filename, today, '--all'], { stdio: 'ignore' }); } catch (e) {} }
 
 // index.html：最新一期 + 往期
 const files = fs.readdirSync(OUT).filter(f => /^\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
@@ -740,6 +754,6 @@ files.forEach(f => {
 idx.push('</div>');
 idx.push(`<div class="foot">自动生成 · 数据源 <a href="https://saibodan.com/">赛博鸡蛋</a> · 仓库 <a href="https://github.com/John138168/egg-bao">egg-bao</a></div>`);
 idx.push('</div></body></html>');
-fs.writeFileSync(path.join(OUT, 'index.html'), idx.join('\n'));
+if (!SHOW_ALL) fs.writeFileSync(path.join(OUT, 'index.html'), idx.join('\n'));
 
 console.log(`docs/${today}.html · docs/index.html 已生成（${all.length} 条变动 · 万花筒 ${boardSummary}）`);
