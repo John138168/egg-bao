@@ -24,7 +24,8 @@ for (const k of ['new', 'changed']) {
     visibleKeys.add(stableKey(it.deal || it.href, it.title || it.name));
   }
 }
-const isFresh = (href, title) => SHOW_ALL || visibleKeys.has(stableKey(href, title));
+// 2026-12-10 改回：全部照常显示，只靠 SERVER_HIDDEN + 用户标题隐藏来藏
+const isFresh = (href, title) => true;
 
 // ---------- 排序：量大 > 不收费 > 大模型多 ----------
 const { rankScore } = require('./lib/rank');
@@ -741,7 +742,7 @@ page.push('</div></body></html>');
 
 fs.writeFileSync(path.join(OUT, SHOW_ALL ? `${today}-all.html` : `${today}.html`), page.join('\n'));
 // 非全量页时，顺带生成一份「看全部」页
-if (!SHOW_ALL) { try { require('child_process').execFileSync(process.execPath, [__filename, today, '--all'], { stdio: 'ignore' }); } catch (e) {} }
+
 
 // index.html：最新一期 + 往期
 const files = fs.readdirSync(OUT).filter(f => /^\d{4}-\d{2}-\d{2}\.html$/.test(f)).sort().reverse();
