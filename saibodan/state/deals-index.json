@@ -2548,5 +2548,41 @@
     "deal": "https://saibodan.com/deals/quark-education-member",
     "url": "https://saibodan.com/deals/quark-education-member",
     "official": "https://b.quark.cn/apps/qk_edu_certification/routes/home"
+  },
+  {
+    "title": "新用户注册送 1,000 积分，每月再送 500 积分",
+    "deal": "https://saibodan.com/deals/trae-cn-new-user-credits",
+    "url": "https://saibodan.com/deals/trae-cn-new-user-credits",
+    "official": "https://www.trae.cn/sem/"
+  },
+  {
+    "title": "限时免费模型合集",
+    "deal": "https://saibodan.com/deals/vercel-ai-gateway",
+    "url": "https://saibodan.com/deals/vercel-ai-gateway",
+    "official": "https://vercel.com/changelog/basetens-mammoth-1-and-elephant-1-now-available-on-ai-gateway-for-free"
+  },
+  {
+    "title": "TRAE 新用户注册送 1,000 积分，每月再送 500 积分",
+    "deal": "https://saibodan.com/deals/trae-cn-new-user-credits",
+    "url": "https://saibodan.com/deals/trae-cn-new-user-credits",
+    "official": "https://www.trae.cn/sem/"
+  },
+  {
+    "title": "Notion 会员 ¥12",
+    "deal": "https://docs.saibodan.com/notion/",
+    "url": "https://docs.saibodan.com/notion/",
+    "official": ""
+  },
+  {
+    "title": "Google AI Ultra 订阅在 7 款编码 Agent 内试用 Gemini 4（独立月度额度，至 2027-01-09）",
+    "deal": "https://saibodan.com/deals/google-ai-ultra-coding-agents-pilot",
+    "url": "https://saibodan.com/deals/google-ai-ultra-coding-agents-pilot",
+    "official": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+  },
+  {
+    "title": "Midjourney 老订阅用户回归送 25 张 V9 免费图",
+    "deal": "https://saibodan.com/deals/midjourney-v9-25-free-images-returning",
+    "url": "https://saibodan.com/deals/midjourney-v9-25-free-images-returning",
+    "official": "https://www.midjourney.com/"
   }
 ]
