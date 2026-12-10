@@ -20,6 +20,29 @@ node sources/fetch_sources.js "$D" >> "$LOG" 2>&1
 # 1.6) AIHOT 补充信源（GetAI Perks / AI Hive 等，抓赛博鸡蛋覆盖不到的平台）
 bash aihot-bridge.sh > "aihot/${D}.json" 2>>"$LOG"
 
+# 2.5) 抖音终筛复核：dy_sweep.sh 与渲染之间存在时间差（任务串行、跑得慢时尤其），
+#      用渲染前的真实时刻再判一次「是不是今天发的」，避免昨天的条目挂在今天的页上。
+#      按北京时间 0 点硬切，不依赖 bash 的 TZ。
+DJ="$(dirname "$0")/saibodan/state/dy-$D.json"
+if [ -f "$DJ" ]; then
+  RUN_TS=$(date +%s) node - "$DJ" <<'NODE' >> "$LOG" 2>&1
+const fs = require('fs');
+const p = process.argv[2];
+const D = p.match(/(\d{4}-\d{2}-\d{2})/)[1];
+const runTs = Number(process.env.RUN_TS);
+const todayStart = new Date(D + 'T00:00:00+08:00').getTime() / 1000;
+const j = JSON.parse(fs.readFileSync(p, 'utf8'));
+const before = (j.items || []).length;
+j.items = (j.items || []).filter(it => {
+  const m = /(\d+)\s*小时前/.exec(it.postedAgo || '');
+  if (!m) return !/天前/.test(it.postedAgo || '');
+  return runTs - (+m[1]) * 3600 >= todayStart;
+});
+fs.writeFileSync(p, JSON.stringify(j, null, 2));
+console.log('[render-guard] 抖音 ' + before + ' → ' + j.items.length + ' 条（只留今天发布的）');
+NODE
+fi
+
 # 2) 渲染卡片日报
 node render.js "$D" >> "$LOG" 2>&1
 node render_html.js "$D" >> "$LOG" 2>&1
