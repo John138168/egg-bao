@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-10T18:39:33.143Z",
+  "counts": {
+    "new": 0,
+    "changed": 0,
+    "ended": 0,
+    "net": 0
+  },
+  "top5": [
+    {
+      "title": "七牛云 Conatus Free：每日 1 亿 Token 免费模型（10-24 至 12-31）",
+      "detail": "七牛云 Conatus Free：10-24 至 12-31 每日 1 亿 Token，实名即用，充值超升至 10 亿",
+      "deal": "https://saibodan.com/deals/qiniu-conatus-free",
+      "official": "",
+      "kindName": "在售",
+      "score": 99
+    },
+    {
+      "title": "智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens",
+      "detail": "每日3亿tokens",
+      "deal": "https://saibodan.com/deals/zcode-daily-free-glm-flash-tokens",
+      "official": "",
+      "kindName": "在售",
+      "score": 89.6
+    },
+    {
+      "title": "智谱 AutoClaw 新用户注册领 2 亿 Tokens",
+      "detail": "新用户注册领 2 亿 Tokens；升级 2.2.0 及以上并登录领 5000 积分（约 5000 万 tokens，7 天有效）…",
+      "deal": "https://saibodan.com/deals/zhipu-autoclaw",
+      "official": "",
+      "kindName": "在售",
+      "score": 78.4
+    },
+    {
+      "title": "移动云 MoMA 未领过的新老用户 2500 万 Tokens 免费试用（确认后 30 天）",
+      "detail": "2500万tokens免费",
+      "deal": "https://saibodan.com/deals/yidong-moma-25m-free-tokens",
+      "official": "",
+      "kindName": "在售",
+      "score": 66.2
+    },
+    {
+      "title": "超算互联网 SCNet：新用户免费 1000 万 Tokens 及首单模型包",
+      "detail": "新客免费1000万Token；部分指定模型包",
+      "deal": "https://saibodan.com/deals/scnet-maas-new-user-token-offer",
+      "official": "",
+      "kindName": "在售",
+      "score": 63
+    }
+  ],
+  "all": []
+}
