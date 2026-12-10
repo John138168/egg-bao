@@ -3,3 +3,7 @@ node_modules/
 state_cron.log
 sources/keys.json
 sources/state/*.raw.*
+render_html.js.bak-*
+*.bak
+*.bak-*
+work/
