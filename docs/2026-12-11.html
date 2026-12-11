@@ -259,7 +259,7 @@ body{transition:background .7s ease}
 .kgo{color:var(--acc,#b8860b);font-size:18px;line-height:1;opacity:.85}
 </style></head><body><div class="wrap">
 <div class="top"><div><h1>egg<span class="accent">•BAO</span></h1>
-<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-11 · 抓取 2026-12-11 12:35 (UTC+8)</div></div>
+<p class="sub">今日捡鸡蛋了吗？</p></div><div class="date">2026-12-11 · 抓取 2026-12-11 08:54 (UTC+8)</div></div>
 <div class="verdict">今天免费额度<b>进出持平</b>：0 条新增、0 条结束，另有 0 条口径变动。</div>
 <div class="stats">
 <div class="stat"><div class="k">今日变动</div><div class="v">0</div></div>
@@ -1256,8 +1256,7 @@ body{transition:background .7s ease}
   const TLIST = Object.keys(H).filter(k=>H[k]>Date.now()&&!/^[a-z]:/.test(k))
     .map(k=>nt(k)).filter(x=>x.length>=6);
 
-  const isVendor = el => el.dataset.vendor === '1';
-  // 点击反馈：每次隐藏都给一句明确回执（否则在厂商行上点完像「没反应」）
+  // 点击反馈：每次隐藏都给一句明确回执，避免「点完像没反应」
   const flash=msg=>{
     const f=document.getElementById('kbflash'); if(!f) return;
     f.textContent=msg; f.classList.add('on');
@@ -1314,10 +1313,9 @@ body{transition:background .7s ease}
     b.addEventListener('click',ev=>{
       ev.preventDefault(); ev.stopPropagation();
       const el=b.closest('.krow[data-key]'); if(!el) return;
-      const ven=isVendor(el);
       H[el.dataset.key]=Date.now()+TTL; save(H);
       apply();
-      flash(ven?'已隐藏（厂商入口行，仅本机生效、不上传）':'已隐藏，本机生效（不上传）');
+      flash('已隐藏（本机生效，刷新仍在）');
     });
   });
   const r=document.getElementById('restoreall');

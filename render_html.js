@@ -108,7 +108,14 @@ const nNew = all.filter(x => x.kind === 'new').length;
 const nChg = all.filter(x => x.kind === 'changed').length;
 const nEnd = all.filter(x => x.kind === 'ended').length;
 const net = nNew - nEnd;
-const now = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
+// 「抓取」时间取当日数据文件的 generatedAt（真实抓取时刻），重渲染不会把它改成现在
+const now = (() => {
+  try {
+    const j = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', `${today}.json`), 'utf8'));
+    if (j && j.generatedAt) return new Date(Date.parse(j.generatedAt) + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
+  } catch (e) {}
+  return new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
+})();
 
 const esc = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const trim = (t, n = 96) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n) + '…' : t; };
@@ -458,7 +465,7 @@ function stableKey(href, title){
   return 't:'+String(title||'').replace(/\s+/g,'').replace(/[（(][^）)]*[)）]/g,'').slice(0,50);
 }
 // data-norm：服务端预先算好的归一化 key，客户端直接用，省得前端重写一遍规则
-// data-vendor="1"：厂商 / 平台入口行（如 console.groq.com、zed.dev/pricing），隐藏对它不生效
+// data-vendor="1"：厂商 / 平台入口行（如 console.groq.com、zed.dev/pricing），只做标记，隐藏同样生效
 // ===== data-norm：归一化后的隐藏 key —— 解决「抖音/长链接 key 一变就失配」 =====
 // 存在的问题：stableKey 对抖音生成 'u:www.douyin.com/search/<作者> <标题>'，
 // 作者改名或标题改一个字整条 key 就变了，老的隐藏记录永远匹配不上 →
@@ -510,9 +517,9 @@ function normTitle(s){
     .toLowerCase();
 }
 
-// ===== 厂商 / 平台入口行识别 —— 这类隐藏按你的要求不生效 =====
+// ===== 厂商 / 平台入口行识别 —— 仅用于打标记，隐藏功能对它们同样生效 =====
 // 判据：① 标题就是一个厂商名（不带额度/时长/领取等具体权益描述）② 链接是官网 / 控制台根路径
-// 只要命中，就给这行打 data-vendor=1，前端隐藏对它们一律放行 → 永远显示
+// 命中后给这行打 data-vendor=1（留作统计/调试），前端隐藏不再区别对待
 const VENDORS = [
   ['zed', /^(zed|zedindustries)(inc|ltd)?$/],
   ['groq', /^(groq|groqcloud|groq云)$/],
@@ -784,8 +791,7 @@ const SCRIPT = `<script>
   const TLIST = Object.keys(H).filter(k=>H[k]>Date.now()&&!/^[a-z]:/.test(k))
     .map(k=>nt(k)).filter(x=>x.length>=6);
 
-  const isVendor = el => el.dataset.vendor === '1';
-  // 点击反馈：每次隐藏都给一句明确回执（否则在厂商行上点完像「没反应」）
+  // 点击反馈：每次隐藏都给一句明确回执，避免「点完像没反应」
   const flash=msg=>{
     const f=document.getElementById('kbflash'); if(!f) return;
     f.textContent=msg; f.classList.add('on');
@@ -842,10 +848,9 @@ const SCRIPT = `<script>
     b.addEventListener('click',ev=>{
       ev.preventDefault(); ev.stopPropagation();
       const el=b.closest('.krow[data-key]'); if(!el) return;
-      const ven=isVendor(el);
       H[el.dataset.key]=Date.now()+TTL; save(H);
       apply();
-      flash(ven?'已隐藏（厂商入口行，仅本机生效、不上传）':'已隐藏，本机生效（不上传）');
+      flash('已隐藏（本机生效，刷新仍在）');
     });
   });
   const r=document.getElementById('restoreall');
