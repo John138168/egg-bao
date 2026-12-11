@@ -762,37 +762,12 @@ const SCRIPT = `<script>
   if(dirty) save(H);
 
   // ---- 归一化匹配：链接 key 变了也能认出来 ----
-  // 服务端已在每行写好 data-norm / data-vendor，前端直接用，规则只有一套
-  const nkey = k => {
-    const s=String(k||'');
-    if(/^[dv]:/i.test(s)) return s.toLowerCase();
-    const m=s.match(/^u:([\s\S]+)$/);
-    if(m){
-      try{
-        const raw=m[1], u=new URL(raw.includes('://')?raw:'https://'+raw);
-        const host=u.hostname.toLowerCase().replace(/^www\./,'');
-        const p=(u.pathname||'').replace(/\/+$/,'');
-        if(host==='douyin.com'&&/^\/search\/?/i.test(p)){
-          let dec=m[1];
-          try{ dec=decodeURIComponent(dec); }catch(e){}
-          dec=dec.replace(/^(?:https?:\/\/)?(?:www\.)?/i,'').replace(/^douyin\.com\/search\/?/i,'');
-          const kw=nt(dec);
-          return 'dyA:'+(kw.match(/^[a-z][a-z0-9_.\-]{1,15}/i)?kw.match(/^[a-z][a-z0-9_.\-]{1,15}/i)[0].replace(/[^a-z0-9.]/gi,'').toLowerCase():kw.slice(0,3));
-        }
-        if(host==='douyin.com'&&/^\/user\//i.test(p)) return 'dyu:'+p.toLowerCase();
-        if(host==='douyin.com'&&/^\/video\//i.test(p)) return 'dyv:'+p.toLowerCase();
-        return 'u:'+host+p.toLowerCase();
-      }catch(e){ return 'u:'+nt(m[1]); }
-    }
-    return 't:'+nt(s);
-  };
-  const nt = s => String(s||'')
-    .replace(/[（(][^）)]*[)）]/g,'')
-    .replace(/#[^\s#]+/g,'')
-    .replace(/\s*[｜|]\s*@?[^\s｜|]{1,24}\s*$/g,'')
-    .replace(/@[^\s@]{1,32}/g,'')
-    .replace(/[\s,，.。!！?？:：;；、\-—_/"'“”‘’《》<>\[\]【】~·]/g,'')
-    .toLowerCase();
+  // 注意：这里绝不能在前端重写一遍正则 —— 本脚本在模板字符串里，反斜杠会被吃掉
+  // （\/ 变 / 直接语法错误，整个 script 挂掉，万花筒和隐藏全废）。
+  // 服务端把 normKey / normTitle 函数原样序列化注入，两边永远同一套规则。
+  const normTitle = ${normTitle.toString()};
+  const nkey = ${normKey.toString()};
+  const nt = normTitle;
 
   // 旧 key 归一化索引：{ nkey: [原始 key, ...] }
   const IDX = {};
