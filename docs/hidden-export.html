@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>蛋报隐藏清单导出</title>
+<style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:760px;margin:40px auto;padding:0 16px;color:#3a2f1c;line-height:1.7}
+h1{font-size:20px}button{font-size:15px;padding:10px 22px;border-radius:999px;border:1px solid #c9a24b;background:#fffdf6;color:#a8801f;cursor:pointer}
+button:hover{background:#fdf6e3}textarea{width:100%;height:220px;margin-top:16px;font-family:Consolas,monospace;font-size:13px;padding:10px;border:1px solid #e6d9bd;border-radius:8px;background:#fffdf6}
+.tip{color:#7a6a4a;font-size:13px}.ok{color:#4f8a5b}.err{color:#c0603a}</style></head><body>
+<h1>蛋报隐藏清单导出</h1>
+<p class="tip">把下面框里的内容整段复制发给我即可。</p>
+<button id="run">点我读取隐藏清单</button>
+<p id="msg" class="tip"></p>
+<textarea id="out" readonly placeholder="点上面的按钮后，结果会出现在这里"></textarea>
+<script>
+document.getElementById('run').onclick=function(){
+  var msg=document.getElementById('msg'), out=document.getElementById('out');
+  try{
+    var raw=localStorage.getItem('eggbao:hidden:v1');
+    var o=raw?JSON.parse(raw):{};
+    var ks=Object.keys(o); var now=Date.now();
+    var live=ks.filter(function(k){return o[k]>now});
+    out.value=JSON.stringify({源:location.origin,总数:ks.length,有效:live.length,条目:o},null,2);
+    msg.className='tip ok'; msg.textContent='读到了，共 '+ks.length+' 条（有效 '+live.length+' 条）';
+  }catch(e){
+    out.value='读取失败：'+e;
+    msg.className='tip err'; msg.textContent='读取失败，把下面的报错发我';
+  }
+};
+</script></body></html>
