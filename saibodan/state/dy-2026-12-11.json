@@ -1,9 +1,18 @@
 {
   "date": "2026-12-11",
-  "fetchedAt": "2026-12-10T18:38:02.841Z",
+  "fetchedAt": "2026-12-11T00:50:56.378Z",
   "source": "douyin search (publish_time=1) · keywords: 免费token/免费额度/白嫖AI/AI羊毛",
-  "count": 53,
+  "count": 62,
   "droppedVsYesterday": 15,
   "prevDate": "2026-12-10",
-  "items": []
+  "items": [
+    {
+      "author": "AI靠谱叔（私信不回版）",
+      "duration": "02:27",
+      "likes": 16,
+      "postedAgo": "5小时前",
+      "title": "永久免费的token真香 #token #workbuddy #codex #cursor #antigravity",
+      "searchUrl": "https://www.douyin.com/search/AI%E9%9D%A0%E8%B0%B1%E5%8F%94%EF%BC%88%E7%A7%81%E4%BF%A1%E4%B8%8D%E5%9B%9E%E7%89%88%EF%BC%89%20%E6%B0%B8%E4%B9%85%E5%85%8D%E8%B4%B9%E7%9A%84token%E7%9C%9F%E9%A6%99"
+    }
+  ]
 }
