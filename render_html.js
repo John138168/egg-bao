@@ -229,6 +229,8 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a4a;ma
 .cf-card .rc-top{display:flex;align-items:center;gap:8px}
 .cf-card .rc-top .hidebtn.static{opacity:.8;color:#7a6a4a;border-color:#c9b48c}
 .hiddenbar{display:none;align-items:center;gap:12px;margin:-6px 0 18px;padding:9px 14px;border:1px dashed #ddceb0;border-radius:10px;color:#7a6a4a;font-size:12.5px}
+.kbflash{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(12px);background:#3a2f1c;color:#fff8e8;font-size:13px;line-height:1.4;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:99;box-shadow:0 10px 28px rgba(58,47,28,.22);max-width:88vw;text-align:center}
+.kbflash.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .hiddenbar b{color:#3a2f1c}
 .hiddenbar button{border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
 .hiddenbar button:hover{border-color:#c9a24b}
@@ -405,6 +407,7 @@ page.push(`<div class="stats">
 </div>`);
 
 page.push(`<div class=\"hiddenbar\" id=\"hiddenbar\"><span>只显示今天<b>新增/变动</b>，其余历史老条目已隐藏 <b class=\"cnt\">0</b> 项</span>${SHOW_ALL ? `<a href=\"./${today}.html\" style=\"border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none\">返回今日</a>` : `<a href=\"./${today}-all.html\" style=\"border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none\">看全部</a>`}</div>`);
+page.push(`<div class="kbflash" id="kbflash" role="status" aria-live="polite"></div>`);
 
 // 万花筒主容器：一个容器装 6 个榜（数据在下面统一装配，不再一屏堆多个横向轮播）
 
@@ -782,14 +785,17 @@ const SCRIPT = `<script>
     .map(k=>nt(k)).filter(x=>x.length>=6);
 
   const isVendor = el => el.dataset.vendor === '1';
+  // 点击反馈：每次隐藏都给一句明确回执（否则在厂商行上点完像「没反应」）
+  const flash=msg=>{
+    const f=document.getElementById('kbflash'); if(!f) return;
+    f.textContent=msg; f.classList.add('on');
+    clearTimeout(flash.t); flash.t=setTimeout(()=>f.classList.remove('on'),1900);
+  };
 
   const apply=()=>{
     const hit=new Set();
     const passed=new Set();
     document.querySelectorAll('.krow[data-key]').forEach(el=>{
-      // 厂商 / 平台入口行：无论隐藏什么都放行
-      if(isVendor(el)){ el.style.display=''; el.classList.remove('krowmouse'); return; }
-
       const k=el.dataset.key;
       const nk=el.dataset.norm || nkey(k);
       const tk=nt(el.dataset.title||'');
@@ -836,9 +842,10 @@ const SCRIPT = `<script>
     b.addEventListener('click',ev=>{
       ev.preventDefault(); ev.stopPropagation();
       const el=b.closest('.krow[data-key]'); if(!el) return;
-      if(isVendor(el)) return; // 厂商行不提供隐藏
+      const ven=isVendor(el);
       H[el.dataset.key]=Date.now()+TTL; save(H);
       apply();
+      flash(ven?'已隐藏（厂商入口行，仅本机生效、不上传）':'已隐藏，本机生效（不上传）');
     });
   });
   const r=document.getElementById('restoreall');
