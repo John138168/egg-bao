@@ -413,7 +413,7 @@ page.push(`<div class="stats">
 <div class="stat"><div class="k">净流入</div><div class="v ${net >= 0 ? 'up' : 'down'}">${net >= 0 ? '+' : ''}${net}</div></div>
 </div>`);
 
-page.push(`<div class=\"hiddenbar\" id=\"hiddenbar\"><span>只显示今天<b>新增/变动</b>，其余历史老条目已隐藏 <b class=\"cnt\">0</b> 项</span>${SHOW_ALL ? `<a href=\"./${today}.html\" style=\"border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none\">返回今日</a>` : `<a href=\"./${today}-all.html\" style=\"border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none\">看全部</a>`}</div>`);
+page.push(`<div class=\"hiddenbar\" id=\"hiddenbar\"><span>全部条目照常显示 · 本机已隐藏 <b class=\"cnt\">0</b> 项</span>${SHOW_ALL ? `<a href=\"./${today}.html\" style=\"border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none\">返回今日</a>` : `<a href=\"./${today}-all.html\" style=\"border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none\">看全部</a>`}</div>`);
 page.push(`<div class="kbflash" id="kbflash" role="status" aria-live="polite"></div>`);
 
 // 万花筒主容器：一个容器装 6 个榜（数据在下面统一装配，不再一屏堆多个横向轮播）
