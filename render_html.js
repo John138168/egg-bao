@@ -454,15 +454,146 @@ function stableKey(href, title){
   }catch(e){}
   return 't:'+String(title||'').replace(/\s+/g,'').replace(/[（(][^）)]*[)）]/g,'').slice(0,50);
 }
-const krowHtml = o => `<div class="krow" data-key="${esc(o.key || '')}" data-title="${esc(String(o.title||'').replace(/"/g,''))}">
+// data-norm：服务端预先算好的归一化 key，客户端直接用，省得前端重写一遍规则
+// data-vendor="1"：厂商 / 平台入口行（如 console.groq.com、zed.dev/pricing），隐藏对它不生效
+// ===== data-norm：归一化后的隐藏 key —— 解决「抖音/长链接 key 一变就失配」 =====
+// 存在的问题：stableKey 对抖音生成 'u:www.douyin.com/search/<作者> <标题>'，
+// 作者改名或标题改一个字整条 key 就变了，老的隐藏记录永远匹配不上 →
+// 表现为「我明明隐藏过，它今天又冒出来了」。这里把 key 先归一化再比。
+function normKey(k){
+  const s = String(k || '');
+  const m = s.match(/^([a-z]):([\s\S]*)$/);
+  const tag = m ? m[1] : 't';
+  const body = m ? m[2] : s;
+
+  // d:（deal slug）/ v:（视频 id）/ t:（标题）—— 本身就是稳定标识，只做轻量归一
+  if (tag === 'd' || tag === 'v') return s.toLowerCase();
+  if (tag === 't') return 't:' + normTitle(body);
+
+  // u: —— host + path；抖音搜索链接另有说法
+  let host = '', p = '';
+  try {
+    const u = new URL(body.includes('://') ? body : 'https://' + body);
+    host = u.hostname.toLowerCase().replace(/^www\./, '');
+    p = (u.pathname || '').replace(/\/+$/, '');
+    if (host === 'douyin.com' && /^\/search\/?/i.test(p)) {
+      // 抖音：整串先解码再归一。页面里的 key 是 URL 编码的 %e9%9d%a0…，
+      // 而人存的是中文原文，不解码就永远对不上 —— 这是「隐藏了又冒出来」的直接原因
+      let dec = body;
+      try { dec = decodeURIComponent(body); } catch (e) {}
+      // 剥掉协议 / www. / douyin.com/search 前缀，只留「作者 + 标题」，再归一
+      let kw = dec.replace(/^(?:https?:\/\/)?(?:www\.)?/i, '');
+      kw = kw.replace(/^douyin\.com\/search\/?/i, '');
+      kw = normTitle(kw);
+      // 前 10 字 + 总长：作者名一致、标题改了也能对上；同名不同条不会误伤
+      return 'dyA:' + (kw.match(/^[a-z][a-z0-9_.\-]{1,15}/i) ? kw.match(/^[a-z][a-z0-9_.\-]{1,15}/i)[0].replace(/[^a-z0-9.]/gi, '').toLowerCase() : kw.slice(0, 3));
+    }
+    if (host === 'douyin.com' && /^\/user\//i.test(p)) return 'dyu:' + p.toLowerCase();
+    if (host === 'douyin.com' && /^\/video\//i.test(p)) return 'dyv:' + p.toLowerCase();
+  } catch (e) {
+    return 'u:' + normTitle(body);
+  }
+  return 'u:' + host + p.toLowerCase();
+}
+
+// 标题归一：去空白、去括号内容、去话题标签、去 @作者 / ｜作者 后缀、去标点与千分位逗号
+function normTitle(s){
+  return String(s || '')
+    .replace(/[（(][^）)]*[)）]/g, '')
+    .replace(/#[^\s#]+/g, '')
+    .replace(/\s*[｜|]\s*@?[^\s｜|]{1,24}\s*$/g, '')
+    .replace(/@[^\s@]{1,32}/g, '')
+    .replace(/[\s,，.。!！?？:：;；、\-—_/"'“”‘’《》<>\[\]【】~·]/g, '')
+    .toLowerCase();
+}
+
+// ===== 厂商 / 平台入口行识别 —— 这类隐藏按你的要求不生效 =====
+// 判据：① 标题就是一个厂商名（不带额度/时长/领取等具体权益描述）② 链接是官网 / 控制台根路径
+// 只要命中，就给这行打 data-vendor=1，前端隐藏对它们一律放行 → 永远显示
+const VENDORS = [
+  ['zed', /^(zed|zedindustries)(inc|ltd)?$/],
+  ['groq', /^(groq|groqcloud|groq云)$/],
+  ['nscale', /^(nscale|nscaleai)$/],
+  ['volcengine', /^(火山引擎|volcengine|火山方舟|方舟大模型服务平台|ark)$/],
+  ['aliyun-bailian', /^(阿里云百炼|百炼|bailian|dashscope)$/],
+  ['infini', /^(无问芯穹|infini|infinigence|infini[-\s]?ai|无穹)$/],
+  ['xai', /^(xai|x\.ai|grok)$/],
+  ['openrouter', /^(openrouter)$/],
+  ['siliconflow', /^(硅基流动|siliconflow)$/],
+  ['modelscope', /^(魔搭|modelscope)$/],
+  ['deepseek', /^(深度求索|deepseek)$/],
+  ['moonshot', /^(月之暗面|moonshot|kimi)$/],
+  ['zhipu', /^(智谱|zhipu|智谱ai)$/],
+  ['stepfun', /^(阶跃星辰|stepfun|阶跃)$/],
+  ['minimax', /^(minimax|稀宇)$/],
+  ['baichuan', /^(百川智能|baichuan)$/],
+  ['sensetime', /^(商汤|sensetime|日日新)$/],
+  ['bytedance', /^(字节跳动|bytedance)$/],
+  ['hunyuan', /^(腾讯混元|混元|hunyuan)$/],
+  ['qwen', /^(通义千问|通义|qwen|千问)$/],
+];
+// 标题里出现这些词 → 是「某条具体权益」，不算厂商行
+const RIGHTS = /(额度|token|Token|Tokens|万|亿|元|免费|领取|注册|新用户|每日|每天|体验|试用|赠送|送|券|权益|活动|优惠|上线|开放|支持|接入|模型|上下文|调用|积分|礼包|套餐|计划|版本|限时|截止)/;
+
+// 根路径白名单：官网首页 / 控制台首页 / pricing 这类「入口页」
+const ROOTPATH = /^\/?$|^\/(pricing|plans?|console|dashboard|billing|models?|docs)\/?$/i;
+
+function vendorOf(key, title){
+  const t = String(title || '').trim();
+  const s = String(key || '');
+  // 只对 'u:'（host+path）判定，d:/v:/t: 都是具体条目，不参与
+  let host = '', p = '';
+  if (s.startsWith('u:')) {
+    try {
+      const raw = s.slice(2);
+      const u = new URL(raw.includes('://') ? raw : 'https://' + raw);
+      host = u.hostname.toLowerCase().replace(/^www\./, '');
+      p = u.pathname || '/';
+    } catch (e) { return null; }
+  } else if (!t) {
+    return null;
+  }
+
+  // ① 标题侧：纯厂商名，且不带任何具体权益字样
+  if (t && !RIGHTS.test(t)) {
+    const flat = t.replace(/[\s·—_\-（）()]/g, '').toLowerCase();
+    for (const [id, re] of VENDORS) {
+      if (re.test(flat)) return { id, vendor: true, reason: '标题为厂商名' };
+    }
+  }
+
+  // ② 链接侧：host 命中已知厂商，且路径是入口页（/、/pricing、/console…）
+  if (host) {
+    const hk = host.replace(/[^a-z0-9]/g, '');
+    for (const [id, re] of VENDORS) {
+      const r = id.replace(/[^a-z]/g, '');
+      if (r && (hk === r || hk === r + 'com' || hk.startsWith(r + '.'))) {
+        if (ROOTPATH.test(p)) return { id, vendor: true, reason: '链接为厂商入口页' };
+      }
+    }
+    // 通用：控制台首页 + 标题无权益词 → 厂商行
+    if (!RIGHTS.test(t) && /^(console|dashboard|platform|cloud|open)\./.test(host) && ROOTPATH.test(p)) {
+      return { id: host, vendor: true, reason: '控制台入口页' };
+    }
+  }
+  return null;
+}
+
+const krowHtml = o => `<div class="krow" data-key="${esc(o.key || '')}" data-norm="${esc(o.norm || '')}" data-vendor="${o.vendor ? 1 : 0}" data-title="${esc(String(o.title||'').replace(/"/g,''))}">
   ${o.num ? `<span class="knum">${esc(o.num)}</span>` : ''}
   <div class="kbody">${o.tag ? `<span class="ktag">${esc(o.tag)}</span>` : ''}<div class="ktitle">${o.href ? `<a href="${esc(o.href)}" target="_blank" rel="noopener">${esc(o.title)}</a>` : esc(o.title)}</div>${o.meta ? `<div class="kmeta">${esc(o.meta)}</div>` : ''}</div>
   <div class="kside">${o.quota ? `<span class="kquota">${esc(o.quota)}</span>` : ''}<span class="kgo">›</span></div>
   <button class="krowhide" title="永久隐藏这条">隐藏</button>
 </div>`;
 
+const krow = (o, key) => krowHtml(Object.assign({}, o, tailOf(key)));
+const tailOf = key => {
+  const v = vendorOf(key);
+  return { key, norm: normKey(key), vendor: !!(v && v.vendor) };
+};
+
 // 1) 今日 TOP：ranked（序号 + 标题链 deal + detail + 金色额度 + 原有 linkBtns）
-const topRows = ranked.map((it, i) => krowHtml({
+const topRows = ranked.map((it, i) => krow({
   num: String(i + 1).padStart(2, '0'),
   tag: it.kindName,
   title: it.title,
@@ -470,53 +601,48 @@ const topRows = ranked.map((it, i) => krowHtml({
   meta: trim(it.detail, 120),
   quota: quotaLabel(it).big,
   btns: linkBtns(it),
-  key: stableKey(it.deal, it.title),
-}));
+}, stableKey(it.deal, it.title)));
 
 // 2) 抖音羊毛：DY.items
 const dyItems = DY && Array.isArray(DY.items) ? DY.items : [];
-const dyRows = dyItems.map(it => krowHtml({
+const dyRows = dyItems.map(it => krow({
   tag: '抖音',
   title: trim(it.title, 64),
   href: it.searchUrl,
   meta: `@${it.author || ''} · ${it.postedAgo || ''} · 👍${it.likes || 0}`,
   btns: it.searchUrl ? `<a class="kbtn" href="${esc(it.searchUrl)}" target="_blank" rel="noopener">去抖音看</a>` : '',
-  key: stableKey(it.searchUrl, it.title),
-}));
+}, stableKey(it.searchUrl, it.title)));
 
 // 3) / 4) 大厂 · 小厂：freeAll 拆分，行里带可跑模型
 const freeRows = arr => arr.map(it => {
   const deal = it.deal || it.href || '';
   const models = modelsFor(it).join('、');
-  return krowHtml({
+  return krow({
     title: it.name || it.title || '',
     href: deal,
     meta: models ? `可跑：${models}` : '',
     quota: it.value || '',
     btns: deal ? `<a class="kbtn" href="${esc(deal)}" target="_blank" rel="noopener">去领取</a>` : '',
-    key: stableKey(deal, it.name || it.title),
-  });
+  }, stableKey(deal, it.name || it.title));
 });
 
 // 5) 海外：EXTRAS.items 原始数组
-const exRows = exItems.map(it => krowHtml({
+const exRows = exItems.map(it => krow({
   title: it.name || '',
   href: it.link,
   meta: [it.note || '', it.needKey ? '要注册' : '免注册'].filter(Boolean).join(' · '),
   quota: it.quota || '',
     btns: it.link ? `<a class="kbtn" href="${esc(it.link)}" target="_blank" rel="noopener">去官网</a>` : '',
-    key: stableKey(it.link, it.name),
-}));
+}, stableKey(it.link, it.name)));
 
 // 6) AIHOT：filterList 之后的结果
-const aihotRows = aihotItems.map(it => krowHtml({
+const aihotRows = aihotItems.map(it => krow({
   tag: 'AIHOT',
   title: trim(it.title, 60),
   href: it.url,
   meta: it.source || '',
   btns: it.url ? `<a class="kbtn" href="${esc(it.url)}" target="_blank" rel="noopener">去领取</a>` : '',
-  key: stableKey(it.url, it.title),
-}));
+}, stableKey(it.url, it.title)));
 
 // 空榜整块不输出（tab + panel 都不出），总数按实际非空榜算
 const boards = [];
@@ -635,23 +761,87 @@ const SCRIPT = `<script>
   Object.keys(H).forEach(k=>{ if(!(H[k]>Date.now())){ delete H[k]; dirty=true; } });
   if(dirty) save(H);
 
-  // 同时认「链接 key」和「标题 key」：老版本按标题藏的记录也能生效
-  const norm=s=>String(s||'').replace(/\s+/g,'').replace(/[（(].*?[)）]/g,'').toLowerCase();
+  // ---- 归一化匹配：链接 key 变了也能认出来 ----
+  // 服务端已在每行写好 data-norm / data-vendor，前端直接用，规则只有一套
+  const nkey = k => {
+    const s=String(k||'');
+    if(/^[dv]:/i.test(s)) return s.toLowerCase();
+    const m=s.match(/^u:([\s\S]+)$/);
+    if(m){
+      try{
+        const raw=m[1], u=new URL(raw.includes('://')?raw:'https://'+raw);
+        const host=u.hostname.toLowerCase().replace(/^www\./,'');
+        const p=(u.pathname||'').replace(/\/+$/,'');
+        if(host==='douyin.com'&&/^\/search\/?/i.test(p)){
+          let dec=m[1];
+          try{ dec=decodeURIComponent(dec); }catch(e){}
+          dec=dec.replace(/^(?:https?:\/\/)?(?:www\.)?/i,'').replace(/^douyin\.com\/search\/?/i,'');
+          const kw=nt(dec);
+          return 'dyA:'+(kw.match(/^[a-z][a-z0-9_.\-]{1,15}/i)?kw.match(/^[a-z][a-z0-9_.\-]{1,15}/i)[0].replace(/[^a-z0-9.]/gi,'').toLowerCase():kw.slice(0,3));
+        }
+        if(host==='douyin.com'&&/^\/user\//i.test(p)) return 'dyu:'+p.toLowerCase();
+        if(host==='douyin.com'&&/^\/video\//i.test(p)) return 'dyv:'+p.toLowerCase();
+        return 'u:'+host+p.toLowerCase();
+      }catch(e){ return 'u:'+nt(m[1]); }
+    }
+    return 't:'+nt(s);
+  };
+  const nt = s => String(s||'')
+    .replace(/[（(][^）)]*[)）]/g,'')
+    .replace(/#[^\s#]+/g,'')
+    .replace(/\s*[｜|]\s*@?[^\s｜|]{1,24}\s*$/g,'')
+    .replace(/@[^\s@]{1,32}/g,'')
+    .replace(/[\s,，.。!！?？:：;；、\-—_/"'“”‘’《》<>\[\]【】~·]/g,'')
+    .toLowerCase();
+
+  // 旧 key 归一化索引：{ nkey: [原始 key, ...] }
+  const IDX = {};
+  Object.keys(H).forEach(k=>{
+    if(!(H[k]>Date.now())) return;
+    const nk=nkey(k);
+    if(!nk || nk.length<3) return;
+    (IDX[nk] ||= []).push(k);
+  });
+  // 标题模糊索引（老版本「标题 key」兜底），仍保留，但只做包含匹配且要求足够长
+  const TLIST = Object.keys(H).filter(k=>H[k]>Date.now()&&!/^[a-z]:/.test(k))
+    .map(k=>nt(k)).filter(x=>x.length>=6);
+
+  const isVendor = el => el.dataset.vendor === '1';
+
   const apply=()=>{
-    const uniq=new Set();
-    const T=Object.keys(H).filter(k=>H[k]>Date.now()).map(k=>norm(k)).filter(x=>x.length>=6);
+    const hit=new Set();
+    const passed=new Set();
     document.querySelectorAll('.krow[data-key]').forEach(el=>{
+      // 厂商 / 平台入口行：无论隐藏什么都放行
+      if(isVendor(el)){ el.style.display=''; el.classList.remove('krowmouse'); return; }
+
       const k=el.dataset.key;
-      const nk=norm(el.dataset.title||'');
+      const nk=el.dataset.norm || nkey(k);
+      const tk=nt(el.dataset.title||'');
       let hid=!!(H[k]&&H[k]>Date.now());
-      if(!hid && nk) hid=T.some(tk=>tk===nk||nk.includes(tk)||tk.includes(nk));
-      el.style.display=hid?'none':'';
-      if(hid) uniq.add(k);
+
+      // ① 归一化 key 命中（含抖音作者名 / host+path）
+      if(!hid && IDX[nk]){
+        const hits=IDX[nk].filter(old=>old!==k);
+        if(hits.length){ hid=true; hits.forEach(old=>passed.add(old)); }
+        else if(H[nk]&&H[nk]>Date.now()) hid=true;
+      }
+      // ② 相同前缀的祖先 key（例如只藏了 host，页面现在给出 host+path）
+      if(!hid){
+        const pre=nk.replace(/[^:]*$/,'');
+        if(H[pre]&&H[pre]>Date.now()) hid=true;
+      }
+      // ③ 标题模糊兜底
+      if(!hid && tk) hid=TLIST.some(t=>t===tk||(t.length>=8&&(tk.includes(t)||t.includes(tk))));
+
+      if(hid){ el.style.display='none'; passed.forEach(o=>hit.add(o)); hit.add(nk); }
+      else el.style.display='';
     });
     const bar=document.getElementById('hiddenbar');
     if(bar){
-      bar.style.display=uniq.size?'flex':'none';
-      const c=bar.querySelector('.cnt'); if(c)c.textContent=uniq.size;
+      const n=hit.size;
+      bar.style.display=n?'flex':'none';
+      const c=bar.querySelector('.cnt'); if(c)c.textContent=n;
     }
     // 每个榜卡右上角的「N 条」跟着隐藏实时减：按当前可见行数重算
     document.querySelectorAll('.kbcard').forEach(card=>{
@@ -664,10 +854,14 @@ const SCRIPT = `<script>
   };
   apply();
 
+  // 「恢复」：把命中的历史 key 全部作废（包含归一化命中的那些）
+  window.__eggbaoUnhide=nkeys=>{ (nkeys||[]).forEach(k=>{ H[k]=Date.now()-1; }); save(H); apply(); };
+
   document.querySelectorAll('.krowhide').forEach(b=>{
     b.addEventListener('click',ev=>{
       ev.preventDefault(); ev.stopPropagation();
       const el=b.closest('.krow[data-key]'); if(!el) return;
+      if(isVendor(el)) return; // 厂商行不提供隐藏
       H[el.dataset.key]=Date.now()+TTL; save(H);
       apply();
     });
