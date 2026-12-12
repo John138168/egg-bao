@@ -1,11 +1,11 @@
 {
   "date": "2026-12-12",
-  "generatedAt": "2026-12-12T11:03:08.735Z",
+  "generatedAt": "2026-12-12T11:03:53.873Z",
   "counts": {
     "new": 0,
-    "changed": 0,
-    "ended": 0,
-    "net": 0
+    "changed": 6,
+    "ended": 1,
+    "net": -1
   },
   "top5": [
     {
@@ -49,5 +49,69 @@
       "score": 49
     }
   ],
-  "all": []
+  "all": [
+    {
+      "title": "OpenAI 部分模型限时促销价",
+      "detail": "12-11 促销 7 个模型（含 GPT-6.2 Sol Healthcare、GPT-6 Astra Healthcare、GPT-6.1…",
+      "deal": "https://saibodan.com/deals/openai-promo-price",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 7
+    },
+    {
+      "title": "微信小程序成长计划 AI 资源包",
+      "detail": "二期可抵扣文本模型 5 个（含 hy3）→ 4 个：页面把 hy3 标为（已下线），当前为 hy4-flash、hy4、deepseek-v…",
+      "deal": "https://saibodan.com/deals/cloudbase-miniapp-ai-plan",
+      "official": "https://tcb.cloud.tencent.com/",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "腾讯混元大模型 腾讯云 TokenHub 新用户免费 100 万 tokens（语言模型与多模态理解模型，1 年有效）",
+      "detail": "台账「所有语言模型各 100 万 Tokens、视频/3D 等多模态仅按积分」→ 官方文档另列「所有多模态理解模型均提供 100 万 Tok…",
+      "deal": "https://saibodan.com/deals/tencent-hunyuan-free-tokens",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 45
+    },
+    {
+      "title": "OpenRouter：HeyGen Voice Turbo 限时免费",
+      "detail": "仅更新复核日期：12-11 → 12-12 复核模型页仍标 Price Free、无截止日；价格、39 种语言与 5,000 字符上限均未变…",
+      "deal": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "Perplexity Decider v1.3 / Flash v1.3 在 OpenRouter 免费（官方未写截止日）",
+      "detail": "仅改写 expires 的复核日期与口径：12-11 → 12-12 复核 :free 端点仍标 Price Free、未写截止日；模型能力…",
+      "deal": "https://saibodan.com/deals/perplexity-decider-v13-openrouter-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "OpenAI Responses API background 模式：2 小时窗口省 30%、8 小时省 40%",
+      "detail": "折扣完成窗口（2h 省 30% / 8h 省 40%）的 public beta 适用模型由 GPT-6.2 Astra、GPT-6.2 S…",
+      "deal": "https://saibodan.com/deals/openai-background-mode-discount",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "OpenRouter 免费开放百度 ERNIE-5.5-Flash-Preview（:free 端点）",
+      "detail": "OpenRouter：百度 ERNIE-5.5-Flash-Preview 免费（280B/14B 激活，1M 上下文）",
+      "deal": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -956
+    }
+  ]
 }

@@ -2613,48 +2613,90 @@
     "title": "Google Maps Demo Key 免费试用：每 API 每天 100 次请求、无需绑卡",
     "deal": "https://saibodan.com/deals/google-maps-demo-key",
     "url": "https://saibodan.com/deals/google-maps-demo-key",
-    "official": ""
+    "official": "https://developers.google.com/maps/demo-key"
   },
   {
     "title": "腾讯云 TokenHub 新用户免费 100 万 tokens（含 GLM-5.4、Kimi K3.1 Pro、MiniMax-M4 等）",
     "deal": "https://saibodan.com/deals/tencent-tokenhub-free-tokens",
     "url": "https://saibodan.com/deals/tencent-tokenhub-free-tokens",
-    "official": ""
+    "official": "https://cloud.tencent.com/product/hunyuan/pricing"
   },
   {
     "title": "Powerdrill Bloom 优惠价（至 12-12）",
     "deal": "https://saibodan.com/deals/powerdrill-super-sale-20off",
     "url": "https://saibodan.com/deals/powerdrill-super-sale-20off",
-    "official": ""
+    "official": "https://powerdrill.ai/pricing"
   },
   {
     "title": "OpenAI Codex for Open Source：开源维护者申请 6 个月 ChatGPT Pro + API 额度",
     "deal": "https://saibodan.com/deals/openai-codex-for-open-source",
     "url": "https://saibodan.com/deals/openai-codex-for-open-source",
-    "official": ""
+    "official": "https://developers.openai.com/codex/community/codex-for-oss/"
   },
   {
     "title": "AMD AI 开发者计划：免费加入送 100 美元 AMD Developer Cloud 额度",
     "deal": "https://saibodan.com/deals/amd-ai-developer-program-100-credits",
     "url": "https://saibodan.com/deals/amd-ai-developer-program-100-credits",
-    "official": ""
+    "official": "https://developer.amd.com/ai-developer-program"
   },
   {
     "title": "fal Nano Banana 3：免费 5 图 + 2 视频",
     "deal": "https://saibodan.com/deals/fal-nano-banana-3-free-images",
     "url": "https://saibodan.com/deals/fal-nano-banana-3-free-images",
-    "official": ""
+    "official": "https://fal.ai/nano-banana-3"
   },
   {
     "title": "智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-11 至 12-14）",
     "deal": "https://saibodan.com/deals/zcode-glm54-weekend-100m",
     "url": "https://saibodan.com/deals/zcode-glm54-weekend-100m",
-    "official": ""
+    "official": "https://x.com/zcode_ai"
   },
   {
     "title": "GitHub Advanced Security 自助试用（GitHub Team 组织 owner，免费 30 天）",
     "deal": "https://saibodan.com/deals/github-ghas-team-trial",
     "url": "https://saibodan.com/deals/github-ghas-team-trial",
+    "official": "https://github.com/settings/organizations"
+  },
+  {
+    "title": "腾讯云 TokenHub 新用户免费 100 万 tokens（语言模型与多模态理解模型，1 年有效）",
+    "deal": "https://saibodan.com/deals/tencent-hunyuan-free-tokens",
+    "url": "https://saibodan.com/deals/tencent-hunyuan-free-tokens",
+    "official": "https://cloud.tencent.com/product/hunyuan"
+  },
+  {
+    "title": "免费开放百度 ERNIE-5.5-Flash-Preview（:free 端点）",
+    "deal": "https://saibodan.com/deals/openrouter-ernie-55-flash-preview-free",
+    "url": "https://saibodan.com/deals/openrouter-ernie-55-flash-preview-free",
+    "official": "https://openrouter.ai/baidu/ernie-5.5-flash-preview:free"
+  },
+  {
+    "title": "日区 Gemini 学生价 ¥60 起",
+    "deal": "https://docs.saibodan.com/gemini-student/",
+    "url": "https://docs.saibodan.com/gemini-student/",
     "official": ""
+  },
+  {
+    "title": "腾讯混元大模型 腾讯云 TokenHub 新用户免费 100 万 tokens（语言模型与多模态理解模型，1 年有效）",
+    "deal": "https://saibodan.com/deals/tencent-hunyuan-free-tokens",
+    "url": "https://saibodan.com/deals/tencent-hunyuan-free-tokens",
+    "official": "https://cloud.tencent.com/product/hunyuan"
+  },
+  {
+    "title": "dearCC 免费 AI Credits：求职者可申请前沿模型额度",
+    "deal": "https://saibodan.com/deals/dearcc-free-ai-credits",
+    "url": "https://saibodan.com/deals/dearcc-free-ai-credits",
+    "official": "https://www.dearcc.org/ai"
+  },
+  {
+    "title": "MagicShot 免费档：视频生成、语音合成与 AI 生图工具免费用",
+    "deal": "https://saibodan.com/deals/magicshot-free-tools",
+    "url": "https://saibodan.com/deals/magicshot-free-tools",
+    "official": "https://magicshot.ai/pricing"
+  },
+  {
+    "title": "GitHub Copilot Fusion 模型费 优惠价（付费套餐，至 12-31）",
+    "deal": "https://saibodan.com/deals/github-copilot-fusion-30off",
+    "url": "https://saibodan.com/deals/github-copilot-fusion-30off",
+    "official": "https://docs.github.com/copilot/concepts/models/copilot-fusion"
   }
 ]
