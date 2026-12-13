@@ -413,7 +413,7 @@ page.push(`<div class="stats">
 <div class="stat"><div class="k">净流入</div><div class="v ${net >= 0 ? 'up' : 'down'}">${net >= 0 ? '+' : ''}${net}</div></div>
 </div>`);
 
-page.push(`<div class=\"hiddenbar\" id=\"hiddenbar\"><span>全部条目照常显示 · 本机已隐藏 <b class=\"cnt\">0</b> 项</span>${SHOW_ALL ? `<a href=\"./${today}.html\" style=\"border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none\">返回今日</a>` : `<a href=\"./${today}-all.html\" style=\"border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none\">看全部</a>`}</div>`);
+page.push(`<div class=\"hiddenbar\" id=\"hiddenbar\"><span>全部条目照常显示 · 本机已隐藏 <b class=\"cnt\">0</b> 项</span><button type=\"button\" id=\"restoreall\" title=\"清空本机隐藏记录，恢复全部条目\">恢复隐藏</button>${SHOW_ALL ? `<a href=\"./${today}.html\" style=\"border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none\">返回今日</a>` : `<a href=\"./${today}-all.html\" style=\"border:1px solid #ddceb0;background:#fffdf6;color:#a8801f;font-size:12px;padding:3px 10px;border-radius:999px;text-decoration:none\">看全部</a>`}</div>`);
 page.push(`<div class="kbflash" id="kbflash" role="status" aria-live="polite"></div>`);
 
 // 万花筒主容器：一个容器装 6 个榜（数据在下面统一装配，不再一屏堆多个横向轮播）
@@ -764,12 +764,16 @@ const SCRIPT = `<script>
   const KEY='eggbao:hidden:v1', TTL=3650*24*3600*1000; // 永久(10年)，不再7天过期
   const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
   const save=m=>{try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}};
+  // 自救开关：地址带 ?reset=1 就清空本机隐藏记录（点空了页面时用这个恢复）
+  const RESET=/[?&]reset=1/.test(location.search);
+  if(RESET){ try{ localStorage.removeItem(KEY); }catch(e){} }
   // 仓库清单优先，本地记录叠加；本地可临时恢复（写入过期时间戳覆盖）
   const SERVER = ${JSON.stringify(SERVER_HIDDEN)};
   let H=Object.assign({}, SERVER, load());
   let dirty=false;
   Object.keys(H).forEach(k=>{ if(!(H[k]>Date.now())){ delete H[k]; dirty=true; } });
   if(dirty) save(H);
+  if(RESET){ Object.keys(SERVER).forEach(k=>{ H[k]=Date.now()-1; }); save(H); }
 
   // ---- 归一化匹配：链接 key 变了也能认出来 ----
   // 注意：这里绝不能在前端重写一遍正则 —— 本脚本在模板字符串里，反斜杠会被吃掉
@@ -814,9 +818,10 @@ const SCRIPT = `<script>
         else if(H[nk]&&H[nk]>Date.now()) hid=true;
       }
       // ② 相同前缀的祖先 key（例如只藏了 host，页面现在给出 host+path）
+      //    限制：祖先 key 必须有实际内容（不能是 d: / u: / t: 这种空壳），否则一条脏记录会把整榜点空
       if(!hid){
         const pre=nk.replace(/[^:]*$/,'');
-        if(H[pre]&&H[pre]>Date.now()) hid=true;
+        if(pre && !/:$/.test(pre) && pre.length>=6 && H[pre]&&H[pre]>Date.now()) hid=true;
       }
       // ③ 标题模糊兜底
       if(!hid && tk) hid=TLIST.some(t=>t===tk||(t.length>=8&&(tk.includes(t)||t.includes(tk))));
@@ -838,8 +843,21 @@ const SCRIPT = `<script>
       const cnt=card.querySelector('.kbcnt');
       if(cnt) cnt.textContent=(rows.length-hid)+' 条';
     });
+    // 安全阀：页面有行却一条都不剩 → 本机隐藏记录异常（曾出现整页 0 条），自动恢复全部
+    if(!apply.guard){
+      const all=[...document.querySelectorAll('.krow[data-key]')];
+      if(all.length && all.every(el=>el.style.display==='none')){
+        apply.guard=true;
+        Object.keys(H).forEach(k=>{ delete H[k]; });
+        try{ localStorage.removeItem(KEY); }catch(e){}
+        apply();
+        flash('本机隐藏记录异常，已恢复全部条目');
+        return;
+      }
+    }
   };
   apply();
+  if(RESET) flash('已清空本机隐藏记录');
 
   // 「恢复」：把命中的历史 key 全部作废（包含归一化命中的那些）
   window.__eggbaoUnhide=nkeys=>{ (nkeys||[]).forEach(k=>{ H[k]=Date.now()-1; }); save(H); apply(); };
