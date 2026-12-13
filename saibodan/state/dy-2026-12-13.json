@@ -1,9 +1,9 @@
 {
   "date": "2026-12-13",
-  "fetchedAt": "2026-12-13T01:00:49.618Z",
+  "fetchedAt": "2026-12-13T06:47:33.171Z",
   "source": "douyin search (publish_time=1) · keywords: 免费token/免费额度/白嫖AI/AI羊毛",
-  "count": 66,
-  "droppedVsYesterday": 11,
+  "count": 2,
+  "droppedVsYesterday": 1,
   "prevDate": "2026-12-12",
   "items": [
     {
@@ -13,6 +13,17 @@
       "postedAgo": "5小时前",
       "title": "永久免费的token真香 #token #workbuddy #codex #cursor #antigravity",
       "searchUrl": "https://www.douyin.com/search/AI%E9%9D%A0%E8%B0%B1%E5%8F%94%EF%BC%88%E7%A7%81%E4%BF%A1%E4%B8%8D%E5%9B%9E%E7%89%88%EF%BC%89%20%E6%B0%B8%E4%B9%85%E5%85%8D%E8%B4%B9%E7%9A%84token%E7%9C%9F%E9%A6%99"
+    },
+    {
+      "author": "程序员晚枫",
+      "duration": "08:18",
+      "likes": 195,
+      "postedAgo": "13小时前",
+      "title": "电信10亿Token，怎么加入WorkBuddy等AI工具 举一反三，看完这个，你就都会了#天翼AI #电信 #Token #宝藏经验分享计划",
+      "searchUrl": "https://www.douyin.com/search/%E7%A8%8B%E5%BA%8F%E5%91%98%E6%99%9A%E6%9E%AB%20%E7%94%B5%E4%BF%A110%E4%BA%BFToken%20%E6%80%8E%E4%B9%88%E5%8A%A0%E5%85%A5WorkBuddy%E7%AD%89AI%E5%B7%A5%E5%85%B7%20%E4%B8%BE%E4%B8%80%E5%8F%8D%E4%B8%89%20%E7%9C%8B%E5%AE%8C%E8%BF%99%E4%B8%AA%20%E4%BD%A0%E5%B0%B1%E9%83%BD%E4%BC%9A%E4%BA%86"
     }
+  ],
+  "mergedFrom": [
+    "dy-2026-12-13.json.bak-1797144299"
   ]
 }

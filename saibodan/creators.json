@@ -1,0 +1,45 @@
+{
+  "_note": "抖音巡检花名册。加人只需往 creators 里加一条；sec_uid 拿不到时留空，抓到后自动回填。",
+  "_updated": "2026-12-05",
+  "creators": [
+    {
+      "name": "星知然",
+      "sec_uid": "MS4wLjABAAAAWC29GG_pBKDt9WEFEzURDyUVwyvZW4wlciIdgtFI41ap6CIuVR9ASF2nEsF9q1h-",
+      "douyin_id": "xamwb8hfj",
+      "note": "免费token日报，更新不勤，和 egg•BAO 同源（也用赛博鸡蛋）",
+      "last_seen": "2026-12-02"
+    },
+    {
+      "name": "Soaring",
+      "sec_uid": "MS4wLjABAAAAYU_yZZgDJI0qijQQapTbMo6NhCsVkEg4_w741Bnq5BqpbZIMbDap074KyviYu5QK",
+      "douyin_id": "",
+      "author_uid": "422477116320206",
+      "seed_video": "7713793504123702547",
+      "note": "AI 福利羊毛 / Agent 自动化 / 开源工具。第8集：Meoo 秒悟(注册5000积分+每日2000)、Coarena(每日8点额度重置)、OpenKodo($10欢迎额度)；另有 千问办公/支付宝GLM 7天体验卡/Telnyx $5/百度搭子积分",
+      "last_seen": "2026-11-30"
+    },
+    {
+      "name": "阿颜玩 AI",
+      "sec_uid": "MS4wLjABAAAANYkjUF5t05uzVABGjg4C6f3njQ8KIr_oJbx5zXo15est3TSK5YtD5lTa8f1IAITT",
+      "douyin_id": "70339457297",
+      "note": "免费额度日报，每天实测；和 egg•BAO 同赛道",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "name": "数痴",
+      "sec_uid": "MS4wLjABAAAAmKsNgS66p_GyMXBh1zJjnUPBxQivD2nYoQqE2Sf4cREkIe1VuxVP5S_Q-1gv6ksc",
+      "douyin_id": "",
+      "seed_video": "7714947736365223222",
+      "note": "AI羊毛/免费额度速报（如 0元白嫖DeepSeek到12/16、Packet免绑卡、Fish Audio免费）",
+      "last_seen": "2026-12-06"
+    },
+    {
+      "name": "AI省力人",
+      "sec_uid": "MS4wLjABAAAAUnq0E5rrGDPATwSmkqUkAb4uW5FRNOPg-nv4nfqmGes",
+      "douyin_id": "",
+      "seed_video": "7715805849439964416",
+      "note": "每日AI羊毛汇总（TokenWatt×CodeRouter 0元、TRAE限免MiniMax-M4 等）",
+      "last_seen": "2026-12-06"
+    }
+  ]
+}
