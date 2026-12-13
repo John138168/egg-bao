@@ -1,9 +1,9 @@
 {
   "date": "2026-12-13",
-  "generatedAt": "2026-12-13T06:47:54.702Z",
+  "generatedAt": "2026-12-13T14:10:44.316Z",
   "counts": {
     "new": 0,
-    "changed": 0,
+    "changed": 2,
     "ended": 0,
     "net": 0
   },
@@ -49,5 +49,24 @@
       "score": 49
     }
   ],
-  "all": []
+  "all": [
+    {
+      "title": "魔搭 ModelScope 注册送 200 魔粒值，绑定阿里云账号每日再领 50",
+      "detail": "台账条件原写「绑定阿里云账号每日 50 魔粒，本次首页快照未列该条款」→ 官方 AIGC 图片生成页今日明确列出「绑阿里云账号，每日再加 5…",
+      "deal": "https://saibodan.com/deals/modelscope-free-magicpoints",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "OpenRouter 免费开放 Muse Ember 1.1（原 Tinsel Alpha 隐身模型，1M 上下文，:free 端点）",
+      "detail": "原 stealth/tinsel-alpha 端点 2026-12-08 后停止服务（当日官方模型 API endpoints 为空）→ 模…",
+      "deal": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 45
+    }
+  ]
 }

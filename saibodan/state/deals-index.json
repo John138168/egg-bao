@@ -2698,5 +2698,59 @@
     "deal": "https://saibodan.com/deals/github-copilot-fusion-30off",
     "url": "https://saibodan.com/deals/github-copilot-fusion-30off",
     "official": "https://docs.github.com/copilot/concepts/models/copilot-fusion"
+  },
+  {
+    "title": "12 个月 AI Pro / AI Plus 优惠（按地区开放）",
+    "deal": "https://saibodan.com/deals/google-student-ai-pro",
+    "url": "https://saibodan.com/deals/google-student-ai-pro",
+    "official": "https://one.google.com/ai-student"
+  },
+  {
+    "title": "fal FLUX 3 Max",
+    "deal": "https://saibodan.com/deals/fal-flux-3-max-free-weekend",
+    "url": "https://saibodan.com/deals/fal-flux-3-max-free-weekend",
+    "official": "https://fal.ai/flux-3-max"
+  },
+  {
+    "title": "注册送 200 魔粒值，绑定阿里云账号每日再领 50",
+    "deal": "https://saibodan.com/deals/modelscope-free-magicpoints",
+    "url": "https://saibodan.com/deals/modelscope-free-magicpoints",
+    "official": "https://www.modelscope.cn/"
+  },
+  {
+    "title": "免费开放 Muse Ember 1.1（原 Tinsel Alpha 隐身模型，1M 上下文，:free 端点）",
+    "deal": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
+    "url": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
+    "official": "https://openrouter.ai/meta/muse-ember-1.1:free"
+  },
+  {
+    "title": "AI 开发者计划：免费加入送 100 美元 AMD Developer Cloud 额度",
+    "deal": "https://saibodan.com/deals/amd-ai-developer-program-100-credits",
+    "url": "https://saibodan.com/deals/amd-ai-developer-program-100-credits",
+    "official": "https://developer.amd.com/ai-developer-program"
+  },
+  {
+    "title": "ChatGPT Plus ¥8 起",
+    "deal": "https://docs.saibodan.com/gpt/",
+    "url": "https://docs.saibodan.com/gpt/",
+    "official": ""
+  },
+  {
+    "title": "Meta Muse ¥3.3 起",
+    "deal": "https://docs.saibodan.com/muse/",
+    "url": "https://docs.saibodan.com/muse/",
+    "official": ""
+  },
+  {
+    "title": "fal Seedance 2.5：付费订阅最多赠 1250 条视频",
+    "deal": "https://saibodan.com/deals/fal-seedance-2-5-free-weekend",
+    "url": "https://saibodan.com/deals/fal-seedance-2-5-free-weekend",
+    "official": "https://fal.ai/seedance-2.5"
+  },
+  {
+    "title": "OpenRouter 免费开放 Muse Ember 1.1（原 Tinsel Alpha 隐身模型，1M 上下文，:free 端点）",
+    "deal": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
+    "url": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
+    "official": "https://openrouter.ai/meta/muse-ember-1.1:free"
   }
 ]

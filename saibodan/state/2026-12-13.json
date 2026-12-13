@@ -3,12 +3,68 @@
   "episode": "https://saibodan.com/episodes/deals-2026-12-13",
   "counts": {
     "freeApis": 97,
-    "rankRows": 280
+    "rankRows": 282
   },
   "changes": {
     "new": [],
-    "changed": [],
-    "ended": []
+    "changed": [
+      {
+        "title": "OpenCode Console 按量付费与限时免费模型",
+        "detail": "免费模型由 13 款减为 12 款：Seaglass Alpha Free 已从官方免费名单移除，其余 12 款与 GLM-5.3/Deep…",
+        "deal": "https://saibodan.com/deals/opencode-go",
+        "official": ""
+      },
+      {
+        "title": "Google 学生 12 个月 AI Pro / AI Plus 优惠（按地区开放）",
+        "detail": "台账原「美国学生 12 个月 Google AI Pro 免费试用」→ 官方页今日改为「12 个月 Google AI Plus 试用」+「…",
+        "deal": "https://saibodan.com/deals/google-student-ai-pro",
+        "official": ""
+      },
+      {
+        "title": "Command Code GOAT 套餐（$10/月含 $100 额度）",
+        "detail": "免费模型由 6 个减为 5 个：SubQ Savant 1.4 免费期 2026-12-13 00:00 UTC 到点结束并被页面移除，其余…",
+        "deal": "https://saibodan.com/deals/commandcode-goat-plan",
+        "official": ""
+      },
+      {
+        "title": "fal FLUX 3 Max",
+        "detail": "40% 折扣（720p $0.102/秒，至 2026-12-07）→ 35% 折扣（720p $0.1105/秒，至 2026-12-31…",
+        "deal": "https://saibodan.com/deals/fal-flux-3-max-free-weekend",
+        "official": "https://fal.ai/flux-3-max"
+      },
+      {
+        "title": "魔搭 ModelScope 注册送 200 魔粒值，绑定阿里云账号每日再领 50",
+        "detail": "台账条件原写「绑定阿里云账号每日 50 魔粒，本次首页快照未列该条款」→ 官方 AIGC 图片生成页今日明确列出「绑阿里云账号，每日再加 5…",
+        "deal": "https://saibodan.com/deals/modelscope-free-magicpoints",
+        "official": ""
+      },
+      {
+        "title": "OpenRouter 免费开放 Muse Ember 1.1（原 Tinsel Alpha 隐身模型，1M 上下文，:free 端点）",
+        "detail": "原 stealth/tinsel-alpha 端点 2026-12-08 后停止服务（当日官方模型 API endpoints 为空）→ 模…",
+        "deal": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
+        "official": ""
+      },
+      {
+        "title": "fal Nano Banana 3：免费 5 图 + 2 视频",
+        "detail": "删除「Google Flow 只对付费开放」的无依据表述：官方原文写 Google Flow 对普通用户开放、AI Pro/Ultra 订阅…",
+        "deal": "https://saibodan.com/deals/fal-nano-banana-3-free-images",
+        "official": "https://fal.ai/nano-banana-3"
+      },
+      {
+        "title": "AMD AI 开发者计划：免费加入送 100 美元 AMD Developer Cloud 额度",
+        "detail": "有效期口径补齐：原「官方未写截止日」→ 官方条款写明 $100 额度自激活/账号创建起 30 天内到期",
+        "deal": "https://saibodan.com/deals/amd-ai-developer-program-100-credits",
+        "official": ""
+      }
+    ],
+    "ended": [
+      {
+        "title": "Powerdrill Bloom 限时 8 折（至 12-12）",
+        "detail": "Powerdrill Bloom 限时 8 折，12/12 截止（Pro 年付首年 $159.20）",
+        "deal": "https://saibodan.com/deals/powerdrill-super-sale-20off",
+        "official": "https://powerdrill.ai/pricing"
+      }
+    ]
   },
   "freeApis": [
     {
@@ -193,7 +249,7 @@
     },
     {
       "href": "https://docs.saibodan.com/gpt/",
-      "name": "ChatGPT Plus ¥15.5 起",
+      "name": "ChatGPT Plus ¥8 起",
       "value": "日抛体验和自有账号开通方案，详情见条目页",
       "change": "flat",
       "changeMark": "→",
@@ -203,7 +259,7 @@
     {
       "href": "https://docs.saibodan.com/gemini-student/",
       "name": "日区 Gemini 学生价 ¥60 起",
-      "value": "古法手搓认证（手搓对接群 1138949478，也可进交流二群 374054786 看公告），人工通过率 90% 以上；学生认证渠道三 60 元/次慢速通道",
+      "value": "古法手搓认证（手搓对接二群 487037222，也可进交流二群 374054786 看公告），人工通过率 90% 以上；学生认证渠道三 60 元/次慢速通道，另附 DIY 手搓流程参考",
       "change": "flat",
       "changeMark": "→",
       "tag": "订阅参考",
@@ -211,7 +267,7 @@
     },
     {
       "href": "https://docs.saibodan.com/muse/",
-      "name": "Meta Muse ¥3.8 起",
+      "name": "Meta Muse ¥3.3 起",
       "value": "10 亿 Token 起，订阅档位见条目页",
       "change": "flat",
       "changeMark": "→",
@@ -231,8 +287,8 @@
       "href": "https://saibodan.com/deals/openai-api-credits-benefit",
       "name": "ChatGPT Pro/Business 每月附赠 API 额度（最高 $500）",
       "value": "每月最高 $500 API 额度",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "订阅",
       "deal": "https://saibodan.com/deals/openai-api-credits-benefit"
     },
@@ -240,8 +296,8 @@
       "href": "https://saibodan.com/deals/cline-pass",
       "name": "ClinePass 订阅",
       "value": "ClinePass $9.99/月，同价用量达标准 API 的 2–5 倍",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "订阅",
       "deal": "https://saibodan.com/deals/cline-pass"
     },
@@ -249,8 +305,8 @@
       "href": "https://saibodan.com/deals/notion-business-plan-trial",
       "name": "Notion Business Plan 试用（含 Notion AI）",
       "value": "Notion Business 试用含 Notion AI：需专业域名、网页或桌面端启动，试用 14 或 30 天视优惠而定，填过支付方式到期自动续订",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "订阅",
       "deal": "https://saibodan.com/deals/notion-business-plan-trial"
     },
@@ -258,8 +314,8 @@
       "href": "https://saibodan.com/deals/google-ai-plan-cloud-credits",
       "name": "Google AI Pro / Ultra 每月附赠 Google Cloud 额度，可在 AI Studio 领取",
       "value": "每月附赠API额度",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "订阅",
       "deal": "https://saibodan.com/deals/google-ai-plan-cloud-credits"
     },
@@ -267,8 +323,8 @@
       "href": "https://saibodan.com/deals/devin-swe2-free",
       "name": "Devin SWE 模型：Pro 档订阅免费用",
       "value": "Pro 档（20 美元/月）订阅用户可免费使用 SWE-2；免费档不含",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "订阅",
       "deal": "https://saibodan.com/deals/devin-swe2-free"
     },
@@ -276,8 +332,8 @@
       "href": "https://saibodan.com/deals/github-ghas-team-trial",
       "name": "GitHub Advanced Security 自助试用（GitHub Team 组织 owner，免费 30 天）",
       "value": "30 天免费评估私有仓库代码与密钥安全",
-      "change": "up",
-      "changeMark": "↑1",
+      "change": "flat",
+      "changeMark": "→",
       "tag": "订阅",
       "deal": "https://saibodan.com/deals/github-ghas-team-trial"
     },
@@ -354,22 +410,22 @@
       "deal": "https://saibodan.com/deals/conductor-muse-ember-free"
     },
     {
+      "href": "https://saibodan.com/deals/fal-seedance-2-5-free-weekend",
+      "name": "fal Seedance 2.5：付费订阅最多赠 1250 条视频",
+      "value": "需付费订阅 fal 套餐，最多赠 1250 条 Seedance 2.5 视频，官方未写截止日。",
+      "change": "mod",
+      "changeMark": "变动",
+      "tag": "需付费",
+      "deal": "https://saibodan.com/deals/fal-seedance-2-5-free-weekend"
+    },
+    {
       "href": "https://saibodan.com/deals/google-ai-ultra-coding-agents-pilot",
       "name": "Google AI Ultra 订阅在 7 款编码 Agent 内试用 Gemini 4（独立月度额度，至 2027-01-09）",
       "value": "Ultra 订阅多一份月度额度",
-      "change": "flat",
-      "changeMark": "→",
+      "change": "down",
+      "changeMark": "↓1",
       "tag": "需付费",
       "deal": "https://saibodan.com/deals/google-ai-ultra-coding-agents-pilot"
-    },
-    {
-      "href": "https://saibodan.com/deals/google-maps-demo-key",
-      "name": "Google Maps Demo Key 免费试用：每 API 每天 100 次请求、无需绑卡",
-      "value": "每天 100 次/API 免费",
-      "change": "flat",
-      "changeMark": "→",
-      "tag": "需付费",
-      "deal": "https://saibodan.com/deals/google-maps-demo-key"
     },
     {
       "href": "https://saibodan.com/deals/github-student-pack",
@@ -887,14 +943,14 @@
   ],
   "homeQuick": [
     "今日更新",
-    "12月12日",
+    "12月13日",
     "状态变动：新增",
-    "3",
+    "0",
     "· 更新",
-    "10",
+    "9",
     "· 结束",
     "1",
     "往期归档 →",
-    "Fusion 用量模型费 7 折…"
+    "需付费订阅 fal 套餐…"
   ]
 }
