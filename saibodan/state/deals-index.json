@@ -2752,5 +2752,35 @@
     "deal": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
     "url": "https://saibodan.com/deals/openrouter-tinsel-alpha-free",
     "official": "https://openrouter.ai/meta/muse-ember-1.1:free"
+  },
+  {
+    "title": "学生 Vibe Education（验证学生 $0，最长 12 个月）",
+    "deal": "https://saibodan.com/deals/mistral-student",
+    "url": "https://saibodan.com/deals/mistral-student",
+    "official": "https://chat.mistral.ai/upgrade/student"
+  },
+  {
+    "title": "Free Plan 每月 100 免费多媒体渲染 Credits",
+    "deal": "https://saibodan.com/deals/orshot-free-plan",
+    "url": "https://saibodan.com/deals/orshot-free-plan",
+    "official": "https://orshot.com/pricing"
+  },
+  {
+    "title": "新组织约 10 次 PR 免费托管代码评审",
+    "deal": "https://saibodan.com/deals/proofline-free-month",
+    "url": "https://saibodan.com/deals/proofline-free-month",
+    "official": "https://proofline.sh/pricing"
+  },
+  {
+    "title": "Proofline 新组织约 10 次 PR 免费托管代码评审",
+    "deal": "https://saibodan.com/deals/proofline-free-month",
+    "url": "https://saibodan.com/deals/proofline-free-month",
+    "official": "https://proofline.sh/pricing"
+  },
+  {
+    "title": "Mistral 学生 Vibe Education（验证学生 $0，最长 12 个月）",
+    "deal": "https://saibodan.com/deals/mistral-student",
+    "url": "https://saibodan.com/deals/mistral-student",
+    "official": "https://chat.mistral.ai/upgrade/student"
   }
 ]
