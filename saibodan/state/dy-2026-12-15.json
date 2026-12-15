@@ -1,33 +1,11 @@
 {
   "date": "2026-12-15",
-  "fetchedAt": "2026-12-15T07:33:20.332Z",
-  "source": "博主主页 + 真视频页发布时间核验（24h 硬过滤）",
-  "count": 2,
+  "fetchedAt": "2026-12-15T11:04:04.777Z",
+  "source": "douyin search (publish_time=1) · keywords: 薅羊毛/薅token/token羊毛/赛博鸡蛋/赛博token/赛博/鸡蛋/免费token/免费额度/白嫖AI/AI羊毛/大模型免费",
+  "count": 0,
   "droppedVsYesterday": 0,
   "prevDate": "2026-12-14",
-  "items": [
-    {
-      "author": "星知然",
-      "id": "7719425458261003556",
-      "publishedAt": "2026-12-15 15:13",
-      "likes": 10,
-      "title": "【免费token 日报|12月15日】 workbuddy国际版限免deepseek-flash 1214至月底，每个账号日均有5kw的token deepseek我喜欢你，1214不赖 希望明年可以用上pro！ #deepseek",
-      "ageHours": 1.5,
-      "postedAgo": "1小时前",
-      "awemeId": "7719425458261003556",
-      "searchUrl": "https://www.douyin.com/video/7719425458261003556"
-    },
-    {
-      "author": "Soaring",
-      "id": "7719394712892935592",
-      "publishedAt": "2026-12-15 13:14",
-      "likes": 17,
-      "title": "DeepSeek V4.1 Flash 1214 四大免费额度渠道实测！Magpie 接入速度对比 #DeepSeekV41Flash1214 #Magpie #workbuddy#商汤小浣熊#asari",
-      "ageHours": 3.5,
-      "postedAgo": "3小时前",
-      "awemeId": "7719394712892935592",
-      "searchUrl": "https://www.douyin.com/video/7719394712892935592"
-    }
-  ],
-  "mergedAt": "2026-12-15T08:41:30.149Z"
+  "items": [],
+  "verifiedAt": "2026-12-15T11:04:06.612Z",
+  "droppedByAge": 0
 }
