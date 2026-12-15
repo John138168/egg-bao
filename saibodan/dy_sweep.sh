@@ -28,9 +28,15 @@ KEYWORDS=(
   "ai%E7%BE%8A%E6%AF%9B"                    # ai羊毛
   "%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%85%8D%E8%B4%B9"  # 大模型免费
 )
-EX='(()=>{const out=[];for(const e of document.querySelectorAll("div")){if(e.children.length>6)continue;const t=(e.innerText||"").replace(/\n+/g," | ").trim();if(t.length>25&&t.length<900)out.push(t)}const u=[...new Set(out)].filter(t=>!/备案|许可证|举报|版权|营业执照|用户服务协议/.test(t));return JSON.stringify(u)})()'
+EX='(()=>{const P=String.fromCharCode(124);const out=[];const seen={};const bad=["备案","许可证","举报","版权","营业执照","用户服务协议"];for(const e of document.querySelectorAll("[id^=waterfall_item_]")){const id=e.id.replace("waterfall_item_","");if(seen[id])continue;let t=(e.innerText||"").replace(/\n+/g," "+P+" ").trim();if(t.length<25)continue;if(t.length>900)continue;let hit=false;for(const w of bad){if(t.indexOf(w)>=0){hit=true;break}}if(hit)continue;seen[id]=1;out.push({id:id,t:t})}return JSON.stringify(out)})()'
+# 真视频页取「发布时间：YYYY-MM-DD HH:MM」（搜索卡片只有「13小时前」这种相对文案，不可信）
+DTJS='(()=>{const b=document.body.innerText;const t=(b?b:"").replace(/\s+/g," ");const m=t.match(/发布时间[：:] *([0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2})/);if(m)return m[1];return ""})()'
 
 mkdir -p .cache state
+# 每次跑批清缓存：跨天复用会把「13小时前」的旧卡片当成今天新闻反复吐出来（12-15 事故根因）
+TS=$(date +%s)
+[ -f .cache/dy_all.jsonl ] && mv .cache/dy_all.jsonl ".cache/dy_all.jsonl.bak-$TS"
+rm -f .cache/dy.json
 
 # 1) 浏览器必须连着；没连就自动把 Chrome 拉起来，等扩展连上
 connected() { alma browser status 2>/dev/null | grep -q '"connected": true'; }
@@ -65,12 +71,21 @@ fi
 echo "[*] 用标签页 $TAB 抓 $D"
 
 # 3) 逐个关键词扫（结果追加到缓存，dy_parse.js 负责去重）
+#    12-15 起加节流：连扫会被抖音拦成验证/空页，空页重试一次并降速
 for kw in "${KEYWORDS[@]}"; do
-  alma browser goto "$TAB" "https://www.douyin.com/search/$kw?publish_time=1" >/dev/null 2>&1
-  sleep 7
+  for try in 1 2; do
+    alma browser goto "$TAB" "https://www.douyin.com/search/$kw?publish_time=1" >/dev/null 2>&1
+    sleep 9
+    LEN=$(alma browser eval "$TAB" "document.body.innerText.length" 2>/dev/null | tail -1 | tr -dc '0-9')
+    if [ -z "${LEN:-}" ]; then LEN=0; fi
+    if [ "$LEN" -ge 200 ]; then break; fi
+    echo "  ! $kw 返回空页($LEN 字节)，被限流，等 45s 重试"
+    sleep 45
+  done
   alma browser eval "$TAB" "$EX" >> .cache/dy_all.jsonl 2>&1
   echo >> .cache/dy_all.jsonl
   echo "  - $kw 完成"
+  sleep 8
 done
 
 # 4) 解析（自带跟昨天去重）
@@ -81,6 +96,23 @@ bash scrape_creators.sh "$D" >/dev/null 2>&1 || true
 
 # 4.6) 可用性终筛：只留能落地的免费羊毛（剔教程/开会员/吐槽/传闻）
 RUN_TS=$(date +%s) node dy_useful_filter.js "$D" || true
+
+# 4.7) 真实发布时间核验：逐条打开真视频页抓「发布时间」，>24h 或取不到日期一律剔除
+: > .cache/_stamps.tsv
+node dy_stamp.js list "$D" > .cache/_todo.tsv 2>/dev/null || true
+if [ -s .cache/_todo.tsv ]; then
+  STAB=$(alma browser open "https://www.douyin.com/" 2>/dev/null | sed -n 's/.*\[\([0-9]*\)\].*/\1/p')
+  if [ -z "${STAB:-}" ]; then STAB="$TAB"; fi
+  while IFS=$'\t' read -r idx aid; do
+    [ -z "${aid:-}" ] && continue
+    alma browser goto "$STAB" "https://www.douyin.com/video/$aid" >/dev/null 2>&1
+    sleep 6
+    DT=$(alma browser eval "$STAB" "$DTJS" 2>/dev/null | tr -d '\r' | tail -1)
+    printf '%s\t%s\n' "$idx" "$DT" >> .cache/_stamps.tsv
+    echo "  · 时间核验 $aid → ${DT:-（空）}"
+  done < .cache/_todo.tsv
+fi
+node dy_stamp.js apply "$D" || true
 
 # 5) 拷进蛋报仓库
 cp "state/dy-$D.json" ../egg-daily/saibodan/state/ || exit 5

@@ -66,7 +66,12 @@ const kept = [];
 for (const it of (j.items || [])) {
   const title = it.title || '';
   // 1) 可用性
-  if (!(KEEP_FREE.test(title) && CONCRETE.test(title) && !DROP.test(title))) continue;
+  //    已用真视频页核过发布时间的条目（it.publishedAt），额度门槛放宽：
+  //    博主日报类标题常写「四大免费额度渠道」「限免」而不带具体数字，这类恰恰是干货。
+  const concrete = it.publishedAt
+    ? /(免费|限免|限时|白嫖|0\s*元|额度|积分|token|Token|TOKEN|免\s*Key|送|福利|羊毛)/i.test(title)
+    : CONCRETE.test(title);
+  if (!(KEEP_FREE.test(title) && concrete && !DROP.test(title))) continue;
   if (TUT.test(title) && !QUOTA.test(title)) continue; // 纯教程无额度 → 剔
   // 2) 24 小时新鲜度（委托方口径：X小时前 ≤24 留，X天前 砍）。
   //    不再按「今天 0 点」硬切：09:00 跑批会把昨晚 20:00 发的真羊毛（13 小时前）误杀。
@@ -86,5 +91,6 @@ for (const it of (j.items || [])) {
   kept.push(it);
 }
 j.items = kept;
+j.count = kept.length;
 fs.writeFileSync(p, JSON.stringify(j, null, 2));
 console.log('[useful+24h] ' + before + ' → ' + j.items.length + ' 条（' + p + '）');

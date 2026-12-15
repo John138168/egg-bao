@@ -17,19 +17,22 @@ fs.mkdirSync(STATE, { recursive: true });
 
 const today = process.argv[2] || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 
+// 只读「本次 run 的抓取缓存」。旧的 .cache/dy.json（12-04 遗留）会反复吐出 11 天前的旧新闻，
+// 2026-12-15 起彻底废弃；dy_all.jsonl 若不是今天写的也拒绝使用。
 function readAll() {
   const chunks = [];
-  const one = path.join(CACHE, 'dy.json');
-  if (fs.existsSync(one)) {
-    try { chunks.push(JSON.parse(fs.readFileSync(one, 'utf8'))); } catch (e) {}
-  }
   const many = path.join(CACHE, 'dy_all.jsonl');
-  if (fs.existsSync(many)) {
-    for (const line of fs.readFileSync(many, 'utf8').split('\n')) {
-      const s = line.trim();
-      if (!s) continue;
-      try { chunks.push(JSON.parse(s)); } catch (e) {}
-    }
+  if (!fs.existsSync(many)) return [];
+  const st = fs.statSync(many);
+  const todayStart = new Date(today + 'T00:00:00+08:00').getTime();
+  if (st.mtimeMs < todayStart - 12 * 3600e3) {
+    console.warn(`[!] 抓取缓存过旧（${new Date(st.mtimeMs).toISOString()}），本次不解析旧数据`);
+    return [];
+  }
+  for (const line of fs.readFileSync(many, 'utf8').split('\n')) {
+    const s = line.trim();
+    if (!s) continue;
+    try { chunks.push(JSON.parse(s)); } catch (e) {}
   }
   return chunks.flat();
 }
@@ -51,8 +54,10 @@ const seen = new Set();
 const items = [];
 
 for (const raw of readAll()) {
-  if (typeof raw !== 'string') continue;
-  const m = raw.match(CARD);
+  const cardText = typeof raw === 'string' ? raw : (raw && raw.t);
+  const awemeId = (raw && typeof raw === 'object' && raw.id) ? String(raw.id) : null;
+  if (!cardText) continue;
+  const m = cardText.match(CARD);
   if (!m) continue;
   const [, dur, plays, body, author, when] = m;
   const title = norm(body);
@@ -71,7 +76,8 @@ for (const raw of readAll()) {
     likes: Number(plays) || 0,
     postedAgo: norm(when),
     title,
-    searchUrl: 'https://www.douyin.com/search/' + encodeURIComponent(q || title.slice(0, 12)),
+    awemeId,
+    searchUrl: awemeId ? ('https://www.douyin.com/video/' + awemeId) : 'https://www.douyin.com/search/' + encodeURIComponent(q || title.slice(0, 12)),
   });
 }
 
