@@ -36,7 +36,8 @@ const before = (j.items || []).length;
 j.items = (j.items || []).filter(it => {
   const m = /(\d+)\s*小时前/.exec(it.postedAgo || '');
   if (!m) return !/天前/.test(it.postedAgo || '');
-  return runTs - (+m[1]) * 3600 >= todayStart;
+  // 委托方口径：24 小时内都算新鲜（不再按今天 0 点硬切，避免 09:00 跑批误杀昨晚发的）
+  return (+m[1]) <= 24;
 });
 fs.writeFileSync(p, JSON.stringify(j, null, 2));
 console.log('[render-guard] 抖音 ' + before + ' → ' + j.items.length + ' 条（只留今天发布的）');
