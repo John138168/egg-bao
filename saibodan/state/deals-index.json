@@ -2782,5 +2782,47 @@
     "deal": "https://saibodan.com/deals/mistral-student",
     "url": "https://saibodan.com/deals/mistral-student",
     "official": "https://chat.mistral.ai/upgrade/student"
+  },
+  {
+    "title": "Workers AI 每日免费额度",
+    "deal": "https://saibodan.com/deals/cloudflare-workers-ai",
+    "url": "https://saibodan.com/deals/cloudflare-workers-ai",
+    "official": "https://dash.cloudflare.com/?to=/:account/workers-ai"
+  },
+  {
+    "title": "免费层限速",
+    "deal": "https://saibodan.com/deals/groq-free-tier",
+    "url": "https://saibodan.com/deals/groq-free-tier",
+    "official": "https://console.groq.com/keys"
+  },
+  {
+    "title": "新用户免费 100 万 tokens（含 GLM-5.4、Kimi K3.1 Pro、MiniMax-M4 等）",
+    "deal": "https://saibodan.com/deals/tencent-tokenhub-free-tokens",
+    "url": "https://saibodan.com/deals/tencent-tokenhub-free-tokens",
+    "official": "https://cloud.tencent.com/product/hunyuan/pricing"
+  },
+  {
+    "title": "节日加赠：DeepSeek V4.1 Flash 免费至 12 月底（新版本 V4.1-Flash-1214）",
+    "deal": "https://saibodan.com/deals/workbuddy-deepseek-v41-flash-holiday-free",
+    "url": "https://saibodan.com/deals/workbuddy-deepseek-v41-flash-holiday-free",
+    "official": "https://x.com/WorkBuddy_AI"
+  },
+  {
+    "title": "ChatGPT Plus ¥8.5 起",
+    "deal": "https://docs.saibodan.com/gpt/",
+    "url": "https://docs.saibodan.com/gpt/",
+    "official": ""
+  },
+  {
+    "title": "Freebuff 免费 AI：广告支持的编程 Agent、聊天与建站工具（无需订阅/绑卡/API Key）",
+    "deal": "https://saibodan.com/deals/freebuff-free-unlimited-ai",
+    "url": "https://saibodan.com/deals/freebuff-free-unlimited-ai",
+    "official": "https://freebuff.com/"
+  },
+  {
+    "title": "WorkBuddy 节日加赠：DeepSeek V4.1 Flash 免费至 12 月底（新版本 V4.1-Flash-1214）",
+    "deal": "https://saibodan.com/deals/workbuddy-deepseek-v41-flash-holiday-free",
+    "url": "https://saibodan.com/deals/workbuddy-deepseek-v41-flash-holiday-free",
+    "official": "https://x.com/WorkBuddy_AI"
   }
 ]
