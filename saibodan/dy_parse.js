@@ -121,7 +121,7 @@ items.sort((x, y) => {
 const out = {
   date: today,
   fetchedAt: new Date().toISOString(),
-  source: 'douyin search (publish_time=1) · keywords: 免费token/免费额度/白嫖AI/AI羊毛',
+  source: 'douyin search (publish_time=1) · keywords: 薅羊毛/薅token/token羊毛/赛博鸡蛋/赛博token/赛博/鸡蛋/免费token/免费额度/白嫖AI/AI羊毛/大模型免费',
   count: items.length,
   droppedVsYesterday: dropped,
   prevDate,

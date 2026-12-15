@@ -68,10 +68,10 @@ for (const it of (j.items || [])) {
   // 1) 可用性
   if (!(KEEP_FREE.test(title) && CONCRETE.test(title) && !DROP.test(title))) continue;
   if (TUT.test(title) && !QUOTA.test(title)) continue; // 纯教程无额度 → 剔
-  // 2) 24 小时新鲜度 + 必须是「今天」发的（防凌晨跑批把昨天上午的算进今天）
+  // 2) 24 小时新鲜度（委托方口径：X小时前 ≤24 留，X天前 砍）。
+  //    不再按「今天 0 点」硬切：09:00 跑批会把昨晚 20:00 发的真羊毛（13 小时前）误杀。
   const pa = it.postedAgo || '';
   const h = ageHours(pa);
-  if (postedBeforeToday(pa)) continue;                    // 发布时间落在昨天及以前 → 今天这页不该出现
   if (h !== null) { if (h > 24) continue; }               // 明确 X 小时前
   else if (/天前/.test(pa)) continue;                     // X 天前
   else {
