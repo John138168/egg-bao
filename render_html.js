@@ -187,6 +187,11 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a4a;ma
 .entry .ecard p{margin:0;color:#7a6a4a;font-size:12.5px;line-height:1.6}
 .entry .ecard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .entry .ecard .btn{padding:5px 10px;font-size:12px}
+.entry .wb-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:180px;overflow-y:auto}
+.entry .wb-list li{font-size:12px;line-height:1.5}
+.entry .wb-list a{color:#2f6fb0;text-decoration:none;border-bottom:1px dotted #9fc3e0}
+.entry .wb-list a:hover{color:#b8860b;border-bottom-color:#b8860b}
+.entry .muted{color:#a99a7d;font-size:12px}
 @media(max-width:760px){.entry{grid-template-columns:1fr}}
 .foot{margin-top:44px;color:#9c8a66;font-size:12.5px;border-top:1px solid #e6d9bd;padding-top:16px}
 .foot a{color:#7a6a4a}
@@ -697,11 +702,27 @@ ${b.rows.join('\n')}
 }
 
 // ===== 羊毛入口（薅羊毛导航：从哪进、干什么） =====
+// 读取微博参与记录（URL|博主|奖品），每条生成可点链接
+const WB_JOINED = path.join(ROOT, '..', 'wb_lottery', 'wb_joined.txt');
+let wbRows = [];
+try {
+  const wbLines = fs.readFileSync(WB_JOINED, 'utf8').split('\n').filter(Boolean);
+  wbRows = wbLines.map(line => {
+    const [u, author, prize] = line.split('|');
+    return `<li><a href="${u}" target="_blank" rel="noopener">${author || '微博抽奖'} · ${prize || ''}</a></li>`;
+  });
+} catch (e) { /* 无记录文件则留空 */ }
+const wbCount = wbRows.length;
+const wbList = wbRows.length
+  ? `<ul class="wb-list">${wbRows.join('')}</ul>`
+  : '<p class="muted">暂无参与记录</p>';
+
 page.push(`<h2>羊毛入口</h2><div class="entry">
 <div class="ecard">
 <span class="etag">微博抽奖</span>
 <h4>关注 + 转发抽实物礼品</h4>
-<p>自动参与微博品牌官号「关注+转发送实物」抽奖。已自动参与 <b>8</b> 场（影石/华硕/荣耀/可口可乐×2/三福/海璞诺/麦子哥哥），中奖后填收货信息即可。</p>
+<p>自动参与微博品牌官号「关注+转发送实物」抽奖。已自动参与 <b>${wbCount}</b> 场，中奖后填收货信息即可。点击下方链接可直接打开对应抽奖。</p>
+${wbList}
 <div class="acts">
 <a class="btn" href="https://weibo.com/" target="_blank" rel="noopener">进微博 →</a>
 </div>
