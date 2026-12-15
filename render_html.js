@@ -188,7 +188,8 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a4a;ma
 .entry .ecard .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .entry .ecard .btn{padding:5px 10px;font-size:12px}
 .entry .wb-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:180px;overflow-y:auto}
-.entry .wb-list li{font-size:12px;line-height:1.5}
+.entry .wb-list li{font-size:12px;line-height:1.5;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.entry .wb-list .dl{font-style:normal;font-size:11px;color:#b8860b;white-space:nowrap}
 .entry .wb-list a{color:#2f6fb0;text-decoration:none;border-bottom:1px dotted #9fc3e0}
 .entry .wb-list a:hover{color:#b8860b;border-bottom-color:#b8860b}
 .entry .muted{color:#a99a7d;font-size:12px}
@@ -717,6 +718,22 @@ const wbList = wbRows.length
   ? `<ul class="wb-list">${wbRows.join('')}</ul>`
   : '<p class="muted">暂无参与记录</p>';
 
+// 微博羊毛：读 wb_deals.json（巡检落盘的抓取活动，含 deadline 开奖时间），过了开奖时间自动隐藏
+const WB_DEALS = path.join(ROOT, '..', 'wb_lottery', 'wb_deals.json');
+let woolRows = [];
+try {
+  const d = JSON.parse(fs.readFileSync(WB_DEALS, 'utf8'));
+  const now = Date.now();
+  woolRows = (d.posts || [])
+    .filter(p => p.deadline && Date.parse(p.deadline) > now)   // 过了开奖时间 → 不显示
+    .sort((a, b) => Date.parse(a.deadline) - Date.parse(b.deadline))
+    .map(p => {
+      const dl = new Date(Date.parse(p.deadline) + 8 * 3600e3); // UTC+8 显示
+      const dls = `${dl.getUTCMonth() + 1}/${dl.getUTCDate()} ${String(dl.getUTCHours()).padStart(2, '0')}:${String(dl.getUTCMinutes()).padStart(2, '0')}`;
+      return `<li><a href="${p.url}" target="_blank" rel="noopener">${p.author || '微博'} · ${p.prize || '抽奖'}</a><i class="dl">开奖 ${dls}</i></li>`;
+    });
+} catch (e) { /* 无落盘文件则留空 */ }
+
 page.push(`<h2>羊毛入口</h2><div class="entry">
 <div class="ecard">
 <span class="etag">微博抽奖</span>
@@ -728,38 +745,27 @@ ${wbList}
 </div>
 </div>
 <div class="ecard">
-<span class="etag">阿里云彩蛋</span>
-<h4>安全智能助手 · 聊天掉彩蛋</h4>
-<p>阿里云安全智能助手聊天随机掉彩蛋（至 2026-12-31），抽中领实体/积分好礼。已领 2 次。</p>
+<span class="etag">微博羊毛</span>
+<h4>正在开奖 · 限时羊毛</h4>
+<p>巡检抓取到的进行中抽奖，按开奖时间排序；<b>过了开奖时间自动隐藏</b>。</p>
+${woolRows.length ? `<ul class="wb-list">${woolRows.join('')}</ul>` : '<p class="muted">暂无进行中的羊毛</p>'}
 <div class="acts">
-<a class="btn" href="https://www.aliyun.com/security/ai-agent" target="_blank" rel="noopener">进阿里云 →</a>
+<a class="btn" href="https://weibo.com/" target="_blank" rel="noopener">去微博 →</a>
 </div>
 </div>
-</div>`);
-
-page.push(`<h2>信息来源</h2><div class="src">
-<div><h4>每天真实抓取</h4>
-<a href="https://saibodan.com/" target="_blank">赛博鸡蛋（变动 + 免费榜）</a>
-<a href="https://www.douyin.com/user/MS4wLjABAAAAWC29GG_pBKDt9WEFEzURDyUVwyvZW4wlciIdgtFI41ap6CIuVR9ASF2nEsF9q1h-" target="_blank" rel="noopener">抖音博主 · 星知然</a>
-<a href="https://www.douyin.com/user/MS4wLjABAAAAYU_yZZgDJI0qijQQapTbMo6NhCsVkEg4_w741Bnq5BqpbZIMbDap074KyviYu5QK" target="_blank" rel="noopener">抖音博主 · Soaring</a>
-<a href="https://www.douyin.com/user/MS4wLjABAAAANYkjUF5t05uzVABGjg4C6f3njQ8KIr_oJbx5zXo15est3TSK5YtD5lTa8f1IAITT" target="_blank" rel="noopener">抖音博主 · 阿颜玩 AI</a>
-<a href="https://www.douyin.com/user/MS4wLjABAAAAmKsNgS66p_GyMXBh1zJjnUPBxQivD2nYoQqE2Sf4cREkIe1VuxVP5S_Q-1gv6ksc" target="_blank" rel="noopener">抖音博主 · 数痴</a>
-<a href="https://www.douyin.com/user/MS4wLjABAAAAUnq0E5rrGDPATwSmkqUkAb4uW5FRNOPg-nv4nfqmGes" target="_blank" rel="noopener">抖音博主 · AI省力人</a>
-<span style="color:#9c8a66">每条额度都回链到官方页面核验</span></div>
-<div><h4>官方注册入口</h4>
-<a href="https://open.bigmodel.cn/" target="_blank">智谱 BigModel</a>
-<a href="https://cloud.siliconflow.cn/" target="_blank">硅基流动</a>
-<a href="https://bailian.console.aliyun.com/" target="_blank">阿里百炼</a>
-<a href="https://console.volcengine.com/ark" target="_blank">火山方舟</a>
-<a href="https://console.bce.baidu.com/qianfan/" target="_blank">百度千帆</a>
-<a href="https://console.groq.com/keys" target="_blank">Groq</a>
-<a href="https://aistudio.google.com/apikey" target="_blank">Google AI Studio</a></div>
-<div><h4>口径</h4>
-<span>窗口：当日 00:00–19:00 (UTC+8)</span><br>
-<span>排序：额度量级 &gt; 是否免费 &gt; 模型数量</span><br>
-<span>排除：订阅制、纯付费、OpenCode 系列</span><br>
-<span>只收主流大模型：DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4（混元 4）</span><br>
-<span>零价判定：输入/输出价格都 = 0</span></div>
+<div class="ecard">
+<span class="etag">每天真实抓取</span>
+<h4>信息来源</h4>
+<p>额度都回链到官方页面核验，来源每天真实抓取。</p>
+<ul class="wb-list">
+<li><a href="https://saibodan.com/" target="_blank" rel="noopener">赛博鸡蛋（变动 + 免费榜）</a></li>
+<li><a href="https://www.douyin.com/user/MS4wLjABAAAAWC29GG_pBKDt9WEFEzURDyUVwyvZW4wlciIdgtFI41ap6CIuVR9ASF2nEsF9q1h-" target="_blank" rel="noopener">抖音博主 · 星知然</a></li>
+<li><a href="https://www.douyin.com/user/MS4wLjABAAAAYU_yZZgDJI0qijQQapTbMo6NhCsVkEg4_w741Bnq5BqpbZIMbDap074KyviYu5QK" target="_blank" rel="noopener">抖音博主 · Soaring</a></li>
+<li><a href="https://www.douyin.com/user/MS4wLjABAAAANYkjUF5t05uzVABGjg4C6f3njQ8KIr_oJbx5zXo15est3TSK5YtD5lTa8f1IAITT" target="_blank" rel="noopener">抖音博主 · 阿颜玩 AI</a></li>
+<li><a href="https://www.douyin.com/user/MS4wLjABAAAAmKsNgS66p_GyMXBh1zJjnUPBxQivD2nYoQqE2Sf4cREkIe1VuxVP5S_Q-1gv6ksc" target="_blank" rel="noopener">抖音博主 · 数痴</a></li>
+<li><a href="https://www.douyin.com/user/MS4wLjABAAAAUnq0E5rrGDPATwSmkqUkAb4uW5FRNOPg-nv4nfqmGes" target="_blank" rel="noopener">抖音博主 · AI省力人</a></li>
+</ul>
+</div>
 </div>`);
 
 // ===== 底部：往期历史（看有没有错过） =====
