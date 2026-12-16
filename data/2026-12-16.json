@@ -1,9 +1,9 @@
 {
   "date": "2026-12-16",
-  "generatedAt": "2026-12-15T20:00:54.340Z",
+  "generatedAt": "2026-12-16T01:07:14.079Z",
   "counts": {
     "new": 0,
-    "changed": 0,
+    "changed": 6,
     "ended": 0,
     "net": 0
   },
@@ -49,5 +49,60 @@
       "score": 49
     }
   ],
-  "all": []
+  "all": [
+    {
+      "title": "火山引擎方舟 Coding Plan 限时低价",
+      "detail": "活动表新增模型 deepseek-v4.1-flash-1214：2026-12-15 00:00:00 至 2027-01-31 23:5…",
+      "deal": "https://saibodan.com/deals/ark-coding-plan",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "硅基流动 免费模型与分时段价格",
+      "detail": "免费模型由 11 个减为 10 个：Xing4.1-Preview 不再免费，改为每百万 tokens ¥0.30 输入 / ¥1.20 输…",
+      "deal": "https://saibodan.com/deals/siliconflow-free-models",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "OpenRouter 免费模型与免费档限速",
+      "detail": "免费 :free 模型 13→14 个，新增 scaledown/toolcall-fast:free；零价条目 16→17 个；限速与充值…",
+      "deal": "https://saibodan.com/deals/openrouter-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "商汤日日新 Token Plan 公测期免费（¥0/月，最多 20 个 API Key）",
+      "detail": "免费档模型由 SenseNova 6.8 Flash 与 U1.6 Lite 更新为 SenseNova 6.9 Flash 与 U1.6 …",
+      "deal": "https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "扣子 Coze 个人免费版每日登录领 60 积分（2026-12-11 起更名 TRAE 轻量版）",
+      "detail": "每日登录限时翻倍（12-04 14:00 至 12-15 24:00 每天 120 积分）已到期，12-16 起恢复个人免费版每日登录 60…",
+      "deal": "https://saibodan.com/deals/coze-free-daily-credits",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "DeepAI Code：免费桌面端 AI 编程助手（11 款模型不限量 + 每日 250 Theos）",
+      "detail": "模型清单更新：15 家实验室共 32→33 款，用 Theos 的模型 21→22 款，新增 DeepSeek V4.1 Flash 121…",
+      "deal": "https://saibodan.com/deals/deepai-code-free-agent",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    }
+  ]
 }

@@ -2824,5 +2824,35 @@
     "deal": "https://saibodan.com/deals/workbuddy-deepseek-v41-flash-holiday-free",
     "url": "https://saibodan.com/deals/workbuddy-deepseek-v41-flash-holiday-free",
     "official": "https://x.com/WorkBuddy_AI"
+  },
+  {
+    "title": "Token Plan 公测期免费（¥0/月，最多 20 个 API Key）",
+    "deal": "https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta",
+    "url": "https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta",
+    "official": "https://www.sensenova.cn/token-plan"
+  },
+  {
+    "title": "个人免费版每日登录领 60 积分（2026-12-11 起更名 TRAE 轻量版）",
+    "deal": "https://saibodan.com/deals/coze-free-daily-credits",
+    "url": "https://saibodan.com/deals/coze-free-daily-credits",
+    "official": "https://docs.coze.cn/guides_20260119_coze_premium_upgraded"
+  },
+  {
+    "title": "Google Gemini Live 升级为可后台执行任务的智能体（Android/iOS 全球免费）",
+    "deal": "https://saibodan.com/deals/gemini-live-agentic-upgrade-free",
+    "url": "https://saibodan.com/deals/gemini-live-agentic-upgrade-free",
+    "official": "https://gemini.google/"
+  },
+  {
+    "title": "openKylin（开放麒麟）Token 中心每日签到领免费 Token（openKylin 3.0 预装）",
+    "deal": "https://saibodan.com/deals/openkylin-token-center-free-daily",
+    "url": "https://saibodan.com/deals/openkylin-token-center-free-daily",
+    "official": "https://www.openkylin.top/downloads/"
+  },
+  {
+    "title": "GitHub Copilot 自动代码审查 Adaptive 档费用 优惠价（付费套餐，至 12-31）",
+    "deal": "https://saibodan.com/deals/github-copilot-code-review-adaptive-30off",
+    "url": "https://saibodan.com/deals/github-copilot-code-review-adaptive-30off",
+    "official": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount"
   }
 ]
