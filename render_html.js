@@ -670,12 +670,14 @@ const aihotRows = aihotItems.map(it => krow({
 }, stableKey(it.url, it.title)));
 
 // 空榜整块不输出（tab + panel 都不出），总数按实际非空榜算
+// 例外：抖音羊毛榜常显（2026-12-16）。它一空整块消失，看起来像「功能没了」，
+// 实际是当天没有 24h 内的新内容；留一个空态提示比整块消失清楚。
 const boards = [];
-const addBoard = (id, name, hint, items, rows) => {
-  if (items.length) boards.push({ id, name, hint, items, rows });
+const addBoard = (id, name, hint, items, rows, alwaysShow) => {
+  if (items.length || alwaysShow) boards.push({ id, name, hint, items, rows, empty: !items.length });
 };
 addBoard('top', '今日 TOP 榜', '按额度量级排，只收纯免费（无订阅、无付费档）。点标题看站内详情。', ranked, topRows);
-addBoard('dy', '抖音羊毛榜', '抖音博主 24 小时内发的免费额度 / 羊毛，按点赞排。点标题跳回抖音看原视频。', dyItems, dyRows);
+addBoard('dy', '抖音羊毛榜', '抖音博主 24 小时内发的免费额度 / 羊毛，按点赞排。点标题跳回抖音看原视频。', dyItems, dyRows, true);
 addBoard('major', '大厂福利榜', '大厂官方给的免费额度，能直接跑主流模型（DeepSeek V4.1 / GLM-5.3 / Opus 5.5 / GPT-6 / Hy4）。', majorFree, freeRows(majorFree));
 addBoard('minor', '小厂福利榜', '中小厂的免费额度，也能跑主流模型，领之前先看一眼限额。', minorFree, freeRows(minorFree));
 addBoard('oversea', '海外福利榜', `赛博鸡蛋没覆盖到的海外官方源，长期有效那种。额度以官网为准，核验日期 ${(EXTRAS && EXTRAS.checked) || '—'}。`, exItems, exRows);

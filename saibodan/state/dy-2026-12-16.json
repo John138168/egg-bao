@@ -1,11 +1,24 @@
 {
   "date": "2026-12-16",
-  "fetchedAt": "2026-12-16T01:04:49.470Z",
-  "source": "douyin search (publish_time=1) · keywords: 薅羊毛/薅token/token羊毛/赛博鸡蛋/赛博token/赛博/鸡蛋/免费token/免费额度/白嫖AI/AI羊毛/大模型免费",
-  "count": 0,
+  "fetchedAt": "2026-12-16T08:24:29.663Z",
+  "source": "博主主页 + 真视频页发布时间核验（24h 硬过滤）",
+  "count": 1,
   "droppedVsYesterday": 0,
   "prevDate": "2026-12-15",
-  "items": [],
-  "verifiedAt": "2026-12-16T01:04:51.291Z",
+  "items": [
+    {
+      "author": "数痴",
+      "id": "7719766126326025506",
+      "publishedAt": "2026-12-16 13:15",
+      "likes": 2,
+      "title": "写着到1月31日，真截止是5000个名额 Sakana Code 送 10 美元额度，活动写到 2027 年 1 月 31 日，但只给先到的 5000 个账号。 另外：Gemini Decision 2 免费档输入免费；Agenta",
+      "ageHours": 3.3,
+      "postedAgo": "3小时前",
+      "awemeId": "7719766126326025506",
+      "searchUrl": "https://www.douyin.com/video/7719766126326025506"
+    }
+  ],
+  "mergedAt": "2026-12-16T08:30:42.341Z",
+  "verifiedAt": "2026-12-16T08:31:24.844Z",
   "droppedByAge": 0
 }
