@@ -2860,5 +2860,29 @@
     "deal": "https://docs.saibodan.com/muse/",
     "url": "https://docs.saibodan.com/muse/",
     "official": ""
+  },
+  {
+    "title": "fal Seedance 2.5：付费订阅最多赠 250 条视频",
+    "deal": "https://saibodan.com/deals/fal-seedance-2-5-free-weekend",
+    "url": "https://saibodan.com/deals/fal-seedance-2-5-free-weekend",
+    "official": "https://fal.ai/seedance-2.5"
+  },
+  {
+    "title": "免费档：视频生成、语音合成与 AI 生图工具免费用",
+    "deal": "https://saibodan.com/deals/magicshot-free-tools",
+    "url": "https://saibodan.com/deals/magicshot-free-tools",
+    "official": "https://magicshot.ai/pricing"
+  },
+  {
+    "title": "科大讯飞星火 DeepSeek-V4.1-Flash 优惠价（至 12-31）",
+    "deal": "https://saibodan.com/deals/xfyun-deepseek-v41-flash-50off",
+    "url": "https://saibodan.com/deals/xfyun-deepseek-v41-flash-50off",
+    "official": "https://maas.xfyun.cn/modelsquare"
+  },
+  {
+    "title": "defectly.ai 免费档：welcome credits + 公开仓库免费扫描",
+    "deal": "https://saibodan.com/deals/defectly-free-plan",
+    "url": "https://saibodan.com/deals/defectly-free-plan",
+    "official": "https://defectly.ai/pricing"
   }
 ]
