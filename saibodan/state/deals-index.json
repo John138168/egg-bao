@@ -2884,5 +2884,59 @@
     "deal": "https://saibodan.com/deals/defectly-free-plan",
     "url": "https://saibodan.com/deals/defectly-free-plan",
     "official": "https://defectly.ai/pricing"
+  },
+  {
+    "title": "Token Plan 个人版",
+    "deal": "https://saibodan.com/deals/qianfan-token-plan",
+    "url": "https://saibodan.com/deals/qianfan-token-plan",
+    "official": "https://cloud.baidu.com/product/codingplan.html"
+  },
+  {
+    "title": "免费档每月 1,000 credits（无需绑卡）",
+    "deal": "https://saibodan.com/deals/firecrawl-free-1000-credits",
+    "url": "https://saibodan.com/deals/firecrawl-free-1000-credits",
+    "official": "https://www.firecrawl.dev/app"
+  },
+  {
+    "title": "免费推理端点",
+    "deal": "https://saibodan.com/deals/nvidia-build-free-inference",
+    "url": "https://saibodan.com/deals/nvidia-build-free-inference",
+    "official": "https://build.nvidia.com/"
+  },
+  {
+    "title": "Cloud Sandboxes：sbx flex 免费起步送 $50 算力额度（$0.07/vCPU-小时），sbx+ 限时 $20/月含 $250 额度至 2027-01",
+    "deal": "https://saibodan.com/deals/docker-cloud-sandbox-250-credit",
+    "url": "https://saibodan.com/deals/docker-cloud-sandbox-250-credit",
+    "official": "https://www.docker.com/pricing/"
+  },
+  {
+    "title": "上线 HappyWan：12-20 前按订阅档位免费生成（最高 720p）",
+    "deal": "https://saibodan.com/deals/pika-happywan-daily-free-generations",
+    "url": "https://saibodan.com/deals/pika-happywan-daily-free-generations",
+    "official": "https://pika.art/"
+  },
+  {
+    "title": "Docker Cloud Sandboxes：sbx flex 免费起步送 $50 算力额度（$0.07/vCPU-小时），sbx+ $20/月含 $250 额度至 2027-01",
+    "deal": "https://saibodan.com/deals/docker-cloud-sandbox-250-credit",
+    "url": "https://saibodan.com/deals/docker-cloud-sandbox-250-credit",
+    "official": ""
+  },
+  {
+    "title": "日区 Gemini 学生价 ¥52 起",
+    "deal": "https://docs.saibodan.com/gemini-student/",
+    "url": "https://docs.saibodan.com/gemini-student/",
+    "official": ""
+  },
+  {
+    "title": "Meta Muse ¥4 起",
+    "deal": "https://docs.saibodan.com/muse/",
+    "url": "https://docs.saibodan.com/muse/",
+    "official": ""
+  },
+  {
+    "title": "Pika 上线 HappyWan：12-20 前按订阅档位免费生成（最高 720p）",
+    "deal": "https://saibodan.com/deals/pika-happywan-daily-free-generations",
+    "url": "https://saibodan.com/deals/pika-happywan-daily-free-generations",
+    "official": "https://pika.art/"
   }
 ]
