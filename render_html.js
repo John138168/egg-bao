@@ -78,7 +78,7 @@ for (const kind of ['new', 'changed', 'ended']) {
 
 // 可捡池（TOP 榜用）
 const pool = [], seen = new Set();
-const push = (it, kind, label) => {
+const push = (it, kind, label, arr = pool) => {
   const o = withOfficial(it);
   const title = o.title || o.name || '';
   const key = title.replace(/\s+/g, '');
@@ -89,7 +89,7 @@ const push = (it, kind, label) => {
   if (!isPureFree(it)) return; // 纯白嫖：剔订阅/付费档/折扣
   if (!isFresh(o.deal || o.href, title)) return; // 老条目默认不出
   seen.add(key);
-  pool.push({
+  arr.push({
     title, detail: o.detail || o.value || '',
     deal: o.deal || '', official: o.official || '',
     kind, kindName: label || kindMeta[kind].name,
@@ -97,10 +97,19 @@ const push = (it, kind, label) => {
     score: score({ title, detail: o.detail || o.value || '' }, kind),
   });
 };
+// 2026-12-19 改：今日 TOP 榜只收「今天有变动」的（新增 + 调整）。
+// 之前把 97 条在售全量也塞进池子里，排序恒定 → 每天 TOP30 一模一样（用户反馈）。
 for (const it of s.changes.new || []) push(it, 'new');
 for (const it of s.changes.changed || []) push(it, 'changed');
-for (const it of s.freeApis || []) push(it, 'changed', '在售');
-const ranked = pool.sort((a, b) => b.score - a.score);
+let ranked = pool.sort((a, b) => b.score - a.score);
+let topFallback = false;
+if (!ranked.length) {
+  // 当天 0 变动才回退到在售池（按额度量级取前 30），页面会标明是回退
+  const fb = [];
+  for (const it of s.freeApis || []) push(it, 'changed', '在售', fb);
+  ranked = fb.sort((a, b) => b.score - a.score).slice(0, 30);
+  topFallback = true;
+}
 const top5 = ranked.slice(0, 5);
 const next = ranked[5];
 
@@ -341,8 +350,8 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a4a;ma
 /* 追加补充：榜签名 / 长额度不挤爆整行 / 整行可点 */
 .ktag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #d9c08a;background:#f8f0dc;color:#b8860b;margin-bottom:6px;letter-spacing:.04em}
 .kb .kside{max-width:190px}
-/* 大厂/小厂的 value 是一整句说明，金色列给宽一点，免得被切成四五截 */
-.kb .kbpanel[data-board="major"] .kside,.kb .kbpanel[data-board="minor"] .kside{max-width:280px}
+/* 大小厂榜的 value 是一整句说明，金色列给宽一点，免得被切成四五截 */
+.kb .kbpanel[data-board="bigsmall"] .kside{max-width:280px}
 .kb .kquota{word-break:break-word;text-align:right}
 .kb .krow{cursor:pointer}
 @media(max-width:760px){.kb{padding:0 8px}.kbarrow{display:none}.kbcard{padding:18px 16px;min-height:auto}.krowhide{display:none}.kblist{max-height:none}.kbtabs{gap:6px}.kbtab{padding:6px 11px;font-size:12px}}
@@ -370,10 +379,7 @@ body{overflow-x:hidden}
 /* ==== 每榜主题色（不同榜不同配色，整页背景随之渐变）==== */
 .kbcard[data-board="top"]{--cardTop:#fdf8e6;--cardBot:#f9efce;--bd:#ecdcae;--acc:#b8860b;--bd2:#e3cd8a;--tagbg:#faf1d4;--rowhover:#faf3df;--rowbd:#f0e6cc;--ink:#3a2f1c;--meta:#8a7654;--knf:#fffdf6;--pagebg:#f7f0d8}
 .kbcard[data-board="dy"]{--cardTop:#f1f8f0;--cardBot:#e4f0e2;--bd:#cfe3cf;--acc:#4f8a5b;--bd2:#b9d8bb;--tagbg:#eef7ee;--rowhover:#eef6ed;--rowbd:#dcebdb;--ink:#24402a;--meta:#5e7e64;--knf:#f7fcf6;--pagebg:#e7f2e6}
-.kbcard[data-board="major"]{--cardTop:#f5f0fa;--cardBot:#ece4f5;--bd:#d8cbe8;--acc:#7a5ba8;--bd2:#c9b6e0;--tagbg:#f1eaf8;--rowhover:#f2ecf9;--rowbd:#e4d9f0;--ink:#33264a;--meta:#6f5c86;--knf:#faf7fd;--pagebg:#ece6f4}
-.kbcard[data-board="minor"]{--cardTop:#fcf3ea;--cardBot:#f8e7d6;--bd:#ecd0b6;--acc:#c07a3a;--bd2:#e3b48a;--tagbg:#fbeee1;--rowhover:#fbeee2;--rowbd:#f0dcc8;--ink:#4a3320;--meta:#8a6547;--knf:#fff9f3;--pagebg:#f7e8da}
-.kbcard[data-board="oversea"]{--cardTop:#eef7f9;--cardBot:#e1eff2;--bd:#cbe4e8;--acc:#3f7f8a;--bd2:#a9d2d8;--tagbg:#eaf5f7;--rowhover:#e9f4f6;--rowbd:#d6eaec;--ink:#22424a;--meta:#557b82;--knf:#f5fcfd;--pagebg:#e2eef1}
-.kbcard[data-board="aihot"]{--cardTop:#fbf1f4;--cardBot:#f5e6eb;--bd:#e8ccd6;--acc:#b3567a;--bd2:#ddaebf;--tagbg:#f9edf1;--rowhover:#f9eef2;--rowbd:#efdae1;--ink:#472530;--meta:#8a5a69;--knf:#fff6f9;--pagebg:#f4e6ea}
+.kbcard[data-board="bigsmall"]{--cardTop:#f5f0fa;--cardBot:#ece4f5;--bd:#d8cbe8;--acc:#7a5ba8;--bd2:#c9b6e0;--tagbg:#f1eaf8;--rowhover:#f2ecf9;--rowbd:#e4d9f0;--ink:#33264a;--meta:#6f5c86;--knf:#faf7fd;--pagebg:#ece6f4}
 .kbcard{background:linear-gradient(180deg,var(--cardTop,#fffdf6),var(--cardBot,#fdf9ef));border-color:var(--bd,#e8dcc0)}
 .kbcard .kbhd h2{color:var(--acc,#b8860b)}
 .kbcard .knum{background:var(--acc,#b8860b);color:var(--knf,#fffdf6)}
@@ -455,6 +461,15 @@ for (const it of s.freeApis || []) {
 }
 const majorFree = freeAll.filter(it => isMajor(it));
 const minorFree = freeAll.filter(it => !isMajor(it));
+// 2026-12-19：大厂 + 小厂合并成一个「大小厂福利榜」（删掉海外榜，只留 3 个榜）。
+// 今天有额度变动的（up / down / new）排最前面，其余保持原顺序。
+const CHG_LABEL = { new: '新增', up: '上调', down: '下调' };
+const bsAll = [...majorFree.map(it => ({ ...it, _size: '大厂' })), ...minorFree.map(it => ({ ...it, _size: '小厂' }))];
+bsAll.sort((a, b) => {
+  const ma = a.change && a.change !== 'flat' ? 0 : 1;
+  const mb = b.change && b.change !== 'flat' ? 0 : 1;
+  return ma - mb;
+});
 
 // ===== 榜单外（海外）· 常驻免费额度 —— 用原始数组，不过 keepItem/filterList 闸门 =====
 let EXTRAS = null;
@@ -642,7 +657,9 @@ const dyRows = dyItems.map(it => krow({
 const freeRows = arr => arr.map(it => {
   const deal = it.deal || it.href || '';
   const models = modelsFor(it).join('、');
+  const chgTxt = it.change && it.change !== 'flat' ? ` · ${CHG_LABEL[it.change] || it.changeMark || it.change}` : '';
   return krow({
+    tag: `${it._size || ''}${chgTxt}`,
     title: it.name || it.title || '',
     href: deal,
     meta: models ? `可跑：${models}` : '',
@@ -676,12 +693,9 @@ const boards = [];
 const addBoard = (id, name, hint, items, rows, alwaysShow) => {
   if (items.length || alwaysShow) boards.push({ id, name, hint, items, rows, empty: !items.length });
 };
-addBoard('top', '今日 TOP 榜', '按额度量级排，只收纯免费（无订阅、无付费档）。点标题看站内详情。', ranked, topRows);
+addBoard('top', '今日 TOP 榜', topFallback ? '今天没有新增 / 调整，下面是暂存的在售额度前 30。' : '只收今天有变动的（新增 / 调整），按额度量级排；纯免费，无订阅、无付费档。', ranked, topRows);
 addBoard('dy', '抖音羊毛榜', '抖音博主 24 小时内发的免费额度 / 羊毛，按点赞排。点标题跳回抖音看原视频。', dyItems, dyRows, true);
-addBoard('major', '大厂福利榜', '大厂官方给的免费额度，能直接跑主流模型（DeepSeek V4.1 / GLM-5.3 / Opus 5.5 / GPT-6 / Hy4）。', majorFree, freeRows(majorFree));
-addBoard('minor', '小厂福利榜', '中小厂的免费额度，也能跑主流模型，领之前先看一眼限额。', minorFree, freeRows(minorFree));
-addBoard('oversea', '海外福利榜', `赛博鸡蛋没覆盖到的海外官方源，长期有效那种。额度以官网为准，核验日期 ${(EXTRAS && EXTRAS.checked) || '—'}。`, exItems, exRows);
-addBoard('aihot', 'AIHOT 福利榜', 'AIHOT 补充信源（GetAI Perks / AI Hive 等），登录 / 认证即用、不充钱。', aihotItems, aihotRows);
+addBoard('bigsmall', '大小厂福利榜', '大厂 + 中小厂的免费额度合并一榜，今天有额度变动的排最前（带 上调 / 下调 标）。', bsAll, freeRows(bsAll));
 const boardSummary = boards.map(b => `${b.name} ${b.items.length}`).join(' / ') || '0 个非空榜';
 
 if (boards.length) {
@@ -807,11 +821,6 @@ if (typeof DY !== 'undefined' && DY && Array.isArray(DY.items) && DY.items.lengt
   srcBits.push(`<span class="dot"></span><b>抖音博主</b> <i>${DY.items.length}</i>`);
 } else {
   srcBits.push(`<span class="dot off"></span><i>抖音博主</i>`);
-}
-if (typeof aihotItems !== 'undefined' && aihotItems && aihotItems.length) {
-  srcBits.push(`<span class="dot"></span><b>AIHOT</b> <i>${aihotItems.length}</i>`);
-} else {
-  srcBits.push(`<span class="dot off"></span><i>AIHOT</i>`);
 }
 page.push(`<div class="srcbadge" title="本期实际用到的信源">信源 ${srcBits.join('<span style="color:#ddceb0"> · </span>')}</div>`);
 

@@ -69,8 +69,13 @@ const push = (it, kind, extra) => {
 };
 for (const it of s.changes.new || []) push(it, 'new');
 for (const it of s.changes.changed || []) push(it, 'changed');
-for (const it of s.freeApis || []) push(it, 'changed', '在售');
-const top5 = pool.sort((a, b) => b.score - a.score).slice(0, 5);
+// 2026-12-19：TOP5 只收今天有变动的（新增/调整），不再混入在售全量（每天不变的根因）
+let topPool = pool.sort((a, b) => b.score - a.score);
+if (!topPool.length) {
+  for (const it of s.freeApis || []) push(it, 'changed', '在售');
+  topPool = pool.sort((a, b) => b.score - a.score);
+}
+const top5 = topPool.slice(0, 5);
 
 // ---------- 一句话趋势 ----------
 const nNew = all.filter(x => x.kind === 'new').length;
@@ -135,14 +140,16 @@ const dumpFree = (title, arr) => {
   arr.forEach(it => {
     const models = modelsFor(it).join('、');
     const deal = it.deal || it.href || '';
-    md.push(`- [${it.name}](${deal}) — ${it.value || ''}　可跑：${models}`);
+    const tag = it._tag ? `【${it._tag}】` : '';
+    md.push(`- ${tag}[${it.name}](${deal}) — ${it.value || ''}　可跑：${models}`);
   });
   md.push('');
 };
 if (freeAll.length) {
-  md.push('> 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，按大厂 / 中小厂分开：', '');
-  dumpFree('🏢 大厂官方 · 主流模型免费额度', majorFree);
-  dumpFree('🏪 中小厂福利 · 主流模型免费额度', minorFree);
+  md.push('> 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，大厂 / 中小厂合并一榜，今天有额度变动的排最前：', '');
+  const bs = [...majorFree.map(it => ({ ...it, _tag: '大厂' })), ...minorFree.map(it => ({ ...it, _tag: '小厂' }))];
+  bs.sort((a, b) => ((a.change && a.change !== 'flat') ? 0 : 1) - ((b.change && b.change !== 'flat') ? 0 : 1));
+  dumpFree('🏢 大小厂福利 · 主流模型免费额度', bs);
 }
 
 const section = (kind, emoji, title) => {
@@ -163,13 +170,7 @@ section('changed', '🔧', '调整');
 // ---------- 榜单外 · 常驻免费额度 ----------
 let EXTRAS = null;
 try { EXTRAS = JSON.parse(fs.readFileSync(path.join(__dirname, 'extras.json'), 'utf8')); } catch (e) {}
-const exItems = EXTRAS && EXTRAS.items ? filterList(EXTRAS.items) : [];
-if (exItems.length) {
-  md.push(`## 🧺 榜单外 · 常驻免费额度（${exItems.length}）`, '');
-  md.push(`赛博鸡蛋没覆盖的官方源，核验日期 ${EXTRAS.checked || '-'}，额度以官网为准：`, '');
-  exItems.forEach(it => md.push(`- [${it.name}](${it.link}) — ${it.quota}${it.note ? `（${it.note}）` : ''}`));
-  md.push('');
-}
+// 2026-12-19：海外（榜单外常驻）榜已按用户要求删除，md 里不再输出
 
 // ---------- 官方入口（注册就送额度） ----------
 let SRC = null;
@@ -211,7 +212,7 @@ if (DY && Array.isArray(DY.items) && DY.items.length) {
 md.push('## 📏 口径', '');
 md.push('- 来源：赛博鸡蛋（saibodan.com）逐条核验，官方链接原样保留');
 md.push('- 窗口：当日 00:00–19:00（UTC+8），以站点当期「新增 / 调整 / 结束」为准');
-md.push('- TOP5 排序：**额度量级 > 是否免费 > 模型数量**；10 亿 tokens 一定排在 3 亿前面，免费只在同量级时加分');
+md.push('- TOP5 排序：只收**今天有变动的（新增 / 调整）**，按 **额度量级 > 是否免费 > 模型数量** 排；当天 0 变动才回退到在售前 5');
 md.push('- 排除：OpenCode 系列（委托方指定永久过滤）');
 md.push('- **只收主流大模型**：DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4（混元 4），其余模型一律不显示');
 md.push('');

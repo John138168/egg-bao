@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T05:43:40.452Z",
+  "counts": {
+    "new": 0,
+    "changed": 1,
+    "ended": 0,
+    "net": 0
+  },
+  "top5": [
+    {
+      "title": "阿里云 千问办公 新注册积分与每日登录积分",
+      "detail": "核心权益与额度未变；expires 中的核验日期由 2026-12-18 更新为 2026-12-19，官方卡仍写「300 新注册积分 每日…",
+      "deal": "https://saibodan.com/deals/aliyun-qwenwork-free-credits",
+      "official": "https://www.aliyun.com/benefit",
+      "kindName": "调整",
+      "score": 1
+    }
+  ],
+  "all": [
+    {
+      "title": "阿里云 千问办公 新注册积分与每日登录积分",
+      "detail": "核心权益与额度未变；expires 中的核验日期由 2026-12-18 更新为 2026-12-19，官方卡仍写「300 新注册积分 每日…",
+      "deal": "https://saibodan.com/deals/aliyun-qwenwork-free-credits",
+      "official": "https://www.aliyun.com/benefit",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    }
+  ]
+}

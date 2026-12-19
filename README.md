@@ -8,9 +8,9 @@
 
 一个模型一条、每一条都带官方链接，不给「听说」这种货。
 
-## 最新一期 · [2026-12-18](daily/2026-12-18.md)
+## 最新一期 · [2026-12-19](daily/2026-12-19.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-18 14:16 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-19 13:43 (UTC+8)
 
 **一句话**：免费额度**进出持平**：0 条新增，0 条结束。
 
@@ -18,17 +18,18 @@
 
 | # | 项目 | 一句话 | 状态 | 链接 |
 |---|---|---|---|---|
-| 01 | 七牛云 Conatus Free：每日 1 亿 Token 免费模型（10-24 至 12-31） | 七牛云 Conatus Free：10-24 至 12-31 每日 1 亿… | 在售 | [站内](https://saibodan.com/deals/qiniu-conatus-free) |
-| 02 | 智谱 AutoClaw 新用户注册领 2 亿 Tokens | 新用户注册领 2 亿 Tokens；升级 2.2.0 及以上并登录领 5000… | 在售 | [站内](https://saibodan.com/deals/zhipu-autoclaw) |
-| 03 | 移动云 MoMA 未领过的新老用户 2500 万 Tokens 免费试用（确认后 30 天） | 2500万tokens免费 | 在售 | [站内](https://saibodan.com/deals/yidong-moma-25m-free-tokens) |
-| 04 | 超算互联网 SCNet：新用户免费 1000 万 Tokens 及首单模型包 | 新客免费1000万Token；部分指定模型包 | 在售 | [站内](https://saibodan.com/deals/scnet-maas-new-user-token-offer) |
-| 05 | 腾讯云 TokenHub 新用户免费 100 万 tokens（含 GLM-5.4、Kimi K3.1 Pro、MiniMax-M4 等） | 100 万 tokens 免费 | 在售 | [站内](https://saibodan.com/deals/tencent-tokenhub-free-tokens) |
+| 01 | 阿里云 千问办公 新注册积分与每日登录积分 | 核心权益与额度未变；expires 中的核验日期由 2026-12-18… | 调整 | [站内](https://saibodan.com/deals/aliyun-qwenwork-free-credits) · [官方](https://www.aliyun.com/benefit) |
 
-> 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，按大厂 / 中小厂分开：
+> 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，大厂 / 中小厂合并一榜，今天有额度变动的排最前：
 
+## 🏢 大小厂福利 · 主流模型免费额度（28）
+
+- 【小厂】[Perplexity Decider v1.3 / Flash v1.3 在 OpenRouter 免费（官方未写截止日）](https://saibodan.com/deals/perplexity-decider-v13-openrouter-free) — 以 :free 端点免费调用，官方未写截止日　可跑：DeepSeek V4.1、GLM-5.3
+- 【大厂】[商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）](https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta) — 12万积分/5h·120万/周　可跑：DeepSeek V4.1、GLM-5.3
 
 ## 往期
 
+- [2026-12-19](daily/2026-12-19.md)
 - [2026-12-18](daily/2026-12-18.md)
 - [2026-12-17](daily/2026-12-17.md)
 - [2026-12-16](daily/2026-12-16.md)

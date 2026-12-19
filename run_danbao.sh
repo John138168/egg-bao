@@ -28,19 +28,40 @@ if [ -f "$DJ" ]; then
   RUN_TS=$(date +%s) node - "$DJ" <<'NODE' >> "$LOG" 2>&1
 const fs = require('fs');
 const p = process.argv[2];
-const D = p.match(/(\d{4}-\d{2}-\d{2})/)[1];
 const runTs = Number(process.env.RUN_TS);
-const todayStart = new Date(D + 'T00:00:00+08:00').getTime() / 1000;
+const nowMs = runTs * 1000;
+const cutoff = nowMs - 24 * 3600 * 1000;   // 24h 硬窗口（滚动，不按 0 点切）
 const j = JSON.parse(fs.readFileSync(p, 'utf8'));
 const before = (j.items || []).length;
+const toMs = it => {
+  if (!it.publishedAt) return NaN;
+  const t = Date.parse(String(it.publishedAt).trim().replace(' ', 'T') + (String(it.publishedAt).includes('T') ? '' : '+08:00'));
+  return isNaN(t) ? NaN : t;
+};
+const parseAgo = s => {
+  const m = /(\d+)\s*小时前/.exec(s || '');
+  if (m) return +m[1];
+  if (/(\d+)\s*分钟前/.test(s || '')) return 0;
+  if (/刚刚/.test(s || '')) return 0;
+  return NaN;
+};
 j.items = (j.items || []).filter(it => {
-  const m = /(\d+)\s*小时前/.exec(it.postedAgo || '');
-  if (!m) return !/天前/.test(it.postedAgo || '');
-  // 委托方口径：24 小时内都算新鲜（不再按今天 0 点硬切，避免 09:00 跑批误杀昨晚发的）
-  return (+m[1]) <= 24;
+  const t = toMs(it);
+  if (!isNaN(t)) return t >= cutoff && t <= nowMs + 600000;
+  const h = parseAgo(it.postedAgo);
+  if (!isNaN(h)) return h <= 24;
+  return !/天前/.test(it.postedAgo || '');
+}).map(it => {
+  // 页面上的「N小时前」按渲染时刻重算，避免早上抓的条目晚上还写「11小时前」
+  const t = toMs(it);
+  if (!isNaN(t)) {
+    const hrs = Math.max(0, Math.floor((nowMs - t) / 3600000));
+    it.postedAgo = hrs < 1 ? '刚刚' : hrs + '小时前';
+  }
+  return it;
 });
 fs.writeFileSync(p, JSON.stringify(j, null, 2));
-console.log('[render-guard] 抖音 ' + before + ' → ' + j.items.length + ' 条（只留今天发布的）');
+console.log('[render-guard] 抖音 ' + before + ' → ' + j.items.length + ' 条（只留 24h 内发布的）');
 NODE
 fi
 

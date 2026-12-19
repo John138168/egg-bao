@@ -2938,5 +2938,59 @@
     "deal": "https://saibodan.com/deals/pika-happywan-daily-free-generations",
     "url": "https://saibodan.com/deals/pika-happywan-daily-free-generations",
     "official": "https://pika.art/"
+  },
+  {
+    "title": "Search / Fetch 免费额度（每小时 500 次、每天 1,000 URL）",
+    "deal": "https://saibodan.com/deals/tinyfish-free-search-fetch",
+    "url": "https://saibodan.com/deals/tinyfish-free-search-fetch",
+    "official": "https://www.tinyfish.ai/"
+  },
+  {
+    "title": "限时活动：SD2.6 / 2.6 Flash 每秒最低 5 分钱与年卡优惠",
+    "deal": "https://saibodan.com/deals/libtv-double11-zero-credit",
+    "url": "https://saibodan.com/deals/libtv-double11-zero-credit",
+    "official": "https://libtv.cgref.cn/aibot"
+  },
+  {
+    "title": "免费档：每日赠送 credits（激活需验卡、不扣费）",
+    "deal": "https://saibodan.com/deals/aion-labs-free-tier-daily-credits",
+    "url": "https://saibodan.com/deals/aion-labs-free-tier-daily-credits",
+    "official": "https://www.aionlabs.ai/pricing"
+  },
+  {
+    "title": "Code：免费桌面端 AI 编程助手（10 款模型不限量 + 每日 250 Theos）",
+    "deal": "https://saibodan.com/deals/deepai-code-free-agent",
+    "url": "https://saibodan.com/deals/deepai-code-free-agent",
+    "official": "https://deepai.org/chat/ai-code"
+  },
+  {
+    "title": "DeepAI Code：免费桌面端 AI 编程助手（10 款模型不限量 + 每日 250 Theos）",
+    "deal": "https://saibodan.com/deals/deepai-code-free-agent",
+    "url": "https://saibodan.com/deals/deepai-code-free-agent",
+    "official": "https://deepai.org/chat/ai-code"
+  },
+  {
+    "title": "日区 Gemini 学生价",
+    "deal": "https://docs.saibodan.com/gemini-student/",
+    "url": "https://docs.saibodan.com/gemini-student/",
+    "official": ""
+  },
+  {
+    "title": "蚂蚁数科 DTMaaS Token Plan for Agent 冬促免费体验包：2000 Credits（开通后 1 个月有效）",
+    "deal": "https://saibodan.com/deals/antdigital-dtmaas-token-plan-agent-free",
+    "url": "https://saibodan.com/deals/antdigital-dtmaas-token-plan-agent-free",
+    "official": "https://maas.antdigital.com/h5/token-plan-for-agent"
+  },
+  {
+    "title": "擎羽科技 Fi-1-Preview 具身操作 API 开放：申请获批后免费使用",
+    "deal": "https://saibodan.com/deals/feagine-fi1-preview-api-free",
+    "url": "https://saibodan.com/deals/feagine-fi1-preview-api-free",
+    "official": "https://feagine.com/api-access"
+  },
+  {
+    "title": "LibTV：SD2.6 / 2.6 Flash 每秒最低 5 分钱与年卡优惠",
+    "deal": "https://saibodan.com/deals/libtv-double11-zero-credit",
+    "url": "https://saibodan.com/deals/libtv-double11-zero-credit",
+    "official": "https://libtv.cgref.cn/aibot"
   }
 ]
