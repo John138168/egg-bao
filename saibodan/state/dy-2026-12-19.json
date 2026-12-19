@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-19",
+  "fetchedAt": "2026-12-19T00:54:39.146Z",
+  "source": "博主主页 + 真视频页发布时间核验（24h 硬过滤）",
+  "count": 7,
+  "droppedVsYesterday": 0,
+  "prevDate": "2026-12-18",
+  "items": [
+    {
+      "author": "星知然",
+      "id": "7720646569053211967",
+      "publishedAt": "2026-12-18 22:12",
+      "likes": 1563,
+      "title": "【免费token 日报|12月18日】 反正就是一些免费的token，支付宝你不赖哦 #赛博鸡蛋 #免费token #deepseek #蚂蚁集团 #gemini",
+      "ageHours": 10.9,
+      "postedAgo": "11小时前",
+      "awemeId": "7720646569053211967",
+      "searchUrl": "https://www.douyin.com/video/7720646569053211967"
+    },
+    {
+      "author": "AI省力人",
+      "id": "7720643946392587529",
+      "publishedAt": "2026-12-18 22:01",
+      "likes": 1,
+      "title": "做图的看！3个免费档12月都还活跃 今天的AI羊毛： ① Ideogram：免费档每周刷新积分，海报和文字图很强（AI Tool Awards 12月清单收录） ② Krea：每天100个免费单位，实时生成画质很顶 ③ PixV",
+      "ageHours": 11.1,
+      "postedAgo": "11小时前",
+      "awemeId": "7720643946392587529",
+      "searchUrl": "https://www.douyin.com/video/7720643946392587529"
+    },
+    {
+      "author": "扬琴的折腾日记",
+      "duration": "01:26",
+      "likes": 30,
+      "postedAgo": "12小时前",
+      "title": "32 个 AI 账号塞进一个面板，每天自动签到领积分 大模型每月几十美元的额度，我一分钱没花。就靠它每天自动签到，积分直接换额度，等于免费。 折腾了个开源项目 Agent2API，GitHub 3.8k 星，Rust 写的。 把 WorkBuddy、Trae、Qoder、MiniMax 这些账号全归到一个面板，哪个号还剩多少额度一眼看清。 签到中心能定时自动签到，我这 32 个号 7 天跑下来 10.6 亿 token。 不挑机器：飞牛 NAS、群晖、旧笔记本 Docker 一行起，Windows 也有现成客户端。 提醒：它复用客户端登录态，有账号风险，别拿常用号去试。 项目地址放评论区。 #NAS #飞牛 #开源项目 #AI工具 #Docker #省钱技巧",
+      "awemeId": "7719872677011262729",
+      "searchUrl": "https://www.douyin.com/video/7719872677011262729",
+      "publishedAt": "2026-12-18 20:00",
+      "ageHours": 13.1
+    },
+    {
+      "author": "豆豆学AI",
+      "duration": "02:39",
+      "likes": 29,
+      "postedAgo": "16小时前",
+      "title": "12/18 免费 token 额度实测（第 4 期）#AI编程 #免费额度 #AI工具 #大模型 #Magpie",
+      "awemeId": "7720553107553393791",
+      "searchUrl": "https://www.douyin.com/video/7720553107553393791",
+      "publishedAt": "2026-12-18 16:09",
+      "ageHours": 16.9
+    },
+    {
+      "author": "serein",
+      "duration": "00:57",
+      "likes": 2,
+      "postedAgo": "17小时前",
+      "title": "15个免费模型直连Claude Code！ 15个免费模型直连Claude Code！两家大厂免费API实测与避坑。 两家大厂免费API我都实测跑通了，优缺点一次讲清，收藏防走丢。AMD中国站Token Factory：16模型15个FREE，双协议可接Claude Code，热门模型会429别上生产，新用户活动到12月31号；面壁ModelBest：手机号注册100积分到账，2款MiniCPM视觉模型限时免费截止日未公布，OCR没标免费。面壁邀请码97872224，不知道填啥就填我的，绑完手机咱俩都有积分。规则以官方控制台为准。 #ClaudeCode #免费API #AMD #面壁智能 #AI编程",
+      "awemeId": "7720545308433747219",
+      "searchUrl": "https://www.douyin.com/video/7720545308433747219",
+      "publishedAt": "2026-12-18 15:39",
+      "ageHours": 17.4
+    },
+    {
+      "author": "哈吉氖",
+      "duration": "00:40",
+      "likes": 147,
+      "postedAgo": "20小时前",
+      "title": "免费领取大厂3000积分token #DeepSeek #token #赛博鸡蛋",
+      "awemeId": "7720496323586467658",
+      "searchUrl": "https://www.douyin.com/video/7720496323586467658",
+      "publishedAt": "2026-12-18 12:28",
+      "ageHours": 20.6
+    },
+    {
+      "author": "方巾AI说",
+      "duration": "02:31",
+      "likes": 2322,
+      "postedAgo": "20小时前",
+      "title": "会员用户限免7天！体验AI团队协作！ #TRAE#AI工具 #效率提升",
+      "awemeId": "7720294274084924659",
+      "searchUrl": "https://www.douyin.com/video/7720294274084924659",
+      "publishedAt": "2026-12-18 12:01",
+      "ageHours": 21.1
+    }
+  ],
+  "mergedAt": "2026-12-19T01:01:41.009Z",
+  "verifiedAt": "2026-12-19T01:04:36.802Z",
+  "droppedByAge": 0
+}
