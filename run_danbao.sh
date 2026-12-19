@@ -17,8 +17,7 @@ bash ensure_net.sh >/dev/null 2>&1 || true
 # 1.5) 官方源头直查（OpenRouter 定价表 / cool-ai-stuff / 有 key 的国内厂商）
 node sources/fetch_sources.js "$D" >> "$LOG" 2>&1
 
-# 1.6) AIHOT 补充信源（GetAI Perks / AI Hive 等，抓赛博鸡蛋覆盖不到的平台）
-bash aihot-bridge.sh > "aihot/${D}.json" 2>>"$LOG"
+# 1.6) （已删）AIHOT / Docker —— 2026-12-19 按委托方要求不再启用；三个榜只用赛博鸡蛋 + 抖音
 
 # 2.5) 抖音终筛复核：dy_sweep.sh 与渲染之间存在时间差（任务串行、跑得慢时尤其），
 #      用渲染前的真实时刻再判一次「是不是今天发的」，避免昨天的条目挂在今天的页上。

@@ -6,7 +6,7 @@ set LOG=%~dp0state\task_evening.log
 echo ===== %DATE% %TIME% start evening ===== >> "%LOG%"
 
 REM 1) douyin sweep (max 12 min; continue regardless of exit code)
-"C:\Program Files\Git\bin\bash.exe" -lc "cd '/c/Users/Q/AppData/Roaming/alma/workspaces/default/saibodan' && /usr/bin/timeout -k 30 720 bash dy_sweep.sh evening >> state/dy_sweep.log 2>&1; echo dy_sweep_EXIT=$?"
+"C:\Program Files\Git\bin\bash.exe" -lc "cd '/c/Users/Q/AppData/Roaming/alma/workspaces/default/saibodan' && /usr/bin/timeout -k 30 900 bash dy_sweep.sh evening >> state/dy_sweep.log 2>&1; echo dy_sweep_EXIT=$?"
 echo [%DATE% %TIME%] douyin done >> "%LOG%"
 
 REM 2) danbao render + push (max 15 min)
