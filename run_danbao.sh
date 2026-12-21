@@ -12,7 +12,17 @@ echo "===== $(date '+%F %T') 开始 $D =====" >> "$LOG"
 bash ensure_net.sh >/dev/null 2>&1 || true
 
 # 1) 只抓取 + 补官方入口（egg 出页面不需要 magpie 探活/战报，跳过易卡死的 [2/4][3/4]）
+[ -f "saibodan/state/$D.json" ] && cp "saibodan/state/$D.json" "/tmp/eggbao_state_$D.json"
 ( cd saibodan && node scrape.js && node fill_official.js 6 >/dev/null 2>&1 ) >> "$LOG" 2>&1
+
+# 1.1) 抓取失败闸门（2026-12-20 教训：19:14 断网 -> scrape 落 error state -> 覆盖好数据、渲染空页、推送失败）
+#      state 带 error 或 freeApis 为空 -> 还原上一份 state，跳过渲染与推送
+if ! node -e 'const fs=require("fs");const j=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));if(j.error||!(j.freeApis||[]).length){console.error("[guard] "+(j.error||"freeApis 为空"));process.exit(1)}' "saibodan/state/$D.json" >> "$LOG" 2>&1; then
+  echo "[guard] 赛博鸡蛋抓取失败，还原上一份 state，跳过渲染/推送" >> "$LOG"
+  [ -f "/tmp/eggbao_state_$D.json" ] && cp "/tmp/eggbao_state_$D.json" "saibodan/state/$D.json"
+  echo "===== $(date '+%F %T') 结束(抓取失败跳过) =====" >> "$LOG"
+  exit 3
+fi
 
 # 1.5) 官方源头直查（OpenRouter 定价表 / cool-ai-stuff / 有 key 的国内厂商）
 node sources/fetch_sources.js "$D" >> "$LOG" 2>&1
