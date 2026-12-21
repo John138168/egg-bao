@@ -1131,7 +1131,7 @@
     "title": "ZCode Weekend Plan（额度待核验）",
     "deal": "https://saibodan.com/deals/zai-weekend-plan",
     "url": "https://saibodan.com/deals/zai-weekend-plan",
-    "official": ""
+    "official": "https://x.com/zcode_ai"
   },
   {
     "title": "智谱 ZCode 每日免费领 3 亿 GLM-5.3-Flash Tokens",
@@ -1827,7 +1827,7 @@
     "title": "ZCode Weekend Plan",
     "deal": "https://saibodan.com/deals/zai-weekend-plan",
     "url": "https://saibodan.com/deals/zai-weekend-plan",
-    "official": ""
+    "official": "https://x.com/zcode_ai"
   },
   {
     "title": "邀请好友得 Token Boost（10-12 至 11-13）",
@@ -3004,5 +3004,41 @@
     "deal": "https://saibodan.com/deals/sensetime-xiaohuanxiong-new-user-task-credits",
     "url": "https://saibodan.com/deals/sensetime-xiaohuanxiong-new-user-task-credits",
     "official": "https://xiaohuanxiong.com/events/tasks"
+  },
+  {
+    "title": "ZCode Weekend Plan：周末免费领 1 亿 GLM-5.4 Tokens（12-18 至 12-21）",
+    "deal": "https://saibodan.com/deals/zai-weekend-plan",
+    "url": "https://saibodan.com/deals/zai-weekend-plan",
+    "official": "https://x.com/zcode_ai"
+  },
+  {
+    "title": "周末免费领 1 亿 GLM-5.4 Tokens（12-18 至 12-21）",
+    "deal": "https://saibodan.com/deals/zcode-glm54-weekend-100m",
+    "url": "https://saibodan.com/deals/zcode-glm54-weekend-100m",
+    "official": "https://x.com/zcode_ai"
+  },
+  {
+    "title": "豆包工作 教师专属会员：全国教师认证免费领 6 个月（累计价值超）",
+    "deal": "https://saibodan.com/deals/doubao-work-teacher-6month-membership",
+    "url": "https://saibodan.com/deals/doubao-work-teacher-6month-membership",
+    "official": "https://www.doubao.com/education"
+  },
+  {
+    "title": "智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-18 至 12-21）",
+    "deal": "https://saibodan.com/deals/zcode-glm54-weekend-100m",
+    "url": "https://saibodan.com/deals/zcode-glm54-weekend-100m",
+    "official": "https://x.com/zcode_ai"
+  },
+  {
+    "title": "Google Gemini Live 1 上线 Gemini 应用移动端（免费档含 Gemini Live）与 Gemini Live Duplex 1 全双工模型",
+    "deal": "https://saibodan.com/deals/gemini-live-1-duplex-1-models",
+    "url": "https://saibodan.com/deals/gemini-live-1-duplex-1-models",
+    "official": "https://gemini.google/"
+  },
+  {
+    "title": "Jina AI 免费 API 试用：Free Key 送 10M tokens（Reader / Search / Embeddings / Reranker）",
+    "deal": "https://saibodan.com/deals/jina-ai-free-trial-10m-tokens",
+    "url": "https://saibodan.com/deals/jina-ai-free-trial-10m-tokens",
+    "official": "https://jina.ai/"
   }
 ]
