@@ -1,4 +1,4 @@
-﻿# 干完活后休眠，但"有人在用就不睡"。
+# 干完活后休眠，但"有人在用就不睡"。
 # 之前 run_all_*.cmd 直接 rundll32 SetSuspendState，19:04 用户正在用也被强制睡眠。
 # 规则：整机空闲 >= IdleMinutes 才休眠；否则跳过并写日志。
 param(
@@ -15,6 +15,14 @@ function Write-Log($msg) {
   $line = "[{0}] {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $msg
   Add-Content -Path $log -Value $line -Encoding utf8
   Write-Host $line
+}
+
+# 2026-12-22: 任务改为 S4U（不管是否登录）后在 Session 0 跑，GetLastInputInfo 看不到交互会话的空闲，
+# 会误判"无人使用"把正在用的机器睡掉 -> 非交互会话直接跳过休眠判断。
+$sessionId = (Get-Process -Id $PID).SessionId
+if ($sessionId -eq 0) {
+  Write-Log "非交互会话（Session 0），跳过休眠判断（用户是否在用由系统电源策略管）。"
+  exit 0
 }
 
 Add-Type -Namespace Win32 -Name Power -MemberDefinition @'
