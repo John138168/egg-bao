@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T07:19:29.793Z",
+  "counts": {
+    "new": 0,
+    "changed": 1,
+    "ended": 2,
+    "net": -2
+  },
+  "top5": [
+    {
+      "title": "OpenAI 部分模型限时促销价",
+      "detail": "改前仅列 5 个模型促销至 2026-12-31 且 Legal 行为 gpt-6.2-astra-law → 新增 GPT-6.3 Ast…",
+      "deal": "https://saibodan.com/deals/openai-promo-price",
+      "official": "",
+      "kindName": "调整",
+      "score": 7
+    }
+  ],
+  "all": [
+    {
+      "title": "OpenAI 部分模型限时促销价",
+      "detail": "改前仅列 5 个模型促销至 2026-12-31 且 Legal 行为 gpt-6.2-astra-law → 新增 GPT-6.3 Ast…",
+      "deal": "https://saibodan.com/deals/openai-promo-price",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 7
+    },
+    {
+      "title": "ZCode Weekend Plan：周末免费领 1 亿 GLM-5.4 Tokens（12-18 至 12-21）",
+      "detail": "ZCode 本周末送 1 亿 GLM-5.4 Tokens：分两轮应用内领（12-18 21:00 / 12-20 00:00），用至 12…",
+      "deal": "https://saibodan.com/deals/zai-weekend-plan",
+      "official": "https://x.com/zcode_ai",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -920
+    },
+    {
+      "title": "智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-18 至 12-21）",
+      "detail": "ZCode 本周末送 1 亿 GLM-5.4 Tokens：分两轮应用内领（12-18 21:00 / 12-20 00:00），用至 12…",
+      "deal": "https://saibodan.com/deals/zai-weekend-plan",
+      "official": "https://x.com/zcode_ai",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -920
+    }
+  ]
+}

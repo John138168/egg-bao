@@ -8,27 +8,28 @@
 
 一个模型一条、每一条都带官方链接，不给「听说」这种货。
 
-## 最新一期 · [2026-12-21](daily/2026-12-21.md)
+## 最新一期 · [2026-12-22](daily/2026-12-22.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-21 14:55 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-22 15:19 (UTC+8)
 
-**一句话**：免费额度**进出持平**：0 条新增，0 条结束。
+**一句话**：免费额度**净流出 -2**：0 条新增，2 条结束。
 
 ## 🥚 今日 TOP5
 
 | # | 项目 | 一句话 | 状态 | 链接 |
 |---|---|---|---|---|
-| 01 | ZCode Weekend Plan：周末免费领 1 亿 GLM-5.4 Tokens（12-18 至 12-21） | 未核验（社区 3 亿 token）→ 官方周末活动重新开放：本周末 100M… | 调整 | [站内](https://saibodan.com/deals/zai-weekend-plan) · [官方](https://x.com/zcode_ai) |
-| 02 | 智谱 ZCode 周末免费领 1 亿 GLM-5.4 Tokens（12-18 至 12-21） | 12-11 至 12-14 周末 100M GLM-5.4 活动结束 → 官方… | 调整 | [站内](https://saibodan.com/deals/zcode-glm54-weekend-100m) |
-| 03 | WorkBuddy 上线 Hy4 Flash：免费试用，每日免费额度 | 限免截止 2026-11-30 → 延期至 2026-12-31… | 调整 | [站内](https://saibodan.com/deals/workbuddy-hy4-free-trial) · [官方](https://x.com/WorkBuddy_AI) |
+| 01 | OpenAI 部分模型限时促销价 | 改前仅列 5 个模型促销至 2026-12-31 且 Legal 行为… | 调整 | [站内](https://saibodan.com/deals/openai-promo-price) |
 
 > 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，大厂 / 中小厂合并一榜，今天有额度变动的排最前：
 
 ## 🏢 大小厂福利 · 主流模型免费额度（28）
 
+- 【大厂】[商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）](https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta) — 12万积分/5h·120万/周　可跑：DeepSeek V4.1、GLM-5.3
+- 【大厂】[微信小程序成长计划 AI 资源包](https://saibodan.com/deals/cloudbase-miniapp-ai-plan) — 微信小程序成长计划：报名得混元 Token + 生图 AI 资源包（6 个月有效），仅限小程序与云开发服务端使用　可跑：Hy4、DeepSeek V4.1
 
 ## 往期
 
+- [2026-12-22](daily/2026-12-22.md)
 - [2026-12-21](daily/2026-12-21.md)
 - [2026-12-20](daily/2026-12-20.md)
 - [2026-12-19](daily/2026-12-19.md)
