@@ -1,4 +1,4 @@
-# 干完活后休眠，但"有人在用就不睡"。
+﻿# 干完活后休眠，但"有人在用就不睡"。
 # 之前 run_all_*.cmd 直接 rundll32 SetSuspendState，19:04 用户正在用也被强制睡眠。
 # 规则：整机空闲 >= IdleMinutes 才休眠；否则跳过并写日志。
 param(
