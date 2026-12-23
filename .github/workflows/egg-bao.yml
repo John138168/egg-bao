@@ -58,8 +58,8 @@ jobs:
 
       - name: 6. Commit and push
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "John138168"
+          git config user.email "49862001+John138168@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
             echo "无变化，跳过提交"

@@ -148,7 +148,7 @@ git add -A
 git reset -q -- work 2>/dev/null
 git reset -q -- 'render_html.js.bak-*' 2>/dev/null
 if [ -n "$(git status --porcelain)" ]; then
-  git -c user.name="Alma" -c user.email="alma@local" commit -q -m "chore: $D 抖音$MODE 巡检"
+  git -c user.name="John138168" -c user.email="49862001+John138168@users.noreply.github.com" commit -q -m "chore: $D 抖音$MODE 巡检"
   export GIT_TERMINAL_PROMPT=0
   # 通道：直连 -> 7897；openssl 后端 + HTTP/1.1 + 低速容忍；6 轮 x 两通道，每轮隔 15s
   pushed=""

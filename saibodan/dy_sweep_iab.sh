@@ -66,7 +66,7 @@ git add -A
 git reset -q -- work 2>/dev/null
 git reset -q -- 'render_html.js.bak-*' 2>/dev/null
 if [ -n "$(git status --porcelain)" ]; then
-  git -c user.name="John138168" -c user.email="john@local" commit -q -m "chore: $D 抖音$MODE 重扫(iab)"
+  git -c user.name="John138168" -c user.email="49862001+John138168@users.noreply.github.com" commit -q -m "chore: $D 抖音$MODE 重扫(iab)"
   export GIT_TERMINAL_PROMPT=0
   pushed=""
   for attempt in 1 2 3 4 5 6; do

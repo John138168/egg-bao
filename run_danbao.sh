@@ -83,7 +83,7 @@ git add -A
 git reset -q -- work 2>/dev/null
 git reset -q -- 'render_html.js.bak-*' 2>/dev/null
 if [ -n "$(git status --porcelain)" ]; then
-  git -c user.name="Alma" -c user.email="alma@local" commit -q -m "chore: egg•BAO $D"
+  git -c user.name="John138168" -c user.email="49862001+John138168@users.noreply.github.com" commit -q -m "chore: egg•BAO $D"
   export GIT_TERMINAL_PROMPT=0
   # schannel 经代理常握手失败 -> 固定 openssl 后端；代理 7897 时好时坏 -> 多轮重试；先 pull -X ours 兼容 09:00 Actions 远端提交
   pushed=""
