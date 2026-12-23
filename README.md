@@ -8,27 +8,28 @@
 
 一个模型一条、每一条都带官方链接，不给「听说」这种货。
 
-## 最新一期 · [2026-12-22](daily/2026-12-22.md)
+## 最新一期 · [2026-12-23](daily/2026-12-23.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-22 19:15 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-23 19:16 (UTC+8)
 
-**一句话**：免费额度**净流出 -2**：0 条新增，2 条结束。
+**一句话**：免费额度**净流入 +1**：1 条新增，0 条结束。
 
 ## 🥚 今日 TOP5
 
 | # | 项目 | 一句话 | 状态 | 链接 |
 |---|---|---|---|---|
-| 01 | OpenAI 部分模型限时促销价 | 改前仅列 5 个模型促销至 2026-12-31 且 Legal 行为… | 调整 | [站内](https://saibodan.com/deals/openai-promo-price) |
+| 01 | 火山引擎方舟 大模型特惠活动：40 元抢 880 万 Tokens，新客递减包低至 5 折 | 火山方舟 40 元 880 万 Tokens，新客/新老递减包低至 5 折 | 新增 | [站内](https://saibodan.com/deals/volcengine-ark-model-token-promo) |
+| 02 | 超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包 | 官方页新客首单第二款模型名由 DeepSeek-V4.1-Flash-26121… | 调整 | [站内](https://saibodan.com/deals/scnet-maas-new-user-token-offer) · [官方](https://www.scnet.cn/home/subject/maas/index.html) |
+| 03 | OpenRouter 免费模型与免费档限速 | 免费模型名单变动：新增 particle-ai/particle-1:free（… | 调整 | [站内](https://saibodan.com/deals/openrouter-free) |
+| 04 | 阿里云 千问办公 新注册积分与每日登录积分 | 核心权益与额度未变；expires 核验日期由 2026-12-19 更新为… | 调整 | [站内](https://saibodan.com/deals/aliyun-qwenwork-free-credits) · [官方](https://www.aliyun.com/benefit) |
 
 > 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，大厂 / 中小厂合并一榜，今天有额度变动的排最前：
 
 ## 🏢 大小厂福利 · 主流模型免费额度（28）
 
-- 【大厂】[商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）](https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta) — 12万积分/5h·120万/周　可跑：DeepSeek V4.1、GLM-5.3
-- 【大厂】[微信小程序成长计划 AI 资源包](https://saibodan.com/deals/cloudbase-miniapp-ai-plan) — 微信小程序成长计划：报名得混元 Token + 生图 AI 资源包（6 个月有效），仅限小程序与云开发服务端使用　可跑：Hy4、DeepSeek V4.1
-
 ## 往期
 
+- [2026-12-23](daily/2026-12-23.md)
 - [2026-12-22](daily/2026-12-22.md)
 - [2026-12-21](daily/2026-12-21.md)
 - [2026-12-20](daily/2026-12-20.md)

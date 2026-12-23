@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T11:16:14.528Z",
+  "counts": {
+    "new": 1,
+    "changed": 3,
+    "ended": 0,
+    "net": 1
+  },
+  "top5": [
+    {
+      "title": "火山引擎方舟 大模型特惠活动：40 元抢 880 万 Tokens，新客递减包低至 5 折",
+      "detail": "火山方舟 40 元 880 万 Tokens，新客/新老递减包低至 5 折",
+      "deal": "https://saibodan.com/deals/volcengine-ark-model-token-promo",
+      "official": "",
+      "kindName": "新增",
+      "score": 64
+    },
+    {
+      "title": "超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包",
+      "detail": "官方页新客首单第二款模型名由 DeepSeek-V4.1-Flash-261214 改为 DeepSeek-V4.1-Flash-1214（…",
+      "deal": "https://saibodan.com/deals/scnet-maas-new-user-token-offer",
+      "official": "https://www.scnet.cn/home/subject/maas/index.html",
+      "kindName": "调整",
+      "score": 63
+    },
+    {
+      "title": "OpenRouter 免费模型与免费档限速",
+      "detail": "免费模型名单变动：新增 particle-ai/particle-1:free（Particle-1（free），1,048,576 上下文…",
+      "deal": "https://saibodan.com/deals/openrouter-free",
+      "official": "",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "阿里云 千问办公 新注册积分与每日登录积分",
+      "detail": "核心权益与额度未变；expires 核验日期由 2026-12-19 更新为 2026-12-23（官方卡仍写 300 新注册积分、每日登录…",
+      "deal": "https://saibodan.com/deals/aliyun-qwenwork-free-credits",
+      "official": "https://www.aliyun.com/benefit",
+      "kindName": "调整",
+      "score": 1
+    }
+  ],
+  "all": [
+    {
+      "title": "火山引擎方舟 大模型特惠活动：40 元抢 880 万 Tokens，新客递减包低至 5 折",
+      "detail": "火山方舟 40 元 880 万 Tokens，新客/新老递减包低至 5 折",
+      "deal": "https://saibodan.com/deals/volcengine-ark-model-token-promo",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 64
+    },
+    {
+      "title": "OpenRouter 免费模型与免费档限速",
+      "detail": "免费模型名单变动：新增 particle-ai/particle-1:free（Particle-1（free），1,048,576 上下文…",
+      "deal": "https://saibodan.com/deals/openrouter-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "阿里云 千问办公 新注册积分与每日登录积分",
+      "detail": "核心权益与额度未变；expires 核验日期由 2026-12-19 更新为 2026-12-23（官方卡仍写 300 新注册积分、每日登录…",
+      "deal": "https://saibodan.com/deals/aliyun-qwenwork-free-credits",
+      "official": "https://www.aliyun.com/benefit",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包",
+      "detail": "官方页新客首单第二款模型名由 DeepSeek-V4.1-Flash-261214 改为 DeepSeek-V4.1-Flash-1214（…",
+      "deal": "https://saibodan.com/deals/scnet-maas-new-user-token-offer",
+      "official": "https://www.scnet.cn/home/subject/maas/index.html",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 63
+    }
+  ]
+}

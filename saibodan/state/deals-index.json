@@ -3046,5 +3046,23 @@
     "deal": "https://saibodan.com/deals/pkgscan-free-5-scans-month",
     "url": "https://saibodan.com/deals/pkgscan-free-5-scans-month",
     "official": "https://pkgscan.dev"
+  },
+  {
+    "title": "DeepAI Code：免费桌面端 AI 编程助手（14 款模型不限量 + 每日 250 Theos）",
+    "deal": "https://saibodan.com/deals/deepai-code-free-agent",
+    "url": "https://saibodan.com/deals/deepai-code-free-agent",
+    "official": "https://deepai.org/chat/ai-code"
+  },
+  {
+    "title": "Google Vids：任意 Google 账号每月免费生成 25 条 AI 视频（Gemini Omni 1.2 Flash，至 2027-01-31）",
+    "deal": "https://saibodan.com/deals/google-vids-25-videos-monthly",
+    "url": "https://saibodan.com/deals/google-vids-25-videos-monthly",
+    "official": "https://docs.google.com/videos/create"
+  },
+  {
+    "title": "火山引擎方舟 大模型特惠活动：抢 880 万 Tokens，新客递减包 优惠价",
+    "deal": "https://saibodan.com/deals/volcengine-ark-model-token-promo",
+    "url": "https://saibodan.com/deals/volcengine-ark-model-token-promo",
+    "official": "https://www.volcengine.com/activity/ark"
   }
 ]
