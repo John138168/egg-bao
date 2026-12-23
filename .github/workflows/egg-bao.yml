@@ -1,9 +1,6 @@
 name: egg-bao daily
 
 on:
-  schedule:
-    # 每天 01:00 UTC = 09:00 北京时间
-    - cron: '0 1 * * *'
   workflow_dispatch:
 
 permissions:
