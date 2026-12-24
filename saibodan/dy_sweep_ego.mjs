@@ -185,6 +185,32 @@ export async function runSweep() {
   const stateDir = path.join(SAIBODAN, 'state');
   fs.mkdirSync(stateDir, { recursive: true });
   const outFile = path.join(stateDir, `dy-${D}.json`);
+
+  // 与今日已有的 state 合并（幂等追加：同一 awemeId 保留，旧条目不清空 —— 免得重跑时通道抖动把已收条目覆盖掉）
+  let mergedPrev = [];
+  try {
+    if (fs.existsSync(outFile)) {
+      const prev = JSON.parse(fs.readFileSync(outFile, 'utf8'));
+      mergedPrev = Array.isArray(prev.items) ? prev.items : [];
+    }
+  } catch (e) {}
+  if (mergedPrev.length || filtered.length === 0) {
+    const mm = new Map();
+    for (const it of [...mergedPrev, ...filtered]) {
+      const k = String(it.awemeId || it.id || it.searchUrl || '');
+      mm.set(k, it);
+    }
+    filtered.length = 0;
+    // 重新排序：真实时间优先，再按赞
+    const arr = [...mm.values()];
+    arr.sort((a, b) => {
+      const ta = tsParse(a.publishedAt || ''), tb = tsParse(b.publishedAt || '');
+      if (!isNaN(tb) && !isNaN(ta) && tb !== ta) return tb - ta;
+      return (b.likes || 0) - (a.likes || 0);
+    });
+    filtered.push(...arr);
+    log(`合并今日已有 ${mergedPrev.length} 条 → 共 ${filtered.length} 条`);
+  }
   const out = {
     date: D,
     fetchedAt: new Date().toISOString(),
@@ -205,7 +231,9 @@ export async function runSweep() {
   return outFile;
 }
 
-// 被 import 时不自跑；直接命令行执行跑一遍
-if (process.argv[1] && /dy_sweep_ego\.mjs$/.test(process.argv[1].replace(/\\/g, '/'))) {
+// ego-browser nodejs -e "await import('...')" 下 process.argv[1] 不可靠：只要被 import 且没别的入口就直接跑。
+const invokedDirect = !!(process.argv[1] && /dy_sweep_ego\.mjs$/.test(process.argv[1].replace(/\\/g, '/')));
+const isMain = invokedDirect || process.argv.length <= 2 || !process.argv[1];
+if (isMain) {
   runSweep().then((f) => console.log('[dy-ego] done', f)).catch((e) => { console.error('[dy-ego] ERROR', e); process.exit(1); });
 }
