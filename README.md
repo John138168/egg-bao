@@ -8,27 +8,28 @@
 
 一个模型一条、每一条都带官方链接，不给「听说」这种货。
 
-## 最新一期 · [2026-12-23](daily/2026-12-23.md)
+## 最新一期 · [2026-12-24](daily/2026-12-24.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-23 19:16 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-24 19:05 (UTC+8)
 
-**一句话**：免费额度**净流入 +1**：1 条新增，0 条结束。
+**一句话**：免费额度**进出持平**：0 条新增，0 条结束。
 
 ## 🥚 今日 TOP5
 
 | # | 项目 | 一句话 | 状态 | 链接 |
 |---|---|---|---|---|
-| 01 | 火山引擎方舟 大模型特惠活动：40 元抢 880 万 Tokens，新客递减包低至 5 折 | 火山方舟 40 元 880 万 Tokens，新客/新老递减包低至 5 折 | 新增 | [站内](https://saibodan.com/deals/volcengine-ark-model-token-promo) |
-| 02 | 超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包 | 官方页新客首单第二款模型名由 DeepSeek-V4.1-Flash-26121… | 调整 | [站内](https://saibodan.com/deals/scnet-maas-new-user-token-offer) · [官方](https://www.scnet.cn/home/subject/maas/index.html) |
-| 03 | OpenRouter 免费模型与免费档限速 | 免费模型名单变动：新增 particle-ai/particle-1:free（… | 调整 | [站内](https://saibodan.com/deals/openrouter-free) |
-| 04 | 阿里云 千问办公 新注册积分与每日登录积分 | 核心权益与额度未变；expires 核验日期由 2026-12-19 更新为… | 调整 | [站内](https://saibodan.com/deals/aliyun-qwenwork-free-credits) · [官方](https://www.aliyun.com/benefit) |
+| 01 | 七牛云 Conatus Free：每日 1 亿 Token 免费模型（10-24 至 12-31） | 七牛云 Conatus Free：10-24 至 12-31 每日 1 亿… | 在售 | [站内](https://saibodan.com/deals/qiniu-conatus-free) |
+| 02 | 智谱 AutoClaw 新用户注册领 2 亿 Tokens | 新用户注册领 2 亿 Tokens；升级 2.2.0 及以上并登录领 5000… | 在售 | [站内](https://saibodan.com/deals/zhipu-autoclaw) |
+| 03 | 移动云 MoMA 未领过的新老用户 2500 万 Tokens 免费试用（确认后 30 天） | 2500万tokens免费 | 在售 | [站内](https://saibodan.com/deals/yidong-moma-25m-free-tokens) |
+| 04 | 超算互联网 SCNet：新用户免费 1000 万 Tokens 及首单模型包 | 新客免费1000万Token；部分指定模型包 | 在售 | [站内](https://saibodan.com/deals/scnet-maas-new-user-token-offer) |
+| 05 | 腾讯云 TokenHub 新用户免费 100 万 tokens（含 GLM-5.4、Kimi K3.1 Pro、MiniMax-M4 等） | 100 万 tokens 免费 | 在售 | [站内](https://saibodan.com/deals/tencent-tokenhub-free-tokens) |
 
 > 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，大厂 / 中小厂合并一榜，今天有额度变动的排最前：
 
-## 🏢 大小厂福利 · 主流模型免费额度（28）
 
 ## 往期
 
+- [2026-12-24](daily/2026-12-24.md)
 - [2026-12-23](daily/2026-12-23.md)
 - [2026-12-22](daily/2026-12-22.md)
 - [2026-12-21](daily/2026-12-21.md)
