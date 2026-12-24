@@ -7,3 +7,5 @@ render_html.js.bak-*
 *.bak
 *.bak-*
 work/
+
+state/*.log

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "fetchedAt": "2026-12-24T15:07:48.842Z",
+  "fetchedAt": "2026-12-24T15:30:46.674Z",
   "source": "ego lite 关键词搜索 + 博主主页 + 真视频页发布时间核验（24h 硬过滤）",
   "count": 14,
   "droppedVsYesterday": 0,
@@ -9,7 +9,7 @@
     {
       "author": "Soaring",
       "duration": "02:44",
-      "likes": 272,
+      "likes": 274,
       "postedAgo": "23小时前",
       "title": "四个免费token渠道 1️⃣ 商汤 SenseNova：1M 长上下文主力，填表+实名后领密钥，实测 105~145 tok/s、缓存 99.66% 2️⃣ MegaSeek：免绑卡每天 1 亿兜底，实测 27~39 tok/s 且限速 10 RPM，只跑非敏感批处理 3️⃣ EazyData：多模型公益中转，DS 1214 实测 10/10 全 200、峰值 134 tok/s 4️⃣ Keenable：10 万次/月免费联网搜索 + Markdown 抓取，注意配进「联网搜索」别配错地方 关注我获取更多福利羊毛，点赞收藏不迷路，下期接着硬核实测！",
       "awemeId": "7722521901251300648",
@@ -18,8 +18,8 @@
     {
       "author": "洒脱",
       "duration": "00:20",
-      "likes": 228,
-      "postedAgo": "9小时前",
+      "likes": 241,
+      "postedAgo": "10小时前",
       "title": "尊贵的有钱人，糟糕原来是个白嫖怪#公路求生榜一 #独孤求败 #ai",
       "awemeId": "7722732539898709882",
       "searchUrl": "https://www.douyin.com/video/7722732539898709882"
@@ -27,7 +27,7 @@
     {
       "author": "Alan",
       "duration": "01:03",
-      "likes": 210,
+      "likes": 231,
       "postedAgo": "9小时前",
       "title": "平安夜突发！三大 AI 巨头送圣诞福利 2026 平安夜最新整理：Claude 付费版及 Claude Code 额度实质翻倍 + 明天 15:59 过期的手动重置；OpenAI Codex 额度回满 + 每周白送 1 小时 Skydive 接管电脑；谷歌 Antigravity 2.43.0 新版已埋圣诞帽与节日重置彩蛋！ 具体北京时间截止点都标在视频结尾了，建议直接截图保存，别漏领。 #AI #圣诞节 #chatgpt #Claude #Gemini",
       "awemeId": "7722704923934100736",
@@ -37,7 +37,7 @@
       "author": "Token猎手",
       "duration": "00:48",
       "likes": 36,
-      "postedAgo": "21小时前",
+      "postedAgo": "22小时前",
       "title": "年底最后一波羊毛 腾讯云免费Token 12 月 31 日截止！腾讯云免费 Token 再不领就晚了。 腾讯云 TokenHub 新用户福利领取教程：打开控制台 → 大模型服务平台 TokenHub → 开通管理 → 领取免费资源。33 款语言模型可选，每款赠送 100 万 Token，有效期一年，活动到 12 月 31 日截止。记得不要开启后付费，免费额度用完会自动停止，不会偷偷扣钱。#ai工具好用分享 #免费#羊毛##ai助力生意增效 #ai对话的工具用起来",
       "awemeId": "7722546208920771235",
       "searchUrl": "https://www.douyin.com/video/7722546208920771235"
@@ -46,7 +46,7 @@
       "author": "Token 大王",
       "duration": "00:29",
       "likes": 32,
-      "postedAgo": "10小时前",
+      "postedAgo": "11小时前",
       "title": "谁懂啊，找了好久终于被我挖到宝了！61个模型、千万Token免费送，最绝的是DeepSeek-V4.1 Flash1214刚火它就同步跟上了，邀请码还有试用额度，这羊毛不薅亏大了！#DeepSeekV41Flash1214 #微信公众号 再来点Token #邀请码9999",
       "awemeId": "7722715644977777962",
       "searchUrl": "https://www.douyin.com/video/7722715644977777962"
@@ -55,7 +55,7 @@
       "author": "高哥AI工坊",
       "duration": "03:12",
       "likes": 23,
-      "postedAgo": "13小时前",
+      "postedAgo": "14小时前",
       "title": "第三方平台日送1亿Token！免绑卡调DeepSeek避坑 第三方平台 MegaSeek 每天给每个账号 1 亿免费额度，它和 DeepSeek 官方没有关系；怎么领、有哪四个坑，一次讲清楚。 #比高 #AI #DeepSeek #免费API #AI避坑",
       "awemeId": "7722671615879793963",
       "searchUrl": "https://www.douyin.com/video/7722671615879793963"
@@ -82,7 +82,7 @@
       "author": "悲伤",
       "duration": "01:00",
       "likes": 8,
-      "postedAgo": "12小时前",
+      "postedAgo": "13小时前",
       "title": "workbuddy反代：免费用模型，一个入口全搞定 还在担心 DeepSeek 模型 Token 不够用？来看看 workbuddy反代。 把多个账号的模型额度，变成一个免费 AI 助手：DeepSeek、Kimi、GLM、通义千问随心切换，写代码、写文案、做总结、查资料都能用；不止聊天，还能生图、做视频。支持 OpenAI 兼容接口，常用 AI 工具和编程助手轻松接入；用量看板一眼看清 Token 和积分，多账号自动接力，Windows、Docker、NAS、OpenWrt 都能部署。 免费用模型，一个入口全搞定。实际可用模型与额度以账号及上游为准。",
       "awemeId": "7722686596058713378",
       "searchUrl": "https://www.douyin.com/video/7722686596058713378"
@@ -91,7 +91,7 @@
       "author": "520号大肥鱼",
       "duration": "01:18",
       "likes": 7,
-      "postedAgo": "6小时前",
+      "postedAgo": "7小时前",
       "title": "Hy4.1 flash 正式发布，WorkBuddy 限免 12 月 24 日，腾讯混元发布新一代 flash 模型 Hy4.1 flash，WorkBuddy 已首发接入，限免到 2027 年 1 月 31 日。这一版把 WorkBuddy Harness 引入强化学习训练，PPT 编辑、Word 文档和表格处理比上一代显著提升；前端许愿式编程大幅超过 Hy4 flash，SVG、2D 动画、Code2Img 和视觉设计超过 Hy4。自动电脑操作已在 WorkBuddy 上线：OSWorld 2.1 任务成功率 74.9%，比 Hy4 flash 高 6.8 个百分点，能办网页操作、表单填写、文件整理。官方 WorkIndex 2.0 散点图里，Hy4.1 flash 约 0.3 元、58 分上下；上一代约 0.26 元、51 分；旗舰 Hy4 约 60 分、5 元多。图中是读图约数，厂商自测口径。数千人公测的自愿反馈案例里，比 Hy4 flash 提速 25%，总 Token 消耗减少 30% 以上。评论区征集：即日起至 2027 年 1 月 31 日 23:59，用 Hy4.1 flash 完成一次真实创作或办公任务，把过程和感受分享到评论区并填用户 ID，抽 41 位各送 888 积分；1 月 3 日前年度回顾最高 1 万积分。#Hy4.1flash #WorkBuddy #腾讯混元 #AI办公 #AI工具 #大模型",
       "awemeId": "7722784492645027106",
       "searchUrl": "https://www.douyin.com/video/7722784492645027106"
@@ -100,7 +100,7 @@
       "author": "AI科技情报局",
       "duration": "00:56",
       "likes": 3,
-      "postedAgo": "14小时前",
+      "postedAgo": "15小时前",
       "title": "3个免费额度今天领：$500API+免费服务器，1项今晚截止 每日AI科技资讯与免费福利情报，帮你省钱省时间。Nutrient $500额度、Oracle永久免费服务器、QClaw首月免费服务器今晚23:59截止，详情以官方为准。#AI工具 #免费额度 #薅羊毛 #科技资讯",
       "awemeId": "7722659441786490112",
       "searchUrl": "https://www.douyin.com/video/7722659441786490112"
@@ -137,7 +137,7 @@
       "searchUrl": "https://www.douyin.com/video/7722569845522451753"
     }
   ],
-  "mergedAt": "2026-12-24T15:07:48.842Z",
-  "verifiedAt": "2026-12-24T15:07:48.842Z",
+  "mergedAt": "2026-12-24T15:30:46.674Z",
+  "verifiedAt": "2026-12-24T15:30:46.674Z",
   "droppedByAge": 0
 }
