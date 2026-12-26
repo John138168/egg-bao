@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T13:23:04.239Z",
+  "counts": {
+    "new": 0,
+    "changed": 1,
+    "ended": 0,
+    "net": 0
+  },
+  "top5": [
+    {
+      "title": "硅基流动 免费模型与分时段价格",
+      "detail": "9 个免费模型，XingChenGSR V1.0（XingChenAGI/XingChenGSR-V1.0）已不在价目页，其余 9 个免费名…",
+      "deal": "https://saibodan.com/deals/siliconflow-free-models",
+      "official": "",
+      "kindName": "调整",
+      "score": 9
+    }
+  ],
+  "all": [
+    {
+      "title": "硅基流动 免费模型与分时段价格",
+      "detail": "9 个免费模型，XingChenGSR V1.0（XingChenAGI/XingChenGSR-V1.0）已不在价目页，其余 9 个免费名…",
+      "deal": "https://saibodan.com/deals/siliconflow-free-models",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    }
+  ]
+}

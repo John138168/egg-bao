@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-26",
+  "fetchedAt": "2026-12-26T13:21:35.935Z",
+  "source": "ego lite 关键词搜索 + 博主主页 + 真视频页发布时间核验（24h 硬过滤）",
+  "count": 17,
+  "droppedVsYesterday": 0,
+  "prevDate": null,
+  "items": [
+    {
+      "author": "Ronger",
+      "duration": "00:35",
+      "likes": 394,
+      "postedAgo": "11小时前",
+      "title": "每天免费领十几亿ds v4.1f-1214token 国内直连#deepseek #ai #赛博鸡蛋",
+      "awemeId": "7723424849502211369",
+      "searchUrl": "https://www.douyin.com/video/7723424849502211369"
+    },
+    {
+      "author": "请叫我刘小猫",
+      "duration": "04:02",
+      "likes": 334,
+      "postedAgo": "21小时前",
+      "title": "FreeCode 三个顶级大模型免费使用，无限制 支持DeepSeek V4.1 Flash 1214、Google Helium、Muse Ember 1.1，实测宝藏软件，稳定极速。 #AI编程 #deepseek #大模型 #宝藏工具 #人工智能",
+      "awemeId": "7723265597999500578",
+      "searchUrl": "https://www.douyin.com/video/7723265597999500578"
+    },
+    {
+      "author": "Soaring",
+      "id": "7723486927051148571",
+      "awemeId": "7723486927051148571",
+      "title": "01 Sybil：全站 108 款开源模型免费体验，163K 上下文实测流畅（免费至 1 月 2 日 01:00） 02 100milionseek：新号一次性送 1 亿免费额度，不每天重置但全速输出 03 InferDex",
+      "likes": 135,
+      "publishedAt": "2026-12-26 13:54",
+      "ageHours": 7.2,
+      "postedAgo": "7小时前",
+      "searchUrl": "https://www.douyin.com/video/7723486927051148571"
+    },
+    {
+      "author": "戚向北",
+      "duration": "01:28",
+      "likes": 132,
+      "postedAgo": "7小时前",
+      "title": "免费白嫖满血版gpt6.3 #chatgpt #ai使用体验 #万物皆可chatgpt #token自由",
+      "awemeId": "7723484143220820465",
+      "searchUrl": "https://www.douyin.com/video/7723484143220820465"
+    },
+    {
+      "author": "理想AI",
+      "duration": "00:41",
+      "likes": 112,
+      "postedAgo": "10小时前",
+      "title": "用muse实现了token自由 ，自动化这块实在太强了#AI #AI学习 #Codex #Muse #免费Token",
+      "awemeId": "7723256737486146826",
+      "searchUrl": "https://www.douyin.com/video/7723256737486146826"
+    },
+    {
+      "author": "请叫我刘小猫",
+      "duration": "02:01",
+      "likes": 94,
+      "postedAgo": "5小时前",
+      "title": "dl new 每周免费送你 1000万 Tokens 支持deepseek v4.1 flash 1214，支持API Key创建，可在Agent Bot 中调用#AI编程 #DeepSeek #claudecode #程序员 #大模型",
+      "awemeId": "7723523238101355816",
+      "searchUrl": "https://www.douyin.com/video/7723523238101355816"
+    },
+    {
+      "author": "开源效率局",
+      "duration": "00:31",
+      "likes": 94,
+      "postedAgo": "11小时前",
+      "title": "GitHub 狂揽 39.6 万+ 星！免费开源的个人全能 AI 助手 OpenClaw，用豆包工作版一句话部署#开源工具 #豆包电脑版 #GitHub #OpenClaw #宝藏经验分享计划",
+      "awemeId": "7723296420299590975",
+      "searchUrl": "https://www.douyin.com/video/7723296420299590975"
+    },
+    {
+      "author": "AI白嫖社",
+      "duration": "00:26",
+      "likes": 57,
+      "postedAgo": "9小时前",
+      "title": "免费领3万Seedance积分！直接让Muse帮你执行 免费领 3 万 Seedance 积分，支持 Seedance 2.5、Seedance 2.0、Seedance 2.0 Mini 和 Seedance 1.5 Pro 四款视频模型，全程 0 元不用绑卡！ 因为领取步骤比较长，强烈建议提前给 Muse 连接好邮箱，把视频结尾的完整步骤直接发给它，让 Muse 接管浏览器执行，中途补充一点基础信息即可。 三万积分预计 2～3 个工作日到账（节假日顺延），完整步骤已放在视频最后，快去试试，点个关注带你寻找更多 AI 资源！#muse #ai #seedance #AI视频 #AI工具",
+      "awemeId": "7723455360090115366",
+      "searchUrl": "https://www.douyin.com/video/7723455360090115366"
+    },
+    {
+      "author": "白嫖驿站",
+      "duration": "00:25",
+      "likes": 35,
+      "postedAgo": "22小时前",
+      "title": "一天白嫖一点点（MixRoute） #白嫖 #AI #免费",
+      "awemeId": "7723246823829959016",
+      "searchUrl": "https://www.douyin.com/video/7723246823829959016"
+    },
+    {
+      "author": "Soaring",
+      "id": "7723589955020229915",
+      "awemeId": "7723589955020229915",
+      "title": "最高10亿Token+5000积分！4款Magpie插件福利实测 这期把千问 QwenApp、QuWork、文心快码 Comate、WPS 灵犀四款 Magpie 插件的免费额度、有效期限、实测日志和注意点逐张截图放大讲清，",
+      "likes": 34,
+      "publishedAt": "2026-12-26 20:33",
+      "ageHours": 0.5,
+      "postedAgo": "刚刚",
+      "searchUrl": "https://www.douyin.com/video/7723589955020229915"
+    },
+    {
+      "author": "AI不烧脑",
+      "duration": "01:07",
+      "likes": 29,
+      "postedAgo": "9小时前",
+      "title": "每日AI羊毛 · 2026-12-26 今日羊毛，全部开源模型免费用到元旦。 Sybil是Manifold Labs运营的开源模型平台，网页聊天和兼容接口共用一个账号；这次是平台自己出算力的限时促销，不是长期套餐。 目录里所有开源权重模型，聊天和接口全都是零元，不扣额度，也没有名额限制；邮箱或Google账号就能开通，到太平洋时间一月一日上午九点，也就是北京时间二零二七年一月二日凌晨一点。 它是文本推理类开源模型聚合，收录DeepSeek V4.1 Flash、GLM 5.3 Flash、MiniMax M3.1 Flash等；同一账号既能网页对话，也能接接口写代码，图像和视频生成即将上线。 之后没有免费档，付费套餐每月二十美元起，按量付费十美元起；付费请求不存储。 免费期没公布固定Token上限，但并发和每分钟请求数有限，容量紧张会拒请求；隐私政策写明，促销期间的提示词和回答平台可能留存，销号后也可能保留，别传敏感数据。 关注@AI不烧脑 ，我继续帮你盯新模型的第一波免费窗口。 #AI #AI工具 #AI羊毛 #开源模型 #Sybil",
+      "awemeId": "7723238451469978914",
+      "searchUrl": "https://www.douyin.com/video/7723238451469978914"
+    },
+    {
+      "author": "瑾日昇",
+      "duration": "00:37",
+      "likes": 28,
+      "postedAgo": "16小时前",
+      "title": "Muse送300亿token教程 好不好用的，白送那我高低得试试了 兄弟们有邀请码的评论区互相发一下，一会就能凑齐300亿，再加入后48小时内兑换好友的邀请码，你和你的好友就都能获得10亿个Muse词元#ai交互 #muse#muse邀请码",
+      "awemeId": "7723344826133838323",
+      "searchUrl": "https://www.douyin.com/video/7723344826133838323"
+    },
+    {
+      "author": "其帅",
+      "duration": "01:41",
+      "likes": 17,
+      "postedAgo": "22小时前",
+      "title": "白嫖 1 亿 token 免费 token 日报 12 月 25 日来了。今天 4 个：OpenLux 客户端里 GPT-4o 免费用；RelayRouter 兑换码免费领、最高 50 元额度；dl.new 注册白嫖 1 亿 token；最后 Claude Max 白嫖一个月，报官方 Workshop 审核。全部以官方页面为准～#token #免费 #白嫖党",
+      "awemeId": "7723253304356097331",
+      "searchUrl": "https://www.douyin.com/video/7723253304356097331"
+    },
+    {
+      "author": "多多的AI工具箱",
+      "duration": "00:47",
+      "likes": 0,
+      "postedAgo": "6小时前",
+      "title": "每天白嫖1亿Token？实测3个免费渠道，2个有暗坑 号称每天白嫖 1 亿 Token？我把 3 个热门免费渠道逐个核查了一遍，结论很直白：2 家有暗坑，1 家最省事。 1）MegaSeek（第三方中转）：免绑卡每天 1 亿（2026年12月口径），但限死每分钟 10 次、3 并发，高峰写代码秒报 429；而且它与 DeepSeek 官方无关，敏感代码别往里发。 2）阿里魔搭 ModelScope：绑阿里云账号实名后每天 2,000 次免费调用，大厂背书更稳，但无高并发保障，适合测小功能。 3）OpenCode 客户端：本机实测 v2.5.1，装好自带 9 个免费模型（含 deepseek-v4.1-flash-free），免注册免密钥；小限制是仅限客户端用且有 IP 日限。 先收藏选型结论：日常写代码用 OpenCode，轻测接口用魔搭，中转站只跑脱敏小实验。 你写代码更烦「额度不够」还是「动不动报错」？评论区选一个。 #ai工具 #DeepSeek #AI编程 #免费AI工具 #省Token",
+      "awemeId": "7723495229755559204",
+      "searchUrl": "https://www.douyin.com/video/7723495229755559204"
+    },
+    {
+      "author": "AI省力人",
+      "id": "7723535472814820662",
+      "awemeId": "7723535472814820662",
+      "title": "Codex免费重置官宣！明早还有第二波 今天的AI羊毛： ① Codex两波重置（续报，已实锤）：官方Tibo今早发帖——第一波重置「大部分已完成下发」；第二波将于明天太平洋时间16:00前落地，AIHOT推算北京时间12.27",
+      "likes": 0,
+      "publishedAt": "2026-12-26 17:02",
+      "ageHours": 4,
+      "postedAgo": "4小时前",
+      "searchUrl": "https://www.douyin.com/video/7723535472814820662"
+    },
+    {
+      "author": "AI省力人",
+      "id": "7723525197331959049",
+      "awemeId": "7723525197331959049",
+      "title": "圣诞重置白送额度！Codex Antigravity回满 加更快报：圣诞重置到账了！ ① Codex：观众实测额度已回满，直接能用。官方（Tibo/Andrew）暂未发帖，AIHOT重置页暂无记录——先以你自己账户为准，打开后台",
+      "likes": 0,
+      "publishedAt": "2026-12-26 16:22",
+      "ageHours": 4.7,
+      "postedAgo": "5小时前",
+      "searchUrl": "https://www.douyin.com/video/7723525197331959049"
+    },
+    {
+      "author": "数痴",
+      "id": "7723473527529065770",
+      "awemeId": "7723473527529065770",
+      "title": "Sybil上108个开源模型现在全免费 Sybil 上 108 个开源模型现在全免费，北京时间 1 月 2 日 01:00 起要买套餐或充值。智谱 ZCode 第二轮今晚零点开领，每账号 1 亿 GLM-5.4 Token。OpenA",
+      "likes": 0,
+      "publishedAt": "2026-12-26 13:02",
+      "ageHours": 8,
+      "postedAgo": "8小时前",
+      "searchUrl": "https://www.douyin.com/video/7723473527529065770"
+    }
+  ],
+  "mergedAt": "2026-12-26T13:21:35.935Z",
+  "verifiedAt": "2026-12-26T13:21:35.935Z",
+  "droppedByAge": 0
+}
