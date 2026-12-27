@@ -76,40 +76,30 @@ for (const kind of ['new', 'changed', 'ended']) {
   }
 }
 
-// 可捡池（TOP 榜用）
-const pool = [], seen = new Set();
-const push = (it, kind, label, arr = pool) => {
-  const o = withOfficial(it);
-  const title = o.title || o.name || '';
-  const key = title.replace(/\s+/g, '');
-  if (!key || seen.has(key)) return;
-  const text = `${title} ${o.detail || o.value || ''}`;
-  if (/订阅/.test(text) && !/免费/.test(text)) return;
-  if (!keepItem(it)) return; // 主流模型白名单闸门
-  if (!isPureFree(it)) return; // 纯白嫖：剔订阅/付费档/折扣
-  if (!isFresh(o.deal || o.href, title)) return; // 老条目默认不出
-  seen.add(key);
-  arr.push({
-    title, detail: o.detail || o.value || '',
-    deal: o.deal || '', official: o.official || '',
-    kind, kindName: label || kindMeta[kind].name,
-    cls: kindMeta[kind].cls,
-    score: score({ title, detail: o.detail || o.value || '' }, kind),
-  });
+// ===== 2026-12-26 改：今日 TOP 榜改读赛博鸡蛋「免费额度」页签 =====
+// 数据源：https://jidan.si/c/credit（站内「最新」顺序，scrape.js 写入 s.credit）
+// 不再用 saibodan.com 的「今日新增 / 调整」（那套每天几乎不变，已被否掉）。
+const credit = Array.isArray(s.credit) ? s.credit : [];
+const daysLeft = d => {
+  if (!d) return null;
+  const t = Date.parse(`${d}T23:59:59+08:00`);
+  if (!isFinite(t)) return null;
+  return Math.ceil((t - Date.now()) / 864e5);
 };
-// 2026-12-19 改：今日 TOP 榜只收「今天有变动」的（新增 + 调整）。
-// 之前把 97 条在售全量也塞进池子里，排序恒定 → 每天 TOP30 一模一样（用户反馈）。
-for (const it of s.changes.new || []) push(it, 'new');
-for (const it of s.changes.changed || []) push(it, 'changed');
-let ranked = pool.sort((a, b) => b.score - a.score);
-let topFallback = false;
-if (!ranked.length) {
-  // 当天 0 变动才回退到在售池（按额度量级取前 30），页面会标明是回退
-  const fb = [];
-  for (const it of s.freeApis || []) push(it, 'changed', '在售', fb);
-  ranked = fb.sort((a, b) => b.score - a.score).slice(0, 30);
-  topFallback = true;
-}
+const ranked = credit.slice(0, 30).map(it => ({
+  title: it.title || '',
+  detail: it.sum || '',
+  deal: it.href || '',
+  official: '',
+  provider: it.provider || '',
+  access: it.access || '',
+  deadline: it.deadline || '',
+  kind: 'new',
+  kindName: it.provider || '免费额度',
+  cls: kindMeta.new.cls,
+  score: 0,
+}));
+const topFallback = !ranked.length;
 const top5 = ranked.slice(0, 5);
 const next = ranked[5];
 
@@ -632,16 +622,20 @@ const tailOf = key => {
   return { key, norm: normKey(key), vendor: !!(v && v.vendor) };
 };
 
-// 1) 今日 TOP：ranked（序号 + 标题链 deal + detail + 金色额度 + 原有 linkBtns）
-const topRows = ranked.map((it, i) => krow({
-  num: String(i + 1).padStart(2, '0'),
-  tag: it.kindName,
-  title: it.title,
-  href: it.deal,
-  meta: trim(it.detail, 120),
-  quota: quotaLabel(it).big,
-  btns: linkBtns(it),
-}, stableKey(it.deal, it.title)));
+// 1) 今日 TOP：s.credit（免费额度页签；序号 + 站内详情链 + 一句话 + 剩余天数）
+const topRows = ranked.map((it, i) => {
+  const dl = daysLeft(it.deadline);
+  const quota = dl == null ? '长期' : (dl > 0 ? `剩 ${dl} 天` : '已截止');
+  return krow({
+    num: String(i + 1).padStart(2, '0'),
+    tag: [it.provider, it.access].filter(Boolean).join(' · ') || '免费额度',
+    title: it.title,
+    href: it.deal,
+    meta: trim(it.detail, 120),
+    quota,
+    btns: it.deal ? `<a class="kbtn" href="${esc(it.deal)}" target="_blank" rel="noopener">看详情</a>` : '',
+  }, stableKey(it.deal, it.title));
+});
 
 // 2) 抖音羊毛：DY.items
 const dyItems = DY && Array.isArray(DY.items) ? DY.items : [];
@@ -693,7 +687,7 @@ const boards = [];
 const addBoard = (id, name, hint, items, rows, alwaysShow) => {
   if (items.length || alwaysShow) boards.push({ id, name, hint, items, rows, empty: !items.length });
 };
-addBoard('top', '今日 TOP 榜', topFallback ? '今天没有新增 / 调整，下面是暂存的在售额度前 30。' : '只收今天有变动的（新增 / 调整），按额度量级排；纯免费，无订阅、无付费档。', ranked, topRows);
+addBoard('top', '今日 TOP 榜', topFallback ? '免费额度页签今天没抓到内容，稍后重试。' : '赛博鸡蛋「免费额度」页签（jidan.si/c/credit）最新 30 条，新增在前；右侧是剩余天数，点标题进站内详情。', ranked, topRows);
 addBoard('dy', '抖音羊毛榜', '抖音博主 24 小时内发的免费额度 / 羊毛，按点赞排。点标题跳回抖音看原视频。', dyItems, dyRows, true);
 addBoard('bigsmall', '大小厂福利榜', '大厂 + 中小厂的免费额度合并一榜，今天有额度变动的排最前（带 上调 / 下调 标）。', bsAll, freeRows(bsAll));
 const boardSummary = boards.map(b => `${b.name} ${b.items.length}`).join(' / ') || '0 个非空榜';

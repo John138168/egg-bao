@@ -44,38 +44,17 @@ for (const kind of ['new', 'changed', 'ended']) {
   }
 }
 
-// TOP5 = 今天「还能捡」的蛋：免费榜里的 + 今天新增/调整且没结束的，按额度量级排
-const pool = [];
-const seen = new Set();
-const push = (it, kind, extra) => {
-  const key = (it.title || it.name || '').replace(/\s+/g, '');
-  if (!key || seen.has(key)) return;
-  const text = `${it.title || it.name || ''} ${it.detail || it.value || ''}`;
-  // OpenCode 永久过滤（委托方指定）
-  if (/opencode/i.test(text)) return;
-  if (!keepItem(it)) return; // 主流模型白名单闸门
-  if (!isPureFree(it)) return; // 纯白嫖：剔订阅/付费档/折扣
-  // 订阅制、纯付费的蛋不算「捡」
-  if (/订阅/.test(text) && !/免费/.test(text)) return;
-  seen.add(key);
-  pool.push({
-    title: it.title || it.name,
-    detail: it.detail || it.value || '',
-    deal: it.deal || it.href || '',
-    official: it.official || '',
-    kindName: extra || kindName[kind] || '在售',
-    score: score({ title: it.title || it.name, detail: it.detail || it.value || '' }, kind),
-  });
-};
-for (const it of s.changes.new || []) push(it, 'new');
-for (const it of s.changes.changed || []) push(it, 'changed');
-// 2026-12-19：TOP5 只收今天有变动的（新增/调整），不再混入在售全量（每天不变的根因）
-let topPool = pool.sort((a, b) => b.score - a.score);
-if (!topPool.length) {
-  for (const it of s.freeApis || []) push(it, 'changed', '在售');
-  topPool = pool.sort((a, b) => b.score - a.score);
-}
-const top5 = topPool.slice(0, 5);
+// 2026-12-26 改：TOP5 改读赛博鸡蛋「免费额度」页签（jidan.si/c/credit），站内最新顺序
+const credit = Array.isArray(s.credit) ? s.credit : [];
+const top5 = credit.slice(0, 5).map(it => ({
+  title: it.title || '',
+  detail: it.sum || '',
+  deal: it.href || '',
+  official: '',
+  kindName: [it.provider, it.access].filter(Boolean).join(' · ') || '免费额度',
+  access: it.access || '',
+  deadline: it.deadline || '',
+}));
 
 // ---------- 一句话趋势 ----------
 const nNew = all.filter(x => x.kind === 'new').length;
@@ -210,7 +189,7 @@ if (DY && Array.isArray(DY.items) && DY.items.length) {
 }
 
 md.push('## 📏 口径', '');
-md.push('- 来源：赛博鸡蛋（saibodan.com）逐条核验，官方链接原样保留');
+md.push('- 来源：赛博鸡蛋（saibodan.com 排行榜 + jidan.si 免费额度页签）逐条核验，官方链接原样保留');
 md.push('- 窗口：当日 00:00–19:00（UTC+8），以站点当期「新增 / 调整 / 结束」为准');
 md.push('- TOP5 排序：只收**今天有变动的（新增 / 调整）**，按 **额度量级 > 是否免费 > 模型数量** 排；当天 0 变动才回退到在售前 5');
 md.push('- 排除：OpenCode 系列（委托方指定永久过滤）');

@@ -3136,5 +3136,71 @@
     "deal": "https://saibodan.com/deals/dollman-3month-pro-gift",
     "url": "https://saibodan.com/deals/dollman-3month-pro-gift",
     "official": "https://dollman.twomoro.com/gift"
+  },
+  {
+    "title": "内 Meta Muse Ember 模型免费使用（本地工作区，无需 Meta 订阅）",
+    "deal": "https://saibodan.com/deals/conductor-muse-ember-free",
+    "url": "https://saibodan.com/deals/conductor-muse-ember-free",
+    "official": "https://www.conductor.build/changelog"
+  },
+  {
+    "title": "每月 200 次免费请求",
+    "deal": "https://saibodan.com/deals/morphllm-free-200-requests",
+    "url": "https://saibodan.com/deals/morphllm-free-200-requests",
+    "official": "https://morphllm.com/pricing"
+  },
+  {
+    "title": "MailPeel 免费档：工作邮箱注册每月免费解析 50 封邮件（无需信用卡）",
+    "deal": "https://saibodan.com/deals/mailpeel-free-50-emails",
+    "url": "https://saibodan.com/deals/mailpeel-free-50-emails",
+    "official": "https://mailpeel.com"
+  },
+  {
+    "title": "MyEnhancer 免费档：每日 8 免费积分修图（登录即用，无需信用卡）",
+    "deal": "https://saibodan.com/deals/myenhancer-daily-free-credits",
+    "url": "https://saibodan.com/deals/myenhancer-daily-free-credits",
+    "official": "https://myenhancer.com/pricing"
+  },
+  {
+    "title": "Plixsa 老照片修复：浏览器本地无限免费，免登录保存 720p",
+    "deal": "https://saibodan.com/deals/plixsa-unlimited-free-restoration",
+    "url": "https://saibodan.com/deals/plixsa-unlimited-free-restoration",
+    "official": "https://plixsa.com"
+  },
+  {
+    "title": "WolfSMS 免费档：$0 永久，1 部手机接入不限数量 AI agent",
+    "deal": "https://saibodan.com/deals/wolfsms-free-personal",
+    "url": "https://saibodan.com/deals/wolfsms-free-personal",
+    "official": "https://usewolfsms.com/pricing"
+  },
+  {
+    "title": "千问办公首期会员免费领（价值，需桌面端至少对话 3 天）",
+    "deal": "https://saibodan.com/deals/qwenwork-first-month-free",
+    "url": "https://saibodan.com/deals/qwenwork-first-month-free",
+    "official": "https://qwenwork.cn/campaign/new-user-gift"
+  },
+  {
+    "title": "WorkBuddy 邀请好友：受邀新用户得 2,000 积分，邀请人最高得 650 积分",
+    "deal": "https://saibodan.com/deals/workbuddy-invite-2000-credits",
+    "url": "https://saibodan.com/deals/workbuddy-invite-2000-credits",
+    "official": "https://www.workbuddy.cn/events/invite"
+  },
+  {
+    "title": "Upstage Solar Mini 4.5 上线 70% off（优惠价，至 2027-01-06 UTC）",
+    "deal": "https://saibodan.com/deals/upstage-solar-mini-45-70off",
+    "url": "https://saibodan.com/deals/upstage-solar-mini-45-70off",
+    "official": "https://www.upstage.ai/pricing"
+  },
+  {
+    "title": "Intercom Early Stage：合资格初创 Fin AI Agent 免费用 1 年 + Helpdesk 首年 93% off",
+    "deal": "https://saibodan.com/deals/intercom-early-stage-fin-free",
+    "url": "https://saibodan.com/deals/intercom-early-stage-fin-free",
+    "official": "https://www.intercom.com/early-stage"
+  },
+  {
+    "title": "Upstage for Startups（Pilot）：获批送 1,000 美元 Solar API credits（90 天有效）",
+    "deal": "https://saibodan.com/deals/upstage-startups-1000-credits",
+    "url": "https://saibodan.com/deals/upstage-startups-1000-credits",
+    "official": "https://www.upstage.ai/startups"
   }
 ]
