@@ -14,8 +14,13 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const HOME = (process.env.EGG_EGO_HOME || 'C:\\Users\\Q\\AppData\\Roaming\\alma\\workspaces\\default').replace(/\\/g, '/');
+// 默认 HOME 取脚本所在的仓库（脚本在 <home>/saibodan/dy_sweep_ego.mjs）：
+// ego-browser 的 nodejs 运行时拿不到 bash 传进去的 EGG_EGO_HOME（实测 undefined），
+// 所以改成按脚本自身位置定位，避免又写到 default\saibodan 里去。
+const SCRIPT_SAIBODAN = path.dirname(fileURLToPath(import.meta.url));
+const HOME = (process.env.EGG_EGO_HOME || path.dirname(SCRIPT_SAIBODAN)).replace(/\\/g, '/');
 const SAIBODAN = path.join(HOME, 'saibodan');
 const D = process.env.EGG_DAY || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const MODE = process.env.EGG_EGO_MODE || 'evening';
