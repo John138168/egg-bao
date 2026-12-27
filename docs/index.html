@@ -67,6 +67,13 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a4a;ma
 .entry .wb-list .dl{font-style:normal;font-size:11px;color:#b8860b;white-space:nowrap}
 .entry .wb-list a{color:#2f6fb0;text-decoration:none;border-bottom:1px dotted #9fc3e0}
 .entry .wb-list a:hover{color:#b8860b;border-bottom-color:#b8860b}
+.entry .wbtabs{display:flex;gap:6px;margin:4px 0 0}
+.entry .wbtab{background:#fffdf6;border:1px solid #e8dcc0;color:#7a6a4a;border-radius:999px;padding:3px 11px;font-size:12px;cursor:pointer;font-family:inherit;transition:.15s}
+.entry .wbtab i{font-style:normal;color:#a8801f;margin-left:3px}
+.entry .wbtab:hover{border-color:#d2b878;color:#b8860b}
+.entry .wbtab.active{border-color:#c9a24b;color:#b8860b;font-weight:700;background:#fff7e2}
+.entry .wb-list.wbpanel{display:none}
+.entry .wb-list.wbpanel.active{display:flex}
 .entry .muted{color:#a99a7d;font-size:12px}
 @media(max-width:760px){.entry{grid-template-columns:1fr}}
 .foot{margin-top:44px;color:#9c8a66;font-size:12.5px;border-top:1px solid #e6d9bd;padding-top:16px}
