@@ -191,6 +191,13 @@ h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a4a;ma
 .entry .wb-list .dl{font-style:normal;font-size:11px;color:#b8860b;white-space:nowrap}
 .entry .wb-list a{color:#2f6fb0;text-decoration:none;border-bottom:1px dotted #9fc3e0}
 .entry .wb-list a:hover{color:#b8860b;border-bottom-color:#b8860b}
+.entry .wbtabs{display:flex;gap:6px;margin:4px 0 0}
+.entry .wbtab{background:#fffdf6;border:1px solid #e8dcc0;color:#7a6a4a;border-radius:999px;padding:3px 11px;font-size:12px;cursor:pointer;font-family:inherit;transition:.15s}
+.entry .wbtab i{font-style:normal;color:#a8801f;margin-left:3px}
+.entry .wbtab:hover{border-color:#d2b878;color:#b8860b}
+.entry .wbtab.active{border-color:#c9a24b;color:#b8860b;font-weight:700;background:#fff7e2}
+.entry .wb-list.wbpanel{display:none}
+.entry .wb-list.wbpanel.active{display:flex}
 .entry .muted{color:#a99a7d;font-size:12px}
 @media(max-width:760px){.entry{grid-template-columns:1fr}}
 .foot{margin-top:44px;color:#9c8a66;font-size:12.5px;border-top:1px solid #e6d9bd;padding-top:16px}
@@ -722,23 +729,28 @@ try {
   const r = JSON.parse(fs.readFileSync(WB_RESULTS, 'utf8'));
   for (const it of (r.items || [])) if (it.bid) wbRes[it.bid] = it;
 } catch (e) { /* 无结果文件则只显示参与链接 */ }
-let wbRows = [];
+let wbActive = [], wbDrawn = [];
 try {
   const wbLines = fs.readFileSync(WB_JOINED, 'utf8').split('\n').filter(Boolean);
-  wbRows = wbLines.map(line => {
+  for (const line of wbLines) {
     const [u, author, prize] = line.split('|');
     const bid = (u || '').split('/').pop();
     const r = wbRes[bid];
-    const res = (r && r.drawn && r.resultUrl)
-      ? ` <a href="${r.resultUrl}" target="_blank" rel="noopener">🎉 已开奖 · 看中奖名单</a>`
+    const isDrawn = !!(r && r.drawn);
+    const res = (isDrawn && r.resultUrl)
+      ? ` <a href="${r.resultUrl}" target="_blank" rel="noopener">🎉 看中奖名单</a>`
       : '';
-    return `<li><a href="${u}" target="_blank" rel="noopener">${author || '微博抽奖'} · ${prize || ''}</a>${res}</li>`;
-  });
+    const row = `<li><a href="${u}" target="_blank" rel="noopener">${author || '微博抽奖'} · ${prize || ''}</a>${res}</li>`;
+    (isDrawn ? wbDrawn : wbActive).push(row);
+  }
 } catch (e) { /* 无记录文件则留空 */ }
-const wbCount = wbRows.length;
-const wbList = wbRows.length
-  ? `<ul class="wb-list">${wbRows.join('')}</ul>`
-  : '<p class="muted">暂无参与记录</p>';
+const wbCount = wbActive.length + wbDrawn.length;
+const wbList = `<div class="wbtabs">
+<button class="wbtab active" data-wbt="active">进行中 <i>${wbActive.length}</i></button>
+<button class="wbtab" data-wbt="drawn">已开奖 <i>${wbDrawn.length}</i></button>
+</div>
+<ul class="wb-list wbpanel active" data-wbp="active">${wbActive.length ? wbActive.join('') : '<li class="muted">暂无进行中</li>'}</ul>
+<ul class="wb-list wbpanel" data-wbp="drawn">${wbDrawn.length ? wbDrawn.join('') : '<li class="muted">暂无已开奖</li>'}</ul>`;
 
 // 微博羊毛：读 wb_deals.json（巡检落盘的抓取活动，含 deadline 开奖时间），过了开奖时间自动隐藏
 const WB_DEALS = path.join(ROOT, '..', 'wb_lottery', 'wb_deals.json');
@@ -760,7 +772,7 @@ page.push(`<h2>羊毛入口</h2><div class="entry">
 <div class="ecard">
 <span class="etag">微博抽奖</span>
 <h4>关注 + 转发抽实物礼品</h4>
-<p>自动参与微博品牌官号「关注+转发送实物」抽奖。已自动参与 <b>${wbCount}</b> 场，中奖后填收货信息即可。点击下方链接可直接打开对应抽奖；已开奖的会显示「🎉 已开奖 · 看中奖名单」。</p>
+<p>自动参与微博品牌官号「关注+转发送实物」抽奖。已自动参与 <b>${wbCount}</b> 场，中奖后填收货信息即可。分「进行中 / 已开奖」两个页签，已开奖的点「🎉 看中奖名单」。</p>
 ${wbList}
 <div class="acts">
 <a class="btn" href="https://weibo.com/" target="_blank" rel="noopener">进微博 →</a>
@@ -1005,6 +1017,19 @@ const SCRIPT = `<script>
       if(ev.target.closest('a,button')) return;
       const a=el.querySelector('.ktitle a[href]'); if(!a) return;
       window.open(a.href,'_blank','noopener');
+    });
+  });
+})();
+
+// ---- D) 微博抽奖：进行中 / 已开奖 两个页签 ----
+(function(){
+  document.querySelectorAll('.wbtab').forEach(function(b){
+    b.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var t=b.getAttribute('data-wbt');
+      var card=b.closest('.ecard')||document;
+      card.querySelectorAll('.wbtab').forEach(function(x){ x.classList.toggle('active', x===b); });
+      card.querySelectorAll('.wbpanel').forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-wbp')===t); });
     });
   });
 })();
