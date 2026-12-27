@@ -84,6 +84,35 @@ function parseRank(html) {
   return rows;
 }
 
+// 免费额度页签（jidan.si/c/credit）：今日 TOP 榜的数据源
+// 结构：<ol class="list"><li class="row ..." data-id="646"><article>…
+//   <a href="/free/…" class="stretch">标题</a> · <p class="row-sum">摘要</p>
+//   <a class="provider">厂商</a> · <span class="row-access">API/客户端</span> · <time datetime="截止日">
+function parseCredit(html) {
+  const out = [];
+  const blocks = html.match(/<li class="row[^"]*"[\s\S]*?<\/li>/g) || [];
+  for (const b of blocks) {
+    const href = (b.match(/<a href="([^"]+)" class="stretch">/) || [])[1];
+    if (!href) continue; // 广告位 / 非条目
+    const grab = (re) => {
+      const m = b.match(re);
+      return m ? text(m[1]).join(' ').trim() : '';
+    };
+    const title = grab(/class="stretch">([\s\S]*?)<\/a>/);
+    if (!title) continue;
+    out.push({
+      id: (b.match(/data-id="(\d+)"/) || [])[1] || '',
+      title,
+      sum: grab(/<p class="row-sum">([\s\S]*?)<\/p>/),
+      href: href.startsWith('http') ? href : 'https://jidan.si' + href,
+      provider: grab(/<a class="provider"[^>]*>([\s\S]*?)<\/a>/),
+      access: grab(/<span class="row-access">([\s\S]*?)<\/span>/),
+      deadline: (b.match(/<time class="offer-deadline[^"]*"[^>]*datetime="([^"]+)"/) || [])[1] || '',
+    });
+  }
+  return out;
+}
+
 // 期号页的 新增 / 调整 / 结束
 function parseChanges(lines) {
   const sec = { new: [], changed: [], ended: [] };
@@ -160,7 +189,26 @@ function attachLinks(items, index) {
   return items;
 }
 
+const CREDIT_URL = 'https://jidan.si/c/credit';
+
+async function fetchCredit() {
+  const html = await get(CREDIT_URL);
+  return parseCredit(html);
+}
+
 async function main() {
+  // --credit-only：只补「免费额度」页签到今天的 state（不重抓赛博鸡蛋，避免覆盖当天已算好的比对结果）
+  if (process.argv.includes('--credit-only')) {
+    const file = path.join(OUT_DIR, `${today}.json`);
+    const cur = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { date: today };
+    const credit = await fetchCredit();
+    cur.credit = credit;
+    cur.creditAt = new Date().toISOString();
+    fs.writeFileSync(file, JSON.stringify(cur, null, 2));
+    console.log(JSON.stringify({ date: today, credit: credit.length, file }, null, 2));
+    return;
+  }
+
   const home = await get('https://saibodan.com/');
   const rank = await get('https://saibodan.com/rank/');
   const epUrl = `https://saibodan.com/episodes/deals-${today}`;
@@ -187,6 +235,10 @@ async function main() {
   const iToday = homeLines.findIndex(l => /^今日更新$/.test(l));
   const quick = iToday >= 0 ? homeLines.slice(iToday, iToday + 10) : [];
 
+  // 免费额度页签 → 「今日 TOP 榜」（抓不到就给空数组，渲染端会落空态提示）
+  let credit = [];
+  try { credit = await fetchCredit(); } catch (e) { console.error('免费额度页签抓取失败（今日 TOP 榜会空）：', e.message); }
+
   // 链接索引落盘（与全站爬到的索引合并，字段同时给 deal / url，report.js 都能用）
   const idxPath = path.join(OUT_DIR, 'deals-index.json');
   let old = [];
@@ -204,7 +256,7 @@ async function main() {
   }
   fs.writeFileSync(idxPath, JSON.stringify([...merged.values()], null, 2));
 
-  const data = { date: today, episode: epUrl, counts: { freeApis: freeApis.length, rankRows: allRows.length }, changes, freeApis, homeQuick: quick };
+  const data = { date: today, episode: epUrl, counts: { freeApis: freeApis.length, rankRows: allRows.length, credit: credit.length }, changes, freeApis, credit, homeQuick: quick };
   fs.writeFileSync(path.join(OUT_DIR, `${today}.json`), JSON.stringify(data, null, 2));
   console.log(JSON.stringify({
     date: today,
@@ -223,6 +275,7 @@ main().catch(err => {
     counts: { freeApis: 0, rankRows: 0 },
     changes: { new: [], changed: [], ended: [] },
     freeApis: [],
+    credit: [],
     homeQuick: [],
   };
   fs.writeFileSync(path.join(OUT_DIR, `${today}.json`), JSON.stringify(data, null, 2));
