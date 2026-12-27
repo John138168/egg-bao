@@ -715,12 +715,24 @@ ${b.rows.join('\n')}
 // ===== 羊毛入口（薅羊毛导航：从哪进、干什么） =====
 // 读取微博参与记录（URL|博主|奖品），每条生成可点链接
 const WB_JOINED = path.join(ROOT, '..', 'wb_lottery', 'wb_joined.txt');
+// 开奖结果：wb_results.js 查的抽奖详情页（status=1 已开奖，result_url=看中奖名单）
+const WB_RESULTS = path.join(ROOT, '..', 'wb_lottery', 'wb_results.json');
+let wbRes = {};
+try {
+  const r = JSON.parse(fs.readFileSync(WB_RESULTS, 'utf8'));
+  for (const it of (r.items || [])) if (it.bid) wbRes[it.bid] = it;
+} catch (e) { /* 无结果文件则只显示参与链接 */ }
 let wbRows = [];
 try {
   const wbLines = fs.readFileSync(WB_JOINED, 'utf8').split('\n').filter(Boolean);
   wbRows = wbLines.map(line => {
     const [u, author, prize] = line.split('|');
-    return `<li><a href="${u}" target="_blank" rel="noopener">${author || '微博抽奖'} · ${prize || ''}</a></li>`;
+    const bid = (u || '').split('/').pop();
+    const r = wbRes[bid];
+    const res = (r && r.drawn && r.resultUrl)
+      ? ` <a href="${r.resultUrl}" target="_blank" rel="noopener">🎉 已开奖 · 看中奖名单</a>`
+      : '';
+    return `<li><a href="${u}" target="_blank" rel="noopener">${author || '微博抽奖'} · ${prize || ''}</a>${res}</li>`;
   });
 } catch (e) { /* 无记录文件则留空 */ }
 const wbCount = wbRows.length;
@@ -748,7 +760,7 @@ page.push(`<h2>羊毛入口</h2><div class="entry">
 <div class="ecard">
 <span class="etag">微博抽奖</span>
 <h4>关注 + 转发抽实物礼品</h4>
-<p>自动参与微博品牌官号「关注+转发送实物」抽奖。已自动参与 <b>${wbCount}</b> 场，中奖后填收货信息即可。点击下方链接可直接打开对应抽奖。</p>
+<p>自动参与微博品牌官号「关注+转发送实物」抽奖。已自动参与 <b>${wbCount}</b> 场，中奖后填收货信息即可。点击下方链接可直接打开对应抽奖；已开奖的会显示「🎉 已开奖 · 看中奖名单」。</p>
 ${wbList}
 <div class="acts">
 <a class="btn" href="https://weibo.com/" target="_blank" rel="noopener">进微博 →</a>
