@@ -127,8 +127,9 @@ const fs=require("fs");
 const d=process.argv[1];
 let html="";
 try{html=fs.readFileSync("docs/"+d+".html","utf8")}catch(e){}
-const pick=(label)=>{const m=new RegExp(label+"\\s*(\\d+)").exec(html||"");return m?+m[1]:0;};
-const r={date:d,finishedAt:new Date().toISOString(),top:pick("今日 TOP 榜"),dy:pick("抖音羊毛榜"),bigsmall:pick("大小厂福利榜"),pushed:process.argv[2]==="1"};
+const nums=[...((html||"").matchAll(/kbcnt">(\d+)\s*条</g))].map(m=>+m[1]);
+const pick=(label,i)=>{const m=new RegExp(label+"[^<]*</h2>\\s*<span class=\"kbcnt\">(\\d+)").exec(html||"");return m?+m[1]:(nums[i]||0);};
+const r={date:d,finishedAt:new Date().toISOString(),top:pick("今日 TOP 榜",0),dy:pick("抖音羊毛榜",1),bigsmall:pick("大小厂福利榜",2),pushed:process.argv[2]==="1"};
 fs.writeFileSync("saibodan/state/last_run.json",JSON.stringify(r,null,2));
 console.log("[receipt] "+JSON.stringify(r));
 ' "$D" "$RCPT" >> "$LOG" 2>&1
