@@ -85,20 +85,27 @@ git reset -q -- 'render_html.js.bak-*' 2>/dev/null
 if [ -n "$(git status --porcelain)" ]; then
   git -c user.name="John138168" -c user.email="49862001+John138168@users.noreply.github.com" commit -q -m "chore: egg•BAO $D"
   export GIT_TERMINAL_PROMPT=0
-  # schannel 经代理常握手失败 -> 固定 openssl 后端；代理 7897 时好时坏 -> 多轮重试；先 pull -X ours 兼容 09:00 Actions 远端提交
+  # 2026-12-28 加固：先探活本地代理端口，只走真通的；每次 git 操作套硬超时（今天曾一次跑 3.5 小时）；
+  # 3 轮 x (直连 + 各可用代理) 后立刻走 API 兜底，不再空转 10 轮。
+  PORTS=""
+  for cand in 7890 7897 10809 1080 20171; do
+    if (exec 3<>/dev/tcp/127.0.0.1/$cand) 2>/dev/null; then PORTS="$PORTS $cand"; fi
+  done
+  [ -z "$PORTS" ] && PORTS=" 7897"
+  echo "可用代理端口:${PORTS}（直连优先）" >> "$LOG"
+  BASE="-c http.sslBackend=openssl -c http.sslVerify=false -c http.version=HTTP/1.1 -c http.lowSpeedLimit=1 -c http.lowSpeedTime=8"
   pushed=""
-  # 通道：直连 -> 7897。加固：openssl 后端 + HTTP/1.1 + 低速容忍；10 轮 x 两通道，每轮隔 15s，最长约 5-6 分钟。
-  for attempt in 1 2 3 4 5 6 7 8 9 10; do
-    for P in DIRECT 7897; do
+  for attempt in 1 2 3; do
+    for P in DIRECT $PORTS; do
       if [ "$P" = "DIRECT" ]; then
-        GX="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy= -c http.version=HTTP/1.1 -c http.lowSpeedLimit=1 -c http.lowSpeedTime=60"
+        GX="$BASE -c http.proxy="
       else
-        GX="-c http.sslBackend=openssl -c http.sslVerify=false -c http.proxy=http://127.0.0.1:$P -c http.version=HTTP/1.1 -c http.lowSpeedLimit=1 -c http.lowSpeedTime=60"
+        GX="$BASE -c http.proxy=http://127.0.0.1:$P"
       fi
-      git $GX pull -q --no-rebase -X ours origin master >> "$LOG" 2>&1
-      if git $GX push -q origin master >> "$LOG" 2>&1; then echo "推送成功(${P},第${attempt}轮)" >> "$LOG"; pushed=1; break 2; fi
+      timeout 20 git $GX pull -q --no-rebase -X ours origin master >> "$LOG" 2>&1
+      if timeout 35 git $GX push -q origin master >> "$LOG" 2>&1; then echo "推送成功(${P},第${attempt}轮)" >> "$LOG"; pushed=1; break 2; fi
     done
-    sleep 15
+    sleep 5
   done
   if [ -z "$pushed" ]; then
     # git 协议走不通时，改走 GitHub REST API（api.github.com 常仍可达）
@@ -113,7 +120,18 @@ if [ -n "$(git status --porcelain)" ]; then
   else
     rm -f "saibodan/state/push_pending" 2>/dev/null
   fi
-  unset GIT_TERMINAL_PROMPT
+  # 运行回执：供会话/人一眼确认「今天跑没跑、各榜多少条、推没推上去」
+  RCPT=$([ -n "$pushed" ] && echo 1 || echo 0)
+  node -e '
+const fs=require("fs");
+const d=process.argv[1];
+let html="";
+try{html=fs.readFileSync("docs/"+d+".html","utf8")}catch(e){}
+const pick=(label)=>{const m=new RegExp(label+"\\s*(\\d+)").exec(html||"");return m?+m[1]:0;};
+const r={date:d,finishedAt:new Date().toISOString(),top:pick("今日 TOP 榜"),dy:pick("抖音羊毛榜"),bigsmall:pick("大小厂福利榜"),pushed:process.argv[2]==="1"};
+fs.writeFileSync("saibodan/state/last_run.json",JSON.stringify(r,null,2));
+console.log("[receipt] "+JSON.stringify(r));
+' "$D" "$RCPT" >> "$LOG" 2>&1  unset GIT_TERMINAL_PROMPT
 else
   echo "无变化，跳过提交" >> "$LOG"
 fi

@@ -1,0 +1,54 @@
+param([int]$TimeoutSec = 720)
+
+$ErrorActionPreference = 'Continue'
+$here = Split-Path -Parent $MyInvocation.MyCommand.Path
+$stateDir = Join-Path $here 'state'
+if (-not (Test-Path $stateDir)) { New-Item -ItemType Directory -Path $stateDir | Out-Null }
+$log = Join-Path $stateDir 'ego_sweep.log'
+$run = Join-Path $stateDir 'ego_sweep.run.log'
+$errf = Join-Path $stateDir 'ego_sweep.run.err'
+
+$ego = 'C:\Users\Q\.local\share\ego\active_version_dir\ego-browser.exe'
+if (-not (Test-Path $ego)) {
+    $c = Get-Command ego-browser -ErrorAction SilentlyContinue
+    if ($c) { $ego = $c.Source } else { Add-Content $log "===== dy-step ERROR: ego-browser.exe not found ====="; exit 2 }
+}
+
+$mjs = ((Join-Path $here 'saibodan\dy_sweep_ego.mjs') -replace '\\', '/')
+$js = "await import('file:///$mjs')"
+
+Add-Content $log "===== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') dy-step START (hard timeout ${TimeoutSec}s) ====="
+foreach ($f in @($run, $errf)) { if (Test-Path $f) { Remove-Item $f -Force -ErrorAction SilentlyContinue } }
+
+$p = Start-Process -FilePath $ego -ArgumentList @('nodejs', '-e', $js) -PassThru -WindowStyle Hidden `
+        -RedirectStandardOutput $run -RedirectStandardError $errf
+Add-Content $log "dy-step pid=$($p.Id)"
+
+$finished = $p.WaitForExit($TimeoutSec * 1000)
+$timedOut = $false
+if (-not $finished) {
+    $timedOut = $true
+    Add-Content $log "===== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') dy-step TIMEOUT after ${TimeoutSec}s -> taskkill /F /PID $($p.Id) ====="
+    & taskkill /F /PID $p.Id 2>&1 | ForEach-Object { Add-Content $log "taskkill: $_" }
+    Start-Sleep -Seconds 4
+}
+
+foreach ($f in @($run, $errf)) {
+    if (Test-Path $f) {
+        try { Get-Content -LiteralPath $f -Encoding UTF8 | Add-Content $log } catch { Add-Content $log "dy-step log flush failed: $($_.Exception.Message)" }
+        try { Remove-Item $f -Force -ErrorAction SilentlyContinue } catch { }
+    }
+}
+
+$D = Get-Date -Format 'yyyy-MM-dd'
+$dy = Join-Path $here "saibodan\state\dy-$D.json"
+if (Test-Path $dy) {
+    $n = 0
+    try { $n = (Get-Content $dy -Raw -Encoding UTF8 | ConvertFrom-Json).items.Count } catch { }
+    $mins = [math]::Round(((Get-Date) - $p.StartTime).TotalMinutes, 1)
+    Add-Content $log "===== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') dy-step DONE: dy-$D.json items=$n elapsed=${mins}min timedOut=$timedOut ====="
+    exit 0
+} else {
+    Add-Content $log "===== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') dy-step FAILED: dy-$D.json not generated timedOut=$timedOut ====="
+    exit 1
+}

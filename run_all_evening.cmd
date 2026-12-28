@@ -8,8 +8,8 @@ echo ===== %DATE% %TIME% start evening ===== >> "%LOG%"
 REM 1) douyin sweep via ego-browser (max 15 min; continue regardless of exit code)
 REM NOTE 2026-12-27: EGG_EGO_HOME env does NOT reach ego-browser's nodejs runtime (measured undefined);
 REM HOME is now derived from the script's own path in dy_sweep_ego.mjs, so no env prefix here.
-"C:\Program Files\Git\bin\bash.exe" -lc "cd '/c/Users/Q/AppData/Roaming/alma/workspaces/default/egg-daily' && /usr/bin/timeout -k 30 900 '/c/Users/Q/.local/share/ego/active_version_dir/ego-browser.exe' nodejs -e \"await import('file:///C:/Users/Q/AppData/Roaming/alma/workspaces/default/egg-daily/saibodan/dy_sweep_ego.mjs')\" >> state/ego_sweep.log 2>&1" >> "%LOG%" 2>&1
-echo [%DATE% %TIME%] douyin ego done >> "%LOG%"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0dy_sweep_step.ps1" -TimeoutSec 720 >> "%LOG%" 2>&1
+echo [%DATE% %TIME%] douyin step returned (see state\ego_sweep.log for START/TIMEOUT/DONE) >> "%LOG%"
 
 REM 2) danbao render + push (max 15 min)
 "C:\Program Files\Git\bin\bash.exe" -lc "cd '/c/Users/Q/AppData/Roaming/alma/workspaces/default/egg-daily' && /usr/bin/timeout -k 30 900 bash run_danbao.sh >> state_cron.log 2>&1" >> "%LOG%" 2>&1
