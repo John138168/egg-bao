@@ -131,7 +131,8 @@ const pick=(label)=>{const m=new RegExp(label+"\\s*(\\d+)").exec(html||"");retur
 const r={date:d,finishedAt:new Date().toISOString(),top:pick("今日 TOP 榜"),dy:pick("抖音羊毛榜"),bigsmall:pick("大小厂福利榜"),pushed:process.argv[2]==="1"};
 fs.writeFileSync("saibodan/state/last_run.json",JSON.stringify(r,null,2));
 console.log("[receipt] "+JSON.stringify(r));
-' "$D" "$RCPT" >> "$LOG" 2>&1  unset GIT_TERMINAL_PROMPT
+' "$D" "$RCPT" >> "$LOG" 2>&1
+unset GIT_TERMINAL_PROMPT
 else
   echo "无变化，跳过提交" >> "$LOG"
 fi

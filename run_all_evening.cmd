@@ -17,5 +17,7 @@ echo [%DATE% %TIME%] danbao done >> "%LOG%"
 
 REM 3) sleep if idle -- DISABLED 2026-12-27 (user: 停掉自动睡眠, the InteractiveToken switch made the idle check fire)
 REM powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0sleep_if_idle.ps1" -IdleMinutes 10
+REM 4) desktop toast: tell the user the run happened (reads saibodan\state\last_run.json)
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0notify.ps1" >> "%LOG%" 2>&1
 echo ===== %DATE% %TIME% end evening ===== >> "%LOG%"
 endlocal
