@@ -3202,5 +3202,53 @@
     "deal": "https://saibodan.com/deals/upstage-startups-1000-credits",
     "url": "https://saibodan.com/deals/upstage-startups-1000-credits",
     "official": "https://www.upstage.ai/startups"
+  },
+  {
+    "title": "ZCode 圣诞礼包：免费领 1 亿 GLM-5.4 Tokens（12-25 至 12-28）",
+    "deal": "https://saibodan.com/deals/zai-weekend-plan",
+    "url": "https://saibodan.com/deals/zai-weekend-plan",
+    "official": "https://x.com/zcode_ai"
+  },
+  {
+    "title": "Kilo Open Source Sponsorship：开源项目免费获 Kilo Enterprise 席位、Code Reviews 与每月 Credits",
+    "deal": "https://saibodan.com/deals/kilo-open-source-sponsorship",
+    "url": "https://saibodan.com/deals/kilo-open-source-sponsorship",
+    "official": "https://kilo.ai/oss"
+  },
+  {
+    "title": "Google Antigravity Apps：AI Pro / Ultra 个人账号最多 10 个免费在线应用托管（免绑卡）",
+    "deal": "https://saibodan.com/deals/antigravity-apps-10-free-hosting",
+    "url": "https://saibodan.com/deals/antigravity-apps-10-free-hosting",
+    "official": "https://antigravity.google/docs/apps/"
+  },
+  {
+    "title": "DeepSeek API 错峰半价：周末与工作日非高峰时段 优惠价",
+    "deal": "https://saibodan.com/deals/deepseek-api-offpeak-halfprice",
+    "url": "https://saibodan.com/deals/deepseek-api-offpeak-halfprice",
+    "official": "https://api-docs.deepseek.com/quick_start/pricing"
+  },
+  {
+    "title": "Asana for Education：教育机构客户 Premium / Business 计划 优惠价",
+    "deal": "https://saibodan.com/deals/asana-education-50off",
+    "url": "https://saibodan.com/deals/asana-education-50off",
+    "official": "https://asana.com/industry/education"
+  },
+  {
+    "title": "Perplexity 付费订阅用户免费使用 DeepSeek V4.1 Flash 与 Amazon Ergo 1.0 编码（至 1-31）",
+    "deal": "https://saibodan.com/deals/perplexity-free-deepseek-ergo-coding",
+    "url": "https://saibodan.com/deals/perplexity-free-deepseek-ergo-coding",
+    "official": "https://www.perplexity.ai/"
+  },
+  {
+    "title": "CircleCI for Startups：合资格初创最高 $20,000 免费计算额度，最长 24 个月免费",
+    "deal": "https://saibodan.com/deals/circleci-startups-20000-credits",
+    "url": "https://saibodan.com/deals/circleci-startups-20000-credits",
+    "official": "https://circleci.com/startup-program"
+  },
+  {
+    "title": "Typeform for Startups：合资格初创年度 Business 计划最高 75% off",
+    "deal": "https://saibodan.com/deals/typeform-startups-75off",
+    "url": "https://saibodan.com/deals/typeform-startups-75off",
+    "official": "https://www.typeform.com/typeform-startups"
   }
 ]

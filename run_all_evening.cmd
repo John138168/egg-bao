@@ -1,5 +1,5 @@
 @echo off
-REM EggBaoDaily 19:00 pipeline: douyin sweep (EGO LITE) -> danbao render+push (idle sleep removed 2026-12-27)
+REM EggBaoDaily 13:00 pipeline: douyin sweep (EGO LITE) -> danbao render+push (idle sleep removed 2026-12-27)
 REM 2026-12-24: switched douyin sweep from Alma/Chrome to ego-browser (user request).
 setlocal
 set LOG=%~dp0state\task_evening.log
@@ -18,4 +18,4 @@ echo [%DATE% %TIME%] danbao done >> "%LOG%"
 REM 3) sleep if idle -- DISABLED 2026-12-27 (user: 停掉自动睡眠, the InteractiveToken switch made the idle check fire)
 REM powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0sleep_if_idle.ps1" -IdleMinutes 10
 echo ===== %DATE% %TIME% end evening ===== >> "%LOG%"
-endlocal
+endlocal

@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T08:37:54.810Z",
+  "counts": {
+    "new": 1,
+    "changed": 1,
+    "ended": 0,
+    "net": 1
+  },
+  "top5": [
+    {
+      "title": "Epochal 开源维护者最高送 1000 美元 API 额度",
+      "detail": "Epochal 开源计划：公开 OSI 许可项目的维护者申请最高 1000 美元 API 额度，可用于搜索、抓取和沙箱，12 个月有效。",
+      "deal": "https://jidan.si/free/652-epochal-open-source-maintainer-1000-usd-api-credits",
+      "official": "",
+      "kindName": "Epochal · API",
+      "access": "API",
+      "deadline": ""
+    },
+    {
+      "title": "Epochal 学生送 100 美元 API 额度，研究人员最高 1000 美元",
+      "detail": "Epochal 教育计划：学生用学校邮箱申请得 100 美元 API 额度，研究人员最高 1000 美元，可用于搜索、抓取和沙箱 API，12 个月有效。",
+      "deal": "https://jidan.si/free/651-epochal-student-100-usd-api-credits-researcher-1000",
+      "official": "",
+      "kindName": "Epochal · API",
+      "access": "API",
+      "deadline": ""
+    },
+    {
+      "title": "Antigravity 免费托管 10 个应用：AI Pro/Ultra 一句话部署到 Cloud Run，免绑卡",
+      "detail": "Antigravity Apps 上线：Google AI Pro/Ultra 个人账号在 Remote Agents 里一句话部署应用到 Cloud Run，最多 10 个免费在线应用，免绑卡，带 .cloud.run 域名、数据库与 Google 登录。",
+      "deal": "https://jidan.si/free/649-google-antigravity-apps-10-free-hosted-apps-cloud-run",
+      "official": "",
+      "kindName": "Google Antigravity · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    },
+    {
+      "title": "Devsky 免费 VPS 4 核 8 GB：每账号一台巴黎机免绑卡空闲 30 分钟回收",
+      "detail": "Devsky 每账号免费一台巴黎 small 虚拟机：4 vCPU、8 GB 内存、30 GB SSD，Debian 13 带 root 和 SSH，免绑卡常开，适合跑 AI Agent 与定时任务。 空闲 30 分钟自动删除，有月订阅免回收。",
+      "deal": "https://jidan.si/free/648-devsky-free-vps-4vcpu-8gb-paris-no-card",
+      "official": "",
+      "kindName": "Devsky · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    },
+    {
+      "title": "Northflank 免费版每月 20 美元资源，可部署自己的 Harnesses 须绑卡",
+      "detail": "Northflank 免费版每月 20 美元资源，2 服务 2 任务 1 数据库常驻不休眠，可部署自己的 Harnesses，须绑卡。",
+      "deal": "https://jidan.si/free/646-northflank-sandbox-free-20-usd-monthly-deploy-harness",
+      "official": "",
+      "kindName": "Northflank · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    }
+  ],
+  "all": [
+    {
+      "title": "DeepSeek API 错峰半价：周末与工作日非高峰时段 5 折",
+      "detail": "错峰/周末 5 折",
+      "deal": "https://saibodan.com/deals/deepseek-api-offpeak-halfprice",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 3
+    },
+    {
+      "title": "ZCode 圣诞礼包：免费领 1 亿 GLM-5.4 Tokens（12-25 至 12-28）",
+      "detail": "官方 12-25 圣诞礼包重新开放：100M GLM-5.4 tokens/账号设备…",
+      "deal": "https://saibodan.com/deals/zai-weekend-plan",
+      "official": "https://x.com/zcode_ai",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 81
+    }
+  ]
+}

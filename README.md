@@ -8,27 +8,28 @@
 
 一个模型一条、每一条都带官方链接，不给「听说」这种货。
 
-## 最新一期 · [2026-12-27](daily/2026-12-27.md)
+## 最新一期 · [2026-12-28](daily/2026-12-28.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-27 20:54 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-28 16:37 (UTC+8)
 
-**一句话**：免费额度**进出持平**：0 条新增，0 条结束。
+**一句话**：免费额度**净流入 +1**：1 条新增，0 条结束。
 
 ## 🥚 今日 TOP5
 
 | # | 项目 | 一句话 | 状态 | 链接 |
 |---|---|---|---|---|
+| 01 | Epochal 开源维护者最高送 1000 美元 API 额度 | Epochal 开源计划：公开 OSI 许可项目的维护者申请最高 1000… | Epochal · API | [站内](https://jidan.si/free/652-epochal-open-source-maintainer-1000-usd-api-credits) |
+| 02 | Epochal 学生送 100 美元 API 额度，研究人员最高 1000 美元 | Epochal 教育计划：学生用学校邮箱申请得 100 美元 API 额度… | Epochal · API | [站内](https://jidan.si/free/651-epochal-student-100-usd-api-credits-researcher-1000) |
+| 03 | Antigravity 免费托管 10 个应用：AI Pro/Ultra 一句话部署到 Cloud Run，免绑卡 | Antigravity Apps 上线：Google AI Pro/Ultra… | Google Antigravity · 客户端 | [站内](https://jidan.si/free/649-google-antigravity-apps-10-free-hosted-apps-cloud-run) |
+| 04 | Devsky 免费 VPS 4 核 8 GB：每账号一台巴黎机免绑卡空闲 30 分钟回收 | Devsky 每账号免费一台巴黎 small 虚拟机：4 vCPU、8 GB… | Devsky · 客户端 | [站内](https://jidan.si/free/648-devsky-free-vps-4vcpu-8gb-paris-no-card) |
+| 05 | Northflank 免费版每月 20 美元资源，可部署自己的 Harnesses 须绑卡 | Northflank 免费版每月 20 美元资源，2 服务 2 任务 1… | Northflank · 客户端 | [站内](https://jidan.si/free/646-northflank-sandbox-free-20-usd-monthly-deploy-harness) |
 
 > 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，大厂 / 中小厂合并一榜，今天有额度变动的排最前：
 
-## 🏢 大小厂福利 · 主流模型免费额度（28）
-
-- 【大厂】[商汤日日新 Token Plan 公测期免费（最多 20 个 API Key）](https://saibodan.com/deals/sensetime-sensenova-token-plan-free-beta) — 12万积分/5h·120万/周　可跑：DeepSeek V4.1、GLM-5.3
-- 【大厂】[微信小程序成长计划 AI 资源包](https://saibodan.com/deals/cloudbase-miniapp-ai-plan) — 微信小程序成长计划：报名得混元 Token + 生图 AI 资源包（6 个月有效），仅限小程序与云开发服务端使用　可跑：Hy4、DeepSeek V4.1
-- 【大厂】[超算互联网 SCNet：新用户免费 1000 万 Tokens 及首单模型包](https://saibodan.com/deals/scnet-maas-new-user-token-offer) — 新客免费1000万Token；部分指定模型包　可跑：DeepSeek V4.1
 
 ## 往期
 
+- [2026-12-28](daily/2026-12-28.md)
 - [2026-12-27](daily/2026-12-27.md)
 - [2026-12-26](daily/2026-12-26.md)
 - [2026-12-25](daily/2026-12-25.md)

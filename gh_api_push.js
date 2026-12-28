@@ -20,6 +20,7 @@ const REPO = 'egg-bao';
 const BRANCH = process.env.GH_BRANCH || 'master';
 const BASE = 'https://api.github.com/repos/' + OWNER + '/' + REPO;
 const CHECK = process.argv.includes('--check');
+const FORCE = process.env.GH_FORCE === '1'; // 上次 API 推送产生的远端提交不在本地历史时，显式放行（base_tree=远端树，只覆盖本地改过的文件）
 
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim();
 
@@ -63,10 +64,11 @@ function getRef() {
       fastForward = true;
     } catch { fastForward = false; }
   }
-  if (!fastForward) {
+  if (!fastForward && !FORCE) {
     console.error('远端 ' + remote.slice(0, 7) + ' 不在本地历史里，无法快进；跳过 API 推送以免覆盖');
     process.exit(2);
   }
+  if (!fastForward && FORCE) console.error('GH_FORCE=1：远端不在本地历史，按远端树为底覆盖本地改动文件');
 
   let remoteTreeSha = null;
   let remoteTree = { tree: [] };
