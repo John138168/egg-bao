@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "generatedAt": "2026-12-29T05:00:48.839Z",
+  "generatedAt": "2026-12-29T08:32:20.009Z",
   "counts": {
     "new": 0,
     "changed": 0,
@@ -8,6 +8,15 @@
     "net": -2
   },
   "top5": [
+    {
+      "title": "Chroma Awards 参赛伙伴包：Reactor 150 美元、VEED API 50 美元等工具额度",
+      "detail": "Chroma Awards 参赛伙伴包：Floyo 五折、Reactor 150 美元、VEED API 50 美元等，多项已兑完。",
+      "deal": "https://jidan.si/free/661-chroma-awards-partner-pack-free-trials-promotions",
+      "official": "",
+      "kindName": "Chroma Awards · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    },
     {
       "title": "Codex 假期第四次重置用量，北京时间 12 月 29 日 8 点前到账，明天还有一次",
       "detail": "Codex 假期第四次用量重置，北京时间 12 月 29 日上午 8 点前自动到账，Tibo 已确认明天还会再重置一次。",
@@ -42,15 +51,6 @@
       "official": "",
       "kindName": "Epochal · API",
       "access": "API",
-      "deadline": ""
-    },
-    {
-      "title": "Antigravity 免费托管 10 个应用：AI Pro/Ultra 一句话部署到 Cloud Run，免绑卡",
-      "detail": "Antigravity Apps 上线：Google AI Pro/Ultra 个人账号在 Remote Agents 里一句话部署应用到 Cloud Run，最多 10 个免费在线应用，免绑卡，带 .cloud.run 域名、数据库与 Google 登录。",
-      "deal": "https://jidan.si/free/649-google-antigravity-apps-10-free-hosted-apps-cloud-run",
-      "official": "",
-      "kindName": "Google Antigravity · 客户端",
-      "access": "客户端",
       "deadline": ""
     }
   ],

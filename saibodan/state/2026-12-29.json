@@ -927,6 +927,15 @@
   ],
   "credit": [
     {
+      "id": "661",
+      "title": "Chroma Awards 参赛伙伴包：Reactor 150 美元、VEED API 50 美元等工具额度",
+      "sum": "Chroma Awards 参赛伙伴包：Floyo 五折、Reactor 150 美元、VEED API 50 美元等，多项已兑完。",
+      "href": "https://jidan.si/free/661-chroma-awards-partner-pack-free-trials-promotions",
+      "provider": "Chroma Awards",
+      "access": "客户端",
+      "deadline": ""
+    },
+    {
       "id": "656",
       "title": "Codex 假期第四次重置用量，北京时间 12 月 29 日 8 点前到账，明天还有一次",
       "sum": "Codex 假期第四次用量重置，北京时间 12 月 29 日上午 8 点前自动到账，Tibo 已确认明天还会再重置一次。",
@@ -1130,15 +1139,6 @@
       "sum": "OpenHands 与 micro1 联合送额度：提交申请通过审核得 100 美元 OpenHands Cloud 额度，AI 编码 Agent 免费跑开发任务，条件是交互数据分享给 micro1 用于训练。",
       "href": "https://jidan.si/free/611-openhands-cloud-100-usd-credits-apply",
       "provider": "openhands",
-      "access": "客户端",
-      "deadline": ""
-    },
-    {
-      "id": "610",
-      "title": "sim.ai Pro 免费试用 14 天：绑卡开通，实测指纹匹配 Claude Opus 5.5",
-      "sum": "sim.ai 是开源 AI Agent 工作流平台，个人版 Pro 新用户绑卡免费试用 14 天，含 Sim 托管模型；实测模型指纹与 claude-opus-5.5 匹配 99.6%。",
-      "href": "https://jidan.si/free/610-sim-ai-pro-14-day-free-trial",
-      "provider": "sim",
       "access": "客户端",
       "deadline": ""
     }

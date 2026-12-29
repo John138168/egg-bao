@@ -20,7 +20,10 @@ $js = "await import('file:///$mjs')"
 Add-Content $log "===== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') dy-step START (hard timeout ${TimeoutSec}s) ====="
 foreach ($f in @($run, $errf)) { if (Test-Path $f) { Remove-Item $f -Force -ErrorAction SilentlyContinue } }
 
-$p = Start-Process -FilePath $ego -ArgumentList @('nodejs', '-e', $js) -PassThru -WindowStyle Hidden `
+# 2026-12-29 fix: Start-Process 不自动给参数加引号，'-e' 的脚本必须自己包一层双引号，
+# 否则命令行变成 `nodejs -e await import(...)`，eval 到的只有裸 `await` →
+# ReferenceError: await is not defined at [eval]:1（12-29 13:00 抖音步秒失败的原因）
+$p = Start-Process -FilePath $ego -ArgumentList @('nodejs', '-e', "`"$js`"") -PassThru -WindowStyle Hidden `
         -RedirectStandardOutput $run -RedirectStandardError $errf
 Add-Content $log "dy-step pid=$($p.Id)"
 
