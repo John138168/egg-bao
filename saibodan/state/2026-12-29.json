@@ -7,9 +7,48 @@
     "credit": 24
   },
   "changes": {
-    "new": [],
-    "changed": [],
-    "ended": []
+    "new": [
+      {
+        "title": "阶跃星辰 Step Code Desktop 上线：桌面端免费领 Credits（无需订阅，数量有限）",
+        "detail": "桌面端免费 Credits，数量有限",
+        "deal": "https://saibodan.com/deals/stepfun-step-code-desktop-free-credits",
+        "official": ""
+      }
+    ],
+    "changed": [
+      {
+        "title": "OpenCode Go 低价订阅",
+        "detail": "Go 14,000 / Go Plus 56,100 次/5 小时、$60/$240（官方 Go 页今日原文）",
+        "deal": "https://saibodan.com/deals/opencode-go",
+        "official": ""
+      },
+      {
+        "title": "Command Code GOAT 套餐（$10/月含 $100 额度）",
+        "detail": "同步更新 value 与 summary 的模型数",
+        "deal": "https://saibodan.com/deals/commandcode-goat-plan",
+        "official": ""
+      },
+      {
+        "title": "DeepAI Code：免费桌面端 AI 编程助手（13 款模型不限量 + 每日 250 Theos）",
+        "detail": "模型总数 39 款、走 Theos 的前沿模型 26 款",
+        "deal": "https://saibodan.com/deals/deepai-code-free-agent",
+        "official": ""
+      }
+    ],
+    "ended": [
+      {
+        "title": "ZCode 圣诞礼包：免费领 1 亿 GLM-5.4 Tokens（12-25 至 12-28）",
+        "detail": "这条已经结束",
+        "deal": "https://saibodan.com/deals/zai-weekend-plan",
+        "official": "https://x.com/zcode_ai"
+      },
+      {
+        "title": "OpenRouter 免费开放 Muse Ember 1.1（原 Tinsel Alpha 隐身模型，1M 上下文，:free 端点）",
+        "detail": "这条已经结束",
+        "deal": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
+        "official": ""
+      }
+    ]
   },
   "freeApis": [
     {
@@ -1106,14 +1145,14 @@
   ],
   "homeQuick": [
     "今日更新",
-    "12月28日",
+    "12月29日",
     "状态变动：新增",
-    "7",
+    "2",
     "· 更新",
-    "1",
+    "4",
     "· 结束",
-    "0",
+    "2",
     "往期归档 →",
-    "最多 10 个免费在线应… · 需绑卡"
+    "2.6 Flash 0.05 元…"
   ]
 }

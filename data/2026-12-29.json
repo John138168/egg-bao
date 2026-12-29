@@ -1,11 +1,11 @@
 {
   "date": "2026-12-29",
-  "generatedAt": "2026-12-29T04:16:42.445Z",
+  "generatedAt": "2026-12-29T05:00:48.839Z",
   "counts": {
     "new": 0,
     "changed": 0,
-    "ended": 0,
-    "net": 0
+    "ended": 2,
+    "net": -2
   },
   "top5": [
     {
@@ -54,5 +54,24 @@
       "deadline": ""
     }
   ],
-  "all": []
+  "all": [
+    {
+      "title": "ZCode 圣诞礼包：免费领 1 亿 GLM-5.4 Tokens（12-25 至 12-28）",
+      "detail": "这条已经结束",
+      "deal": "https://saibodan.com/deals/zai-weekend-plan",
+      "official": "https://x.com/zcode_ai",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -920
+    },
+    {
+      "title": "OpenRouter 免费开放 Muse Ember 1.1（原 Tinsel Alpha 隐身模型，1M 上下文，:free 端点）",
+      "detail": "这条已经结束",
+      "deal": "https://saibodan.com/deals/openrouter-heygen-voice-turbo-free",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -956
+    }
+  ]
 }
