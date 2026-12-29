@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T04:00:41.655Z",
+  "counts": {
+    "new": 0,
+    "changed": 0,
+    "ended": 0,
+    "net": 0
+  },
+  "top5": [
+    {
+      "title": "Codex 假期第四次重置用量，北京时间 12 月 29 日 8 点前到账，明天还有一次",
+      "detail": "Codex 假期第四次用量重置，北京时间 12 月 29 日上午 8 点前自动到账，Tibo 已确认明天还会再重置一次。",
+      "deal": "https://jidan.si/free/656-openai-codex-fourth-holiday-quota-reset-dec2026",
+      "official": "",
+      "kindName": "OpenAI · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    },
+    {
+      "title": "Antigravity 年底再重置 Gemini 用量限额，全员恢复、周刷新不变",
+      "detail": "Antigravity 年底再重置 Gemini 用量限额，全员适用、周刷新不变，打开应用即恢复，Neon 和 Helium 都能继续用。",
+      "deal": "https://jidan.si/free/655-antigravity-year-end-gemini-quota-reset-dec2026",
+      "official": "",
+      "kindName": "Google Antigravity · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    },
+    {
+      "title": "Epochal 开源维护者最高送 1000 美元 API 额度",
+      "detail": "Epochal 开源计划：公开 OSI 许可项目的维护者申请最高 1000 美元 API 额度，可用于搜索、抓取和沙箱，12 个月有效。",
+      "deal": "https://jidan.si/free/652-epochal-open-source-maintainer-1000-usd-api-credits",
+      "official": "",
+      "kindName": "Epochal · API",
+      "access": "API",
+      "deadline": ""
+    },
+    {
+      "title": "Epochal 学生送 100 美元 API 额度，研究人员最高 1000 美元",
+      "detail": "Epochal 教育计划：学生用学校邮箱申请得 100 美元 API 额度，研究人员最高 1000 美元，可用于搜索、抓取和沙箱 API，12 个月有效。",
+      "deal": "https://jidan.si/free/651-epochal-student-100-usd-api-credits-researcher-1000",
+      "official": "",
+      "kindName": "Epochal · API",
+      "access": "API",
+      "deadline": ""
+    },
+    {
+      "title": "Antigravity 免费托管 10 个应用：AI Pro/Ultra 一句话部署到 Cloud Run，免绑卡",
+      "detail": "Antigravity Apps 上线：Google AI Pro/Ultra 个人账号在 Remote Agents 里一句话部署应用到 Cloud Run，最多 10 个免费在线应用，免绑卡，带 .cloud.run 域名、数据库与 Google 登录。",
+      "deal": "https://jidan.si/free/649-google-antigravity-apps-10-free-hosted-apps-cloud-run",
+      "official": "",
+      "kindName": "Google Antigravity · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    }
+  ],
+  "all": []
+}
