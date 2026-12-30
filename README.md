@@ -10,7 +10,7 @@
 
 ## 最新一期 · [2026-12-30](daily/2026-12-30.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-30 13:06 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-30 20:16 (UTC+8)
 
 **一句话**：免费额度**净流入 +2**：2 条新增，0 条结束。
 
@@ -18,11 +18,11 @@
 
 | # | 项目 | 一句话 | 状态 | 链接 |
 |---|---|---|---|---|
-| 01 | Hive 云端编程 Agent 送 20 美元额度：Gemini 3.8 Flash 与 Claude 模型免费跑 | Hive 早期预览期免费，Google 或 GitHub 登录免绑卡先领 5… | Hive · 客户端 | [站内](https://jidan.si/free/674-hive-starter-credits-20-usd-gemini-claude) |
-| 02 | Codex 假期第五次重置用量，北京时间 12 月 30 日 10 点前到账，近期最后一次 | Codex 假期第五次用量重置，北京时间 12 月 30 日上午 10… | OpenAI · 客户端 | [站内](https://jidan.si/free/670-openai-codex-fifth-holiday-quota-reset-dec2026) |
-| 03 | Plivo 注册送 10 美元额度免绑卡：可调 Koyal TTS、Mayna STT 与语音 Agent | Plivo 按量付费注册送 10 美元额度、免绑卡，可用于 Koyal… | Plivo · API | [站内](https://jidan.si/free/667-plivo-free-10-usd-credits-tts-stt-voice-agent) |
-| 04 | ChatGLM 年终抽奖最高 25000 积分约 2 亿 Token，GLM-5.4 可用 | ChatGLM 年终抽奖最高 25000 积分约 2 亿 Token… | ChatGLM · API/客户端 | [站内](https://jidan.si/free/663-chatglm-year-end-lottery-25000-points-glm-5-4) |
-| 05 | Databricks 试用最高送 400 美元额度免绑卡，个人免费版永久免费 | Databricks 企业试用 4 周最高 400 美元额度免绑卡… | Databricks · 客户端 | [站内](https://jidan.si/free/662-databricks-trial-400-usd-credits-free-edition) |
+| 01 | CodeRabbit 个人开发者每月免费 50 美元评审额度，免绑卡 | CodeRabbit 个人开发者每月免费 50 美元额度，免绑卡，PR… | CodeRabbit · 客户端 | [站内](https://jidan.si/free/676-coderabbit-individual-developer-50-usd-monthly) |
+| 02 | Hive 云端编程 Agent 送 20 美元额度：Gemini 3.8 Flash 与 Claude 模型免费跑 | Hive 早期预览期免费，Google 或 GitHub 登录免绑卡先领 5… | Hive · 客户端 | [站内](https://jidan.si/free/674-hive-starter-credits-20-usd-gemini-claude) |
+| 03 | Codex 假期第五次重置用量，北京时间 12 月 30 日 10 点前到账，近期最后一次 | Codex 假期第五次用量重置，北京时间 12 月 30 日上午 10… | OpenAI · 客户端 | [站内](https://jidan.si/free/670-openai-codex-fifth-holiday-quota-reset-dec2026) |
+| 04 | Plivo 注册送 10 美元额度免绑卡：可调 Koyal TTS、Mayna STT 与语音 Agent | Plivo 按量付费注册送 10 美元额度、免绑卡，可用于 Koyal… | Plivo · API | [站内](https://jidan.si/free/667-plivo-free-10-usd-credits-tts-stt-voice-agent) |
+| 05 | ChatGLM 年终抽奖最高 25000 积分约 2 亿 Token，GLM-5.4 可用 | ChatGLM 年终抽奖最高 25000 积分约 2 亿 Token… | ChatGLM · API/客户端 | [站内](https://jidan.si/free/663-chatglm-year-end-lottery-25000-points-glm-5-4) |
 
 > 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，大厂 / 中小厂合并一榜，今天有额度变动的排最前：
 

@@ -25,6 +25,7 @@ foreach ($f in @($run, $errf)) { if (Test-Path $f) { Remove-Item $f -Force -Erro
 # ReferenceError: await is not defined at [eval]:1（12-29 13:00 抖音步秒失败的原因）
 $p = Start-Process -FilePath $ego -ArgumentList @('nodejs', '-e', "`"$js`"") -PassThru -WindowStyle Hidden `
         -RedirectStandardOutput $run -RedirectStandardError $errf
+$t0 = Get-Date   # 2026-12-30 fix: $p.StartTime 取不到时 op_Subtraction 报 MethodException，自己记开始时间
 Add-Content $log "dy-step pid=$($p.Id)"
 
 $finished = $p.WaitForExit($TimeoutSec * 1000)
@@ -51,7 +52,7 @@ $dy = Join-Path $here "saibodan\state\dy-$D.json"
 if (Test-Path $dy) {
     $n = 0
     try { $n = (Get-Content $dy -Raw -Encoding UTF8 | ConvertFrom-Json).items.Count } catch { }
-    $mins = [math]::Round(((Get-Date) - $p.StartTime).TotalMinutes, 1)
+    $mins = [math]::Round(((Get-Date) - $t0).TotalMinutes, 1)
     Add-Content $log "===== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') dy-step DONE: dy-$D.json items=$n elapsed=${mins}min timedOut=$timedOut ====="
     exit 0
 } else {

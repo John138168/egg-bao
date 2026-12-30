@@ -962,6 +962,15 @@
   ],
   "credit": [
     {
+      "id": "676",
+      "title": "CodeRabbit 个人开发者每月免费 50 美元评审额度，免绑卡",
+      "sum": "CodeRabbit 个人开发者每月免费 50 美元额度，免绑卡，PR 评审、Deep Scan 与 Coding Agent 共用，约够审 10 到 50 个 PR。",
+      "href": "https://jidan.si/free/676-coderabbit-individual-developer-50-usd-monthly",
+      "provider": "CodeRabbit",
+      "access": "客户端",
+      "deadline": ""
+    },
+    {
       "id": "674",
       "title": "Hive 云端编程 Agent 送 20 美元额度：Gemini 3.8 Flash 与 Claude 模型免费跑",
       "sum": "Hive 早期预览期免费，Google 或 GitHub 登录免绑卡先领 5 美元额度，做完 15 个引导任务再得 15 美元，可跑 Gemini 3.8 Flash 与 Claude Haiku、Sonnet。",
@@ -1167,15 +1176,6 @@
       "provider": "CapCut",
       "access": "客户端",
       "deadline": "2027-03-05"
-    },
-    {
-      "id": "622",
-      "title": "Devin 编程 Agent 连接 ChatGPT 免费领 200 美元 Cloud 额度 30 天，免绑卡至 1 月 3 日",
-      "sum": "Devin 节日活动：连接 ChatGPT 账号，免费领 200 美元 Devin Cloud 额度用 30 天，免绑卡、不用订 Devin，相当于 Max 套餐一个月用量，1 月 3 日前兑换。",
-      "href": "https://jidan.si/free/622-devin-chatgpt-free-200-usd-cloud-credit-30-days-jan3",
-      "provider": "Cognition",
-      "access": "客户端",
-      "deadline": "2027-01-03"
     }
   ],
   "homeQuick": [

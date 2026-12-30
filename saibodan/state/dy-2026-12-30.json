@@ -1,11 +1,20 @@
 {
   "date": "2026-12-30",
-  "fetchedAt": "2026-12-30T05:06:18.666Z",
+  "fetchedAt": "2026-12-30T12:15:34.719Z",
   "source": "ego lite 关键词搜索 + 博主主页 + 真视频页发布时间核验（24h 硬过滤）",
-  "count": 16,
+  "count": 27,
   "droppedVsYesterday": 0,
   "prevDate": null,
   "items": [
+    {
+      "author": "程序员三千",
+      "duration": "00:44",
+      "likes": 914,
+      "postedAgo": "20小时前",
+      "title": "github开源免费、AI自动剪辑agent #ai#github#程序员#剪辑#干货分享",
+      "awemeId": "7724746589995601187",
+      "searchUrl": "https://www.douyin.com/video/7724746589995601187"
+    },
     {
       "author": "高老师的分享局",
       "duration": "00:13",
@@ -14,6 +23,26 @@
       "title": "🔥免绑卡白嫖！十多款大模型API免费 #开源大模型 #免费API #AI编程 #人工智能 #AI",
       "awemeId": "7724602469455613227",
       "searchUrl": "https://www.douyin.com/video/7724602469455613227"
+    },
+    {
+      "author": "Soaring",
+      "id": "7724700696268254690",
+      "awemeId": "7724700696268254690",
+      "title": "01 Freecode：免费开跑，24h 滚动刷新，最高 456 tok/s 02 FreePi：每天 4000 分，叠满一天多 5 万 03 WPS Comate：高校领 2000 智点，一年有效，峰值 492 最快 先收",
+      "likes": 306,
+      "publishedAt": "2026-12-29 20:23",
+      "ageHours": 23.7,
+      "postedAgo": "23小时前",
+      "searchUrl": "https://www.douyin.com/video/7724700696268254690"
+    },
+    {
+      "author": "请叫我刘小猫",
+      "duration": "02:03",
+      "likes": 301,
+      "postedAgo": "4小时前",
+      "title": "FreeBuff 每天免费使用5个小时，支持DeepSeek v4.1 Flash 1214最新国产模型。实测模型真实，思考等级拉到最高可跑两个多小时，仅支持一个项目同步执行。项目开始对话后，中途无法暂停，开启至少会消耗一个小时。#AI编程 #大模型 #deepseek #AI工具 #软件评测",
+      "awemeId": "7724991535472856329",
+      "searchUrl": "https://www.douyin.com/video/7724991535472856329"
     },
     {
       "author": "戚向北",
@@ -25,6 +54,15 @@
       "searchUrl": "https://www.douyin.com/video/7724663145566728561"
     },
     {
+      "author": "李茂修",
+      "duration": "04:03",
+      "likes": 180,
+      "postedAgo": "22小时前",
+      "title": "一个直接由AI模型驱动的skill 免费的AI聊天模型可以直接驱动，而不是agent驱动#skill #豆包 #deepseek",
+      "awemeId": "7724715979646225472",
+      "searchUrl": "https://www.douyin.com/video/7724715979646225472"
+    },
+    {
       "author": "Lz.lawliet",
       "duration": "03:40",
       "likes": 156,
@@ -32,6 +70,33 @@
       "title": "《当GPT震撼发布GPT 0.2》 上次花了20块找AI做题，最后自己挣了1块。 这次GPT 0.2宣布永久免费，我寻思总不能再亏了吧。#chatgpt #ai大模型 #期末周的大学生 #当代大学生编程现状",
       "awemeId": "7724896532924163059",
       "searchUrl": "https://www.douyin.com/video/7724896532924163059"
+    },
+    {
+      "author": "echooo",
+      "duration": "00:18",
+      "likes": 77,
+      "postedAgo": "20小时前",
+      "title": "Muse 额度怎么拿满？别再傻等 310 亿了，规则变了！ 新注册账号目前只能拉 3 人（上限 40 亿），老账号才是 30 人（310 亿） ① 48 小时内填邀请码，双方各得 10 亿 ② 手机 App：设置 → 兑现推荐码（打开链接不算，必须手动填码确认） ③ 我的新鲜邀请码：FAA3F9（还剩 3 次） 评论区甩出你的 6 位码，一起互填拿满！ #MetaMuse #Muse #AI工具 #免费AI #效率神器",
+      "awemeId": "7724749274936912242",
+      "searchUrl": "https://www.douyin.com/video/7724749274936912242"
+    },
+    {
+      "author": "AI白嫖社",
+      "duration": "01:28",
+      "likes": 71,
+      "postedAgo": "3小时前",
+      "title": "苏妈发福利！免费领AMD 192G显存+每日Token 苏妈年底真的放大招了！0 门槛直接白嫖 AMD 23核 200GB 内存 192G 大显存云端开发实例，外加每日免费大模型 Token，轻松实现 DeepSeek 自由！活动 1 月 2 号就要到期了，最后几天窗口期赶紧冲！ ▪️ 实测领到什么： 1. 魔搭社区（ModelScope）自动发放 AMD GPU 免费开发实例：23核 CPU + 200GB 内存 + 192G 超大显存（新用户直接送 100 小时）； 2. AMD Radeon Cloud Token 工场每日免费 Token：18 款主流开源大模型全标绿 FREE（DeepSeek-V4.1-Flash、DeepSeek-V4-Flash、Qwen4-35B、GLM-5.3-Flash、Gemma-4-31B、MiMo-V2.6 等全涵盖），提供 OpenAI 兼容接口地址和专属 API Key！ ▪️ 三步极速领取： 1. 先注册并登录魔搭社区账号（搜「AMD GPU × 魔搭联合激励计划 2.0」活动页）； 2. 打开 AMD 开发者登录页，别填手机号，直接点最底部的「ModelScope 魔搭社区」图标一键授权注册； 3. 完善个人开发者信息 → 点顶部「开发空间」→「Radeon 开发者云」→ 进入「Token 工场」即可领取！ 💡 避坑小贴士：刚进 Token 工场可能会提示先兑换积分再创建密钥，别被吓退！耐心稍等一会儿刷新页面，新用户额度自动生效，下方就会直接出现接口地址和 API Key！每分钟限调 5 次，每天 0 点刷新限额，日常使用爽飞！ 建议点赞收藏立刻去冲，点个关注带你持续解锁顶级免费算力！#AMD #DeepSeek #薅羊毛 #免费服务器 #大模型",
+      "awemeId": "7725016718573145385",
+      "searchUrl": "https://www.douyin.com/video/7725016718573145385"
+    },
+    {
+      "author": "请叫我刘小猫",
+      "duration": "02:10",
+      "likes": 69,
+      "postedAgo": "59分钟前",
+      "title": "Adaption 登录就送你 60亿Tokens 支持DeepSeek v4.1 flash 1017、GLM 5.3 flash，总 1250 刀！额度超大，永久有效。速度冲！#AI编程 #DeepSeek #大模型 #AI工具 #人工智能",
+      "awemeId": "7725052408388259082",
+      "searchUrl": "https://www.douyin.com/video/7725052408388259082"
     },
     {
       "author": "年糕侠聊未来教育",
@@ -45,8 +110,8 @@
     {
       "author": "大肥鱼",
       "duration": "01:14",
-      "likes": 38,
-      "postedAgo": "11小时前",
+      "likes": 42,
+      "postedAgo": "18小时前",
       "title": "AMD每天送5点，最高36亿token？大肥鱼先算账 AMD 中国站 Token Factory 免费，不消耗 GPU 积分。5 pts 是每日用量上限，北京时间 0:00 重置。四个模型按 98% 缓存命中：Qwen 36.08 亿、Hy 18.04 亿、GLM 9.02 亿、DeepSeek 4.51 亿输入 token。官方条款：免费试用，不适合生产，禁止转售。 #AMD #TokenFactory #免费API #大模型 #DeepSeek",
       "awemeId": "7724787165477063945",
       "searchUrl": "https://www.douyin.com/video/7724787165477063945"
@@ -59,6 +124,15 @@
       "title": "2300+免费3D角色，绑好骨骼直接用 2300多个免费3D角色，全部绑好骨骼、带好动作，免注册直接下载。GLB和FBX都能下，Unity、Unreal、Godot都能用。还有免费MCP，接到AI编程工具就能自己搜角色、拉进项目。可以用于自己的商业游戏，但不要二次分发素材。 GitHub：https://github.com/opengamehq/game-character-database 作者：Rishi（X：0xRishi） #3D角色 #游戏开发 #独立游戏 #AI编程 #免费素材",
       "awemeId": "7724710778913197327",
       "searchUrl": "https://www.douyin.com/video/7724710778913197327"
+    },
+    {
+      "author": "小西瓜🍉",
+      "duration": "00:27",
+      "likes": 26,
+      "postedAgo": "6小时前",
+      "title": "上Tabbit,搜索【tabbit福利004】抢先体验进阶ai！M6早说有这种搭载了30几个主流模型的免费AIKcl121401#Tabbit浏览器#AI#效率工具#agent#AI#冷知识#打工人#摸鱼",
+      "awemeId": "7724283799684599050",
+      "searchUrl": "https://www.douyin.com/video/7724283799684599050"
     },
     {
       "author": "老C的AI工具箱",
@@ -133,6 +207,15 @@
       "searchUrl": "https://www.douyin.com/video/7724910048945774170"
     },
     {
+      "author": "小泽玩ai",
+      "duration": "00:56",
+      "likes": 1,
+      "postedAgo": "10小时前",
+      "title": "年末四家大包，有一家12月31号截止 1. 微信小程序成长计划：报名送10亿Token+10万张生图额度，领完6个月有效；12月31号截止，只能在小程序里用，不是通用接口 2. 智谱ZCode：新用户5天体验，每天800万Token，旗舰300万+快速500万；只能在它自己客户端用，过期就没 3. 蚂蚁百灵：新用户注册送20元Token消费券，每月1号再发10元；10元券只限当月，不结转 4. 腾讯EdgeOne Makers：免费版每月50万Token，内置模型直接调；一个账号所有项目共享，适合先做验证 #免费Token #微信小程序 #ZCode #蚂蚁百灵 #EdgeOne",
+      "awemeId": "7724784131116726203",
+      "searchUrl": "https://www.douyin.com/video/7724784131116726203"
+    },
+    {
       "author": "小熊爱兔",
       "duration": "00:33",
       "likes": 0,
@@ -149,9 +232,29 @@
       "title": "越会白嫖免费AI的人，为什么反而最先开始花钱？ 以前我也觉得，每个月花一百多买AI有点冤大头，写周报改邮件免费的看着就够用。 直到真撞上那种细节很多、牵一发动全身的复杂活才发现：免费和付费真正的分界线，根本不是“能不能一次做对”，而是你是在守着屏幕等售后客服，还是身边坐着一个随时接得住话的真人搭档。 平时查资料写邮件，免费版真的够用；但能用每天不到五块钱省下来的时间，就别拿自己的晚上去换。 你现在用AI，还在坚持免费版，还是已经悄悄开了会员？评论区聊聊 👇 #AI工具 #人工智能 #职场效率 #打工人日常 #时间管理",
       "awemeId": "7724684701746662696",
       "searchUrl": "https://www.douyin.com/video/7724684701746662696"
+    },
+    {
+      "author": "德安杰环球顾问",
+      "duration": "01:59",
+      "likes": 0,
+      "postedAgo": "3小时前",
+      "title": "中国首个“Token自由岛”，你知道吗？ 上岛就送一整年 AI 会员，回北京上海照样能用？浙江舟山黄龙岛这波操作，我想了一路。 以前只有大公司养得起的系统，现在一个人、一句话就能搭出来；游客还能在 \"任务池\" 认领真活儿，做完留给岛上长期用。 从免费 Wi-Fi 到 AI 上岛，技术到底该服务谁？答案就四个字：用得起。 #城市观察 #贾云峰 #黄龙岛 #舟山旅游 #AI 办公 #数字经济 #文旅 #职场 #普通人",
+      "awemeId": "7725021035346529551",
+      "searchUrl": "https://www.douyin.com/video/7725021035346529551"
+    },
+    {
+      "author": "AI省力人",
+      "id": "7724721381149117750",
+      "awemeId": "7724721381149117750",
+      "title": "Codex连续4天免费回满！明天还有一次 今天的AI羊毛： ① Codex连续4天回满（续报）：AIHOT今早07:32实测到账，Tibo 07:03发帖「按剧本走，在太平洋时间下午4点前发布一次重置」；12/26–12/29连",
+      "likes": 0,
+      "publishedAt": "2026-12-29 21:44",
+      "ageHours": 22.4,
+      "postedAgo": "22小时前",
+      "searchUrl": "https://www.douyin.com/video/7724721381149117750"
     }
   ],
-  "mergedAt": "2026-12-30T05:06:18.666Z",
-  "verifiedAt": "2026-12-30T05:06:18.666Z",
+  "mergedAt": "2026-12-30T12:15:34.719Z",
+  "verifiedAt": "2026-12-30T12:15:34.719Z",
   "droppedByAge": 0
 }

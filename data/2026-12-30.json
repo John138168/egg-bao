@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "generatedAt": "2026-12-30T05:06:39.350Z",
+  "generatedAt": "2026-12-30T12:16:39.174Z",
   "counts": {
     "new": 2,
     "changed": 2,
@@ -8,6 +8,15 @@
     "net": 2
   },
   "top5": [
+    {
+      "title": "CodeRabbit 个人开发者每月免费 50 美元评审额度，免绑卡",
+      "detail": "CodeRabbit 个人开发者每月免费 50 美元额度，免绑卡，PR 评审、Deep Scan 与 Coding Agent 共用，约够审 10 到 50 个 PR。",
+      "deal": "https://jidan.si/free/676-coderabbit-individual-developer-50-usd-monthly",
+      "official": "",
+      "kindName": "CodeRabbit · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    },
     {
       "title": "Hive 云端编程 Agent 送 20 美元额度：Gemini 3.8 Flash 与 Claude 模型免费跑",
       "detail": "Hive 早期预览期免费，Google 或 GitHub 登录免绑卡先领 5 美元额度，做完 15 个引导任务再得 15 美元，可跑 Gemini 3.8 Flash 与 Claude Haiku、Sonnet。",
@@ -42,15 +51,6 @@
       "official": "",
       "kindName": "ChatGLM · API/客户端",
       "access": "API/客户端",
-      "deadline": ""
-    },
-    {
-      "title": "Databricks 试用最高送 400 美元额度免绑卡，个人免费版永久免费",
-      "detail": "Databricks 企业试用 4 周最高 400 美元额度免绑卡，个人免费版永久免费。",
-      "deal": "https://jidan.si/free/662-databricks-trial-400-usd-credits-free-edition",
-      "official": "",
-      "kindName": "Databricks · 客户端",
-      "access": "客户端",
       "deadline": ""
     }
   ],
