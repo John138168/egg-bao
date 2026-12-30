@@ -268,8 +268,8 @@
     },
     {
       "href": "https://docs.saibodan.com/gpt/",
-      "name": "ChatGPT Plus ¥44.9 起",
-      "value": "独享 Plus 账号方案 44.9 元起，老号开通 117.7 元起",
+      "name": "ChatGPT Plus ¥38.9 起",
+      "value": "独享 Plus 账号方案 38.9 元起，老号开通 117.7 元起",
       "change": "flat",
       "changeMark": "→",
       "tag": "订阅参考",
@@ -278,7 +278,7 @@
     {
       "href": "https://docs.saibodan.com/gemini-student/",
       "name": "Gemini 学生价",
-      "value": "支持 40 元渠道二自助（以实时库存为准）、古法手搓与 DIY 参考（0 元自试），先查资格再选路径，认证不含绑卡；古法手搓认证（对接信息群 1141093490 / 1130511594 / 487037222，非本人、需私聊对接方沟通，本站只把关质量与成果，也可进交流二群 374054786 看公告），人工通过率高；也可走 DIY 自试",
+      "value": "支持 45 元渠道二自助（以实时库存为准）、古法手搓与 DIY 参考（0 元自试），先查资格再选路径，认证不含绑卡；古法手搓认证（对接信息群 1141093490 / 1130511564 / 487037222，非本人、需私聊对接方沟通，本站只把关质量与成果，也可进交流二群 374054786 看公告），人工通过率高；也可走 DIY 自试",
       "change": "flat",
       "changeMark": "→",
       "tag": "订阅参考",
@@ -745,8 +745,8 @@
     },
     {
       "href": "https://saibodan.com/deals/perplexity-decider-v13-openrouter-free",
-      "name": "Perplexity Decider v1.3 / Flash v1.3 在 OpenRouter 免费（官方未写截止日）",
-      "value": "免费至 2026-12-31（free 端点）",
+      "name": "Perplexity Decider v1.3 / Flash v1.3 在 OpenRouter 免费至 2026-12-31（free 端点）",
+      "value": "Decider v1.3 与 Decider Flash v1.3 以 :free 端点免费调用至 2026-12-31，免费端点限速",
       "change": "up",
       "changeMark": "↑3",
       "tag": "免费·主流",
