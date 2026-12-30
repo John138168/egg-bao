@@ -31,9 +31,12 @@ $finished = $p.WaitForExit($TimeoutSec * 1000)
 $timedOut = $false
 if (-not $finished) {
     $timedOut = $true
-    Add-Content $log "===== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') dy-step TIMEOUT after ${TimeoutSec}s -> taskkill /F /PID $($p.Id) ====="
-    & taskkill /F /PID $p.Id 2>&1 | ForEach-Object { Add-Content $log "taskkill: $_" }
-    Start-Sleep -Seconds 4
+    # 2026-12-29 fix: 必须 /T 连子进程一起收。只杀启动器 PID 时 ego 子进程会残留，
+    # 继续在后台扫完并写回 dy-<date>.json（今天 16:09 那次 75s 验证就这样多写出一版 20 条）
+    Add-Content $log "===== $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') dy-step TIMEOUT after ${TimeoutSec}s -> taskkill /F /T /PID $($p.Id) ====="
+    & taskkill /F /T /PID $p.Id 2>&1 | ForEach-Object { Add-Content $log "taskkill: $_" }
+    Start-Sleep -Seconds 3
+    if (-not $p.HasExited) { try { Stop-Process -Id $p.Id -Force -ErrorAction Stop; Add-Content $log "Stop-Process fallback: killed $($p.Id)" } catch { } }
 }
 
 foreach ($f in @($run, $errf)) {

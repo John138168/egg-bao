@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T05:06:39.350Z",
+  "counts": {
+    "new": 2,
+    "changed": 2,
+    "ended": 0,
+    "net": 2
+  },
+  "top5": [
+    {
+      "title": "Hive 云端编程 Agent 送 20 美元额度：Gemini 3.8 Flash 与 Claude 模型免费跑",
+      "detail": "Hive 早期预览期免费，Google 或 GitHub 登录免绑卡先领 5 美元额度，做完 15 个引导任务再得 15 美元，可跑 Gemini 3.8 Flash 与 Claude Haiku、Sonnet。",
+      "deal": "https://jidan.si/free/674-hive-starter-credits-20-usd-gemini-claude",
+      "official": "",
+      "kindName": "Hive · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    },
+    {
+      "title": "Codex 假期第五次重置用量，北京时间 12 月 30 日 10 点前到账，近期最后一次",
+      "detail": "Codex 假期第五次用量重置，北京时间 12 月 30 日上午 10 点前自动到账，Tibo 说明这是近期最后一次。",
+      "deal": "https://jidan.si/free/670-openai-codex-fifth-holiday-quota-reset-dec2026",
+      "official": "",
+      "kindName": "OpenAI · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    },
+    {
+      "title": "Plivo 注册送 10 美元额度免绑卡：可调 Koyal TTS、Mayna STT 与语音 Agent",
+      "detail": "Plivo 按量付费注册送 10 美元额度、免绑卡，可用于 Koyal 语音合成、Mayna 语音识别和语音 Agent，够先跑通一轮语音应用测试。",
+      "deal": "https://jidan.si/free/667-plivo-free-10-usd-credits-tts-stt-voice-agent",
+      "official": "",
+      "kindName": "Plivo · API",
+      "access": "API",
+      "deadline": ""
+    },
+    {
+      "title": "ChatGLM 年终抽奖最高 25000 积分约 2 亿 Token，GLM-5.4 可用",
+      "detail": "ChatGLM 年终抽奖最高 25000 积分约 2 亿 Token，登录点年度报告自动得，GLM-5.4 可用。",
+      "deal": "https://jidan.si/free/663-chatglm-year-end-lottery-25000-points-glm-5-4",
+      "official": "",
+      "kindName": "ChatGLM · API/客户端",
+      "access": "API/客户端",
+      "deadline": ""
+    },
+    {
+      "title": "Databricks 试用最高送 400 美元额度免绑卡，个人免费版永久免费",
+      "detail": "Databricks 企业试用 4 周最高 400 美元额度免绑卡，个人免费版永久免费。",
+      "deal": "https://jidan.si/free/662-databricks-trial-400-usd-credits-free-edition",
+      "official": "",
+      "kindName": "Databricks · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    }
+  ],
+  "all": [
+    {
+      "title": "Anthropic Claude Team plan for scientists：科研课题组 Standard 席位免费（Premium 15 美元/月，12 个月促销价）",
+      "detail": "Claude Team 科研课题组：Standard 席位免费、Premium 15 美元/月，促销 12 个月",
+      "deal": "https://saibodan.com/deals/claude-team-scientists-free-12mo",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 14.4
+    },
+    {
+      "title": "PiRouter 新年免费三天：GPT-6.2 Sol 全开放免费、GPT-6.3 Astra 对 Tier 2+ 免费（12-29 至 12-31）",
+      "detail": "12-29 至 12-31 每天免费调用 GPT-6.2 Sol（全开放）与 GPT-6.3 Astra…",
+      "deal": "https://saibodan.com/deals/pirouter-new-year-free-gpt",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 13
+    },
+    {
+      "title": "Perplexity Decider v1.3 / Flash v1.3 在 OpenRouter 免费（官方未写截止日）",
+      "detail": "免费至 2026-12-31…",
+      "deal": "https://saibodan.com/deals/perplexity-decider-v13-openrouter-free",
+      "official": "https://x.com/AravSrinivas/status/2121020114321703210",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "商汤小浣熊 新人任务：受邀注册最高领 9,000 积分（注册＋桌面端登录＋活跃，至 2027-03-25）",
+      "detail": "最高 9,000 积分（新人注册 3,000＋桌面端登录 3,000＋7 日活跃 1,000＋首次付费 2,000）…",
+      "deal": "https://saibodan.com/deals/sensetime-xiaohuanxiong-new-user-task-credits",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    }
+  ]
+}

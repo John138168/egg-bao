@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-30",
+  "fetchedAt": "2026-12-30T05:06:18.666Z",
+  "source": "ego lite 关键词搜索 + 博主主页 + 真视频页发布时间核验（24h 硬过滤）",
+  "count": 16,
+  "droppedVsYesterday": 0,
+  "prevDate": null,
+  "items": [
+    {
+      "author": "高老师的分享局",
+      "duration": "00:13",
+      "likes": 424,
+      "postedAgo": "22小时前",
+      "title": "🔥免绑卡白嫖！十多款大模型API免费 #开源大模型 #免费API #AI编程 #人工智能 #AI",
+      "awemeId": "7724602469455613227",
+      "searchUrl": "https://www.douyin.com/video/7724602469455613227"
+    },
+    {
+      "author": "戚向北",
+      "duration": "01:03",
+      "likes": 195,
+      "postedAgo": "19小时前",
+      "title": "继续来领赛博鸡蛋 gpt6.3astra和claude5.6都可以白嫖#大模型agent #ai开发日常 #大模型agent开发 #token自由 #白嫖token",
+      "awemeId": "7724663145566728561",
+      "searchUrl": "https://www.douyin.com/video/7724663145566728561"
+    },
+    {
+      "author": "Lz.lawliet",
+      "duration": "03:40",
+      "likes": 156,
+      "postedAgo": "3小时前",
+      "title": "《当GPT震撼发布GPT 0.2》 上次花了20块找AI做题，最后自己挣了1块。 这次GPT 0.2宣布永久免费，我寻思总不能再亏了吧。#chatgpt #ai大模型 #期末周的大学生 #当代大学生编程现状",
+      "awemeId": "7724896532924163059",
+      "searchUrl": "https://www.douyin.com/video/7724896532924163059"
+    },
+    {
+      "author": "年糕侠聊未来教育",
+      "duration": "00:59",
+      "likes": 47,
+      "postedAgo": "18小时前",
+      "title": "中国科大发一个亿，17岁少年怎么用？ 当很多家长还在担心孩子会不会利用人工智能偷懒的时候，中国科大已经为全校师生提供了每人每天1亿Token的免费额度。 同样是使用人工智能，有人用它解决自己的问题，有人却用它创造了一款能够解决几千个人问题的产品。 我想，这或许就是AI时代，孩子之间逐渐拉开差距的地方。 #人工智能时代的教育 #ai时代的思考 #ai时代孩子教育 #中小学教育 #ai时代的学生教育",
+      "awemeId": "7724676786819730107",
+      "searchUrl": "https://www.douyin.com/video/7724676786819730107"
+    },
+    {
+      "author": "大肥鱼",
+      "duration": "01:14",
+      "likes": 38,
+      "postedAgo": "11小时前",
+      "title": "AMD每天送5点，最高36亿token？大肥鱼先算账 AMD 中国站 Token Factory 免费，不消耗 GPU 积分。5 pts 是每日用量上限，北京时间 0:00 重置。四个模型按 98% 缓存命中：Qwen 36.08 亿、Hy 18.04 亿、GLM 9.02 亿、DeepSeek 4.51 亿输入 token。官方条款：免费试用，不适合生产，禁止转售。 #AMD #TokenFactory #免费API #大模型 #DeepSeek",
+      "awemeId": "7724787165477063945",
+      "searchUrl": "https://www.douyin.com/video/7724787165477063945"
+    },
+    {
+      "author": "SI狂热分子",
+      "duration": "00:48",
+      "likes": 38,
+      "postedAgo": "15小时前",
+      "title": "2300+免费3D角色，绑好骨骼直接用 2300多个免费3D角色，全部绑好骨骼、带好动作，免注册直接下载。GLB和FBX都能下，Unity、Unreal、Godot都能用。还有免费MCP，接到AI编程工具就能自己搜角色、拉进项目。可以用于自己的商业游戏，但不要二次分发素材。 GitHub：https://github.com/opengamehq/game-character-database 作者：Rishi（X：0xRishi） #3D角色 #游戏开发 #独立游戏 #AI编程 #免费素材",
+      "awemeId": "7724710778913197327",
+      "searchUrl": "https://www.douyin.com/video/7724710778913197327"
+    },
+    {
+      "author": "老C的AI工具箱",
+      "duration": "00:40",
+      "likes": 24,
+      "postedAgo": "17小时前",
+      "title": "腾讯这波免费 token，12月31号截止。我先把这几家全领 腾讯这个免费体验包，12月31号截止领。 我把还能一起领的几家捋了一遍，先领了再说。 腾讯 TokenHub：每个模型 100 万 tokens，领了用一年。一个 Key 能调混元、DeepSeek、GLM、Kimi，别只勾一个，勾满再点。 阿里云百炼（千问）：每款约 100 万，90 天。记得开「用完即停」。 火山方舟（豆包）：新用户 50 万，开「安心体验模式」，用完自动停，不扣钱。 其它几家列屏幕上了：智谱、硅基、百度千帆、移动云、金山云。 领完各家各给一个 API Key，大多是 OpenAI 兼容格式，填进支持自定义接口的工具就能切着用。不用一次全注册，先领一家跑起来，今天腾讯、明天千问、后天豆包。也不是所有平台共用一个 Key。 免费额度不是资产，是倒计时。有效期和规则以各家控制台当天显示为准。 你领过哪家的？评论区报个名。下条教你怎么接。 #AI工具 #免费额度 #API #DeepSeek #WorkBuddy",
+      "awemeId": "7724687050594733322",
+      "searchUrl": "https://www.douyin.com/video/7724687050594733322"
+    },
+    {
+      "author": "这里是柚子！",
+      "duration": "01:24",
+      "likes": 16,
+      "postedAgo": "26分钟前",
+      "title": "中国版 Skydive 来啦！现开放内测 目前开放免费邀请制内测！ 欢迎大家来玩，一起共建！ GitHub: github.com/cybopal/PauliBot 内测申请：lab.cybopal.com/paulibot #Skydive #PauliBot #国产AI #开源项目 #AI智能体 @CyboPal @CyboPal周宁 @毛仔成长记",
+      "awemeId": "7724950909742232448",
+      "searchUrl": "https://www.douyin.com/video/7724950909742232448"
+    },
+    {
+      "author": "咕咕嘎嘎 Muse",
+      "duration": "00:30",
+      "likes": 6,
+      "postedAgo": "9小时前",
+      "title": "注册送1亿Token怎么领？100milionseek手把手 不绑卡，邮箱注册领，门槛截止视频里说清，发布前以官网为准。 #AI福利 #免费额度 #白嫖攻略",
+      "awemeId": "7724810732486954278",
+      "searchUrl": "https://www.douyin.com/video/7724810732486954278"
+    },
+    {
+      "author": "AI不烧脑",
+      "duration": "01:21",
+      "likes": 5,
+      "postedAgo": "1小时前",
+      "title": "每日AI羊毛 · 2026-12-30 今日羊毛，元旦三天新模型零元跑。 PiRouter是模型路由平台，把多家模型接到同一个通用接口；元旦这三天它开了两条免费通道，属于平台限时活动，不是模型厂商放长期免费。登录账号建一个调用凭证，把接口地址和模型名换掉，原来写好的程序就能接着用。 这三天里，GPT-6.2 Sol面向所有人，账户余额是零也能直接调，适合快速原型和高频Agent循环；另一条GPT-6.3 Astra只给Tier 2以上的工作区自动开放，不是全量免费。 分界写清楚：Sol是全员零元，Astra要账号等级到二级以上才解锁；速率和每日词元额度官方没给数字，实时限额要看平台控制台，先小批量试。 两条都是GPT-6系列的新一代模型，Sol偏快速迭代和全栈开发，Astra偏深度推理和多文件代码库重构；接口是通用格式，换掉地址和模型名就能接常用工具。平台还写明默认零数据留存，你的提示词和代码不拿来留存，免费通道也不会悄悄回落到付费计费。 用之前看清两点：活动写的是十二月二十九到三十一号三天，官方没标结束时刻和时区，别掐着最后一天；另外高阶那条有等级门槛，别把两条都当成全员能跑。 关注@AI不烧脑 ，我继续帮你找哪里又开始发鸡蛋了。 #AI #AI工具 #AI羊毛 #大模型 #AI编程 #GPT6 #API #Agent #免费token #开发者工具",
+      "awemeId": "7724713686337604904",
+      "searchUrl": "https://www.douyin.com/video/7724713686337604904"
+    },
+    {
+      "author": "Muse蛋蛋实验室",
+      "duration": "00:18",
+      "likes": 3,
+      "postedAgo": "23小时前",
+      "title": "12月31日截止！3份免费Token再不领没了 三份都12月31日截止：国家超算网MaaS新客1000万Token（到账30天，额度用完会自动扣现金余额，记得关自动续费/盯余额）、移动云MoMA 2500万（30天）、腾讯云TokenHub每个语言模型100万（有效期1年）。领取入口在各平台搜名称即可。你们先领哪份？评论区告诉我，我每条都回。内容由AI生成。 #muse #AI免费额度 #免费Token #人工智能 #领鸡蛋",
+      "awemeId": "7724586360559996202",
+      "searchUrl": "https://www.douyin.com/video/7724586360559996202"
+    },
+    {
+      "author": "炙心zx",
+      "duration": "02:45",
+      "likes": 2,
+      "postedAgo": "2小时前",
+      "title": "12月30日赛博鸡蛋：商汤小浣熊免费版日积分改为 7 天有效 今天重点讲两个工具： 商汤小浣熊 Acestes 其余资料在视频清单中展示。 #赛博鸡蛋 #AI工具",
+      "awemeId": "7724913556768034098",
+      "searchUrl": "https://www.douyin.com/video/7724913556768034098"
+    },
+    {
+      "author": "雾铃",
+      "duration": "00:34",
+      "likes": 1,
+      "postedAgo": "12小时前",
+      "title": "咐置雾铃分享叩苓 免费领2500万Token，最后3天#ai #token #干货满满超实用 #薅羊毛",
+      "awemeId": "7724758690070267109",
+      "searchUrl": "https://www.douyin.com/video/7724758690070267109"
+    },
+    {
+      "author": "图灵",
+      "duration": "00:26",
+      "likes": 1,
+      "postedAgo": "3小时前",
+      "title": "算力鸡蛋 快领快领 卧槽！！赶紧去薅大羊毛！！🤯 AMD 这是疯了吗？？？免费送完显卡算力，现在连大模型API都开始免费送了！！！ 刚发现AMD中国站还藏着一个 Token Factory，里面全是最近的热门开源模型！ 1. DeepSeek V4.1 Flash 1214、Qwen4-35B-A3B、GLM-5.3-Flash、小米MiMo-V2.6-Flash 等模型全部可以免费调用 2. 兼容OpenAI和Anthropic两套接口，甚至可以直接接到Claude Code里面写代码 3. 最爽的是每天北京时间零点重置额度，而且完全不消耗之前领的GPU算力积分！ 苏妈，你背着我们到底还藏了多少好东西啊？？？",
+      "awemeId": "7724910048945774170",
+      "searchUrl": "https://www.douyin.com/video/7724910048945774170"
+    },
+    {
+      "author": "小熊爱兔",
+      "duration": "00:33",
+      "likes": 0,
+      "postedAgo": "21小时前",
+      "title": "豆包免费额度 #猫学长 #豆包 #ai短视频制作",
+      "awemeId": "7724631718611266195",
+      "searchUrl": "https://www.douyin.com/video/7724631718611266195"
+    },
+    {
+      "author": "猫也懂AI",
+      "duration": "01:59",
+      "likes": 0,
+      "postedAgo": "17小时前",
+      "title": "越会白嫖免费AI的人，为什么反而最先开始花钱？ 以前我也觉得，每个月花一百多买AI有点冤大头，写周报改邮件免费的看着就够用。 直到真撞上那种细节很多、牵一发动全身的复杂活才发现：免费和付费真正的分界线，根本不是“能不能一次做对”，而是你是在守着屏幕等售后客服，还是身边坐着一个随时接得住话的真人搭档。 平时查资料写邮件，免费版真的够用；但能用每天不到五块钱省下来的时间，就别拿自己的晚上去换。 你现在用AI，还在坚持免费版，还是已经悄悄开了会员？评论区聊聊 👇 #AI工具 #人工智能 #职场效率 #打工人日常 #时间管理",
+      "awemeId": "7724684701746662696",
+      "searchUrl": "https://www.douyin.com/video/7724684701746662696"
+    }
+  ],
+  "mergedAt": "2026-12-30T05:06:18.666Z",
+  "verifiedAt": "2026-12-30T05:06:18.666Z",
+  "droppedByAge": 0
+}

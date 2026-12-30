@@ -8,27 +8,28 @@
 
 一个模型一条、每一条都带官方链接，不给「听说」这种货。
 
-## 最新一期 · [2026-12-29](daily/2026-12-29.md)
+## 最新一期 · [2026-12-30](daily/2026-12-30.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-29 16:32 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2026-12-30 13:06 (UTC+8)
 
-**一句话**：免费额度**净流出 -2**：0 条新增，2 条结束。
+**一句话**：免费额度**净流入 +2**：2 条新增，0 条结束。
 
 ## 🥚 今日 TOP5
 
 | # | 项目 | 一句话 | 状态 | 链接 |
 |---|---|---|---|---|
-| 01 | Chroma Awards 参赛伙伴包：Reactor 150 美元、VEED API 50 美元等工具额度 | Chroma Awards 参赛伙伴包：Floyo 五折、Reactor… | Chroma Awards · 客户端 | [站内](https://jidan.si/free/661-chroma-awards-partner-pack-free-trials-promotions) |
-| 02 | Codex 假期第四次重置用量，北京时间 12 月 29 日 8 点前到账，明天还有一次 | Codex 假期第四次用量重置，北京时间 12 月 29 日上午 8… | OpenAI · 客户端 | [站内](https://jidan.si/free/656-openai-codex-fourth-holiday-quota-reset-dec2026) |
-| 03 | Antigravity 年底再重置 Gemini 用量限额，全员恢复、周刷新不变 | Antigravity 年底再重置 Gemini 用量限额… | Google Antigravity · 客户端 | [站内](https://jidan.si/free/655-antigravity-year-end-gemini-quota-reset-dec2026) |
-| 04 | Epochal 开源维护者最高送 1000 美元 API 额度 | Epochal 开源计划：公开 OSI 许可项目的维护者申请最高 1000… | Epochal · API | [站内](https://jidan.si/free/652-epochal-open-source-maintainer-1000-usd-api-credits) |
-| 05 | Epochal 学生送 100 美元 API 额度，研究人员最高 1000 美元 | Epochal 教育计划：学生用学校邮箱申请得 100 美元 API 额度… | Epochal · API | [站内](https://jidan.si/free/651-epochal-student-100-usd-api-credits-researcher-1000) |
+| 01 | Hive 云端编程 Agent 送 20 美元额度：Gemini 3.8 Flash 与 Claude 模型免费跑 | Hive 早期预览期免费，Google 或 GitHub 登录免绑卡先领 5… | Hive · 客户端 | [站内](https://jidan.si/free/674-hive-starter-credits-20-usd-gemini-claude) |
+| 02 | Codex 假期第五次重置用量，北京时间 12 月 30 日 10 点前到账，近期最后一次 | Codex 假期第五次用量重置，北京时间 12 月 30 日上午 10… | OpenAI · 客户端 | [站内](https://jidan.si/free/670-openai-codex-fifth-holiday-quota-reset-dec2026) |
+| 03 | Plivo 注册送 10 美元额度免绑卡：可调 Koyal TTS、Mayna STT 与语音 Agent | Plivo 按量付费注册送 10 美元额度、免绑卡，可用于 Koyal… | Plivo · API | [站内](https://jidan.si/free/667-plivo-free-10-usd-credits-tts-stt-voice-agent) |
+| 04 | ChatGLM 年终抽奖最高 25000 积分约 2 亿 Token，GLM-5.4 可用 | ChatGLM 年终抽奖最高 25000 积分约 2 亿 Token… | ChatGLM · API/客户端 | [站内](https://jidan.si/free/663-chatglm-year-end-lottery-25000-points-glm-5-4) |
+| 05 | Databricks 试用最高送 400 美元额度免绑卡，个人免费版永久免费 | Databricks 企业试用 4 周最高 400 美元额度免绑卡… | Databricks · 客户端 | [站内](https://jidan.si/free/662-databricks-trial-400-usd-credits-free-edition) |
 
 > 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，大厂 / 中小厂合并一榜，今天有额度变动的排最前：
 
 
 ## 往期
 
+- [2026-12-30](daily/2026-12-30.md)
 - [2026-12-29](daily/2026-12-29.md)
 - [2026-12-28](daily/2026-12-28.md)
 - [2026-12-27](daily/2026-12-27.md)
