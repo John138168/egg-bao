@@ -1,13 +1,22 @@
 {
   "date": "2026-12-31",
-  "generatedAt": "2026-12-30T17:45:30.333Z",
+  "generatedAt": "2026-12-31T05:09:58.538Z",
   "counts": {
-    "new": 0,
-    "changed": 0,
+    "new": 2,
+    "changed": 7,
     "ended": 0,
-    "net": 0
+    "net": 2
   },
   "top5": [
+    {
+      "title": "微信小程序成长计划三期元旦开启：10 亿 Token 加 14 亿视频 Token，DeepSeek-V4.1-Flash 可用",
+      "detail": "小程序成长计划三期 2027 年 1 月 1 日开启，文本 10 亿 Token、生图 10 万张之外新增视频模型 14 亿 Token，可用 DeepSeek-V4.1-Flash-1214 与混元 hy4，资源包申请成功后 6 个月有效。",
+      "deal": "https://jidan.si/free/681-wechat-miniprogram-grow-phase3-1b-text-1-4b-video-tokens",
+      "official": "",
+      "kindName": "微信云开发 · 客户端",
+      "access": "客户端",
+      "deadline": "2027-06-30"
+    },
     {
       "title": "CodeRabbit 个人开发者每月免费 50 美元评审额度，免绑卡",
       "detail": "CodeRabbit 个人开发者每月免费 50 美元额度，免绑卡，PR 评审、Deep Scan 与 Coding Agent 共用，约够审 10 到 50 个 PR。",
@@ -18,7 +27,7 @@
       "deadline": ""
     },
     {
-      "title": "Hive 云端编程 Agent 送 20 美元额度：Gemini 3.8 Flash 与 Claude 模型免费跑",
+      "title": "Hive 云端编程 Agent 最高送 20 美元额度：Gemini 3.8 Flash 与 Claude 模型免费跑",
       "detail": "Hive 早期预览期免费，Google 或 GitHub 登录免绑卡先领 5 美元额度，做完 15 个引导任务再得 15 美元，可跑 Gemini 3.8 Flash 与 Claude Haiku、Sonnet。",
       "deal": "https://jidan.si/free/674-hive-starter-credits-20-usd-gemini-claude",
       "official": "",
@@ -37,22 +46,95 @@
     },
     {
       "title": "Plivo 注册送 10 美元额度免绑卡：可调 Koyal TTS、Mayna STT 与语音 Agent",
-      "detail": "Plivo 按量付费注册送 10 美元额度、免绑卡，可用于 Koyal 语音合成、Mayna 语音识别和语音 Agent，够先跑通一轮语音应用测试。",
+      "detail": "Plivo 按量付费注册送 10 美元额度、免绑卡，可用于 Koyal 语音合成、Mayna 语音识别和语音 Agent，够先跑通一轮语音应用测试。 注册有地域限制，面向美国与印度。",
       "deal": "https://jidan.si/free/667-plivo-free-10-usd-credits-tts-stt-voice-agent",
       "official": "",
       "kindName": "Plivo · API",
       "access": "API",
       "deadline": ""
-    },
-    {
-      "title": "ChatGLM 年终抽奖最高 25000 积分约 2 亿 Token，GLM-5.4 可用",
-      "detail": "ChatGLM 年终抽奖最高 25000 积分约 2 亿 Token，登录点年度报告自动得，GLM-5.4 可用。",
-      "deal": "https://jidan.si/free/663-chatglm-year-end-lottery-25000-points-glm-5-4",
-      "official": "",
-      "kindName": "ChatGLM · API/客户端",
-      "access": "API/客户端",
-      "deadline": ""
     }
   ],
-  "all": []
+  "all": [
+    {
+      "title": "AWS Activate：初创最高 20 万美元 credits（可抵扣 Amazon Bedrock 第三方模型）",
+      "detail": "初创最高 20 万美元 AWS Activate credits",
+      "deal": "https://saibodan.com/deals/aws-activate-startup-credits-200k",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 26.4
+    },
+    {
+      "title": "aicoding.inc：注册获取 UID、扫码加群发送 UID 领 $10 试用额度（第三方 Claude / Codex API 中转）",
+      "detail": "注册加群发送 UID 领 $10 试用额度",
+      "deal": "https://saibodan.com/deals/aicoding-inc-10-dollar-credit",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 6.1
+    },
+    {
+      "title": "腾讯云 AI 套餐与免费试用活动",
+      "detail": "上云大礼包（个人专享/全员福利）活动时间至即日起 - 01.31…",
+      "deal": "https://saibodan.com/deals/tencent-cloud-act",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "超算互联网 SCNet：新用户免费 1000 万 Tokens 及 0.1 元首单模型包",
+      "detail": "活动时间至 2026-08-13 00:00 至 2027-02-28 23:59",
+      "deal": "https://saibodan.com/deals/scnet-maas-new-user-token-offer",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 63
+    },
+    {
+      "title": "华为云码道：Token 套餐升级得 1 万积分（长期）＋每日签到至 12-31 23:59:59",
+      "detail": "新用户注册 300 积分与学生认证 4000 积分领取窗口（截止 2026-12-31 00:00）已过",
+      "deal": "https://saibodan.com/deals/huawei-codearts-daily-checkin",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "Perplexity Decider v1.3 / Flash v1.3 在 OpenRouter 免费至 2026-12-31（:free 端点）",
+      "detail": "免费促销期截止日至 2027-01-07：模型页 Note 为「ends January 7, 2027」…",
+      "deal": "https://saibodan.com/deals/perplexity-decider-v13-openrouter-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "OpenRouter 免费开放百度 ERNIE-5.5-Flash-Preview（:free 端点）",
+      "detail": "2026-12-31 官方模型页仍在架且 Price Free，恢复在售",
+      "deal": "https://saibodan.com/deals/openrouter-ernie-55-flash-preview-free",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "Anthropic Claude Team plan for scientists：科研课题组 Standard 席位免费（Premium 15 美元/月，12 个月促销价）",
+      "detail": "官方 FAQ 新增容量说明：促销价在 Computer Science、AI/ML…",
+      "deal": "https://saibodan.com/deals/claude-team-scientists-free-12mo",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 12.4
+    },
+    {
+      "title": "PiRouter 新年免费三天：GPT-6.2 Sol 全开放免费、GPT-6.3 Astra 对 Tier 2+ 免费（12-29 至 12-31）",
+      "detail": "实时免费池由「GPT-6.3 Astra 可用（剩余 96%）、GPT-6.2 Sol 暂未开放」变为…",
+      "deal": "https://saibodan.com/deals/pirouter-new-year-free-gpt",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 11
+    }
+  ]
 }

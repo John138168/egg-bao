@@ -3352,5 +3352,65 @@
     "deal": "https://saibodan.com/deals/fal-nano-banana-3-free-images",
     "url": "https://saibodan.com/deals/fal-nano-banana-3-free-images",
     "official": "https://fal.ai/nano-banana-3"
+  },
+  {
+    "title": "BosAgent 体验版长期免费：首次设备配对赠 500 积分，每日签到再领 20 积分起",
+    "deal": "https://saibodan.com/deals/bosagent-trial-free-credits",
+    "url": "https://saibodan.com/deals/bosagent-trial-free-credits",
+    "official": "https://bosagent.cn/pricing"
+  },
+  {
+    "title": "aicoding.inc：注册获取 UID、扫码加群发送 UID 领 $10 试用额度（第三方 Claude / Codex API 中转）",
+    "deal": "https://saibodan.com/deals/aicoding-inc-10-dollar-credit",
+    "url": "https://saibodan.com/deals/aicoding-inc-10-dollar-credit",
+    "official": "https://aicoding.inc"
+  },
+  {
+    "title": "七牛云 Conatus Free：每日 1 亿 Token 免费模型（10-24 至 2027-01-31）",
+    "deal": "https://saibodan.com/deals/qiniu-conatus-free",
+    "url": "https://saibodan.com/deals/qiniu-conatus-free",
+    "official": "https://www.qiniu.com/ai/free-models/conatus-2026"
+  },
+  {
+    "title": "Strix 对公开开源仓库免费：注册并连接仓库即可使用",
+    "deal": "https://saibodan.com/deals/strix-free-public-repos",
+    "url": "https://saibodan.com/deals/strix-free-public-repos",
+    "official": "https://strix.ai/pricing"
+  },
+  {
+    "title": "AWS Activate：初创最高 20 万美元 credits（可抵扣 Amazon Bedrock 第三方模型）",
+    "deal": "https://saibodan.com/deals/aws-activate-startup-credits-200k",
+    "url": "https://saibodan.com/deals/aws-activate-startup-credits-200k",
+    "official": "https://aws.amazon.com/startups/"
+  },
+  {
+    "title": "Daytona Startup Grid：合资格初创先得 $10K 计算额度，随成长最高解锁 $100K（高校与非营利实验室研究额度最高 $50K）",
+    "deal": "https://saibodan.com/deals/daytona-startup-grid-credits",
+    "url": "https://saibodan.com/deals/daytona-startup-grid-credits",
+    "official": "https://www.daytona.com/startups"
+  },
+  {
+    "title": "Fin Startup Pack：员工少于 50 人的早期初创免费领 $500,000+ AI credits 礼包（含 $6,500 Fin credits、Fin 与 Intercom 首年免费）",
+    "deal": "https://saibodan.com/deals/fin-startup-pack-500k-credits",
+    "url": "https://saibodan.com/deals/fin-startup-pack-500k-credits",
+    "official": "https://fin.ai/startup-pack"
+  },
+  {
+    "title": "Modal for Academics：学术实验室科研项目可申请最高 $20,000 Modal credits",
+    "deal": "https://saibodan.com/deals/modal-academics-research-credits",
+    "url": "https://saibodan.com/deals/modal-academics-research-credits",
+    "official": "https://modal.com/academics"
+  },
+  {
+    "title": "Intercom Early Stage：合资格初创 Fin AI Agent 免费用 1 年 + Helpdesk 首年 93% off（$65/月起）",
+    "deal": "https://saibodan.com/deals/intercom-early-stage-fin-free",
+    "url": "https://saibodan.com/deals/intercom-early-stage-fin-free",
+    "official": "https://www.intercom.com/early-stage"
+  },
+  {
+    "title": "Anchor Startup Program：获批初创获 Team 版 + $1,000–$5,000 初始 credits，随使用最高 $100,000",
+    "deal": "https://saibodan.com/deals/anchor-browser-startup-program-credits",
+    "url": "https://saibodan.com/deals/anchor-browser-startup-program-credits",
+    "official": "https://anchorbrowser.io/startup-program"
   }
 ]
