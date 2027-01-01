@@ -1,0 +1,103 @@
+{
+  "date": "2027-01-01",
+  "fetchedAt": "2027-01-01T05:08:39.590Z",
+  "source": "ego lite 关键词搜索 + 博主主页 + 真视频页发布时间核验（24h 硬过滤）",
+  "count": 10,
+  "droppedVsYesterday": 0,
+  "prevDate": null,
+  "items": [
+    {
+      "author": "阿杜Next",
+      "duration": "02:24",
+      "likes": 720,
+      "postedAgo": "7小时前",
+      "title": "2 年积累终于跑通免费本地剪辑大模型，老规矩评论粉丝优先 #AI剪辑 #motiongit #阿杜导演 #AI新星计划",
+      "awemeId": "7725589512427965734",
+      "searchUrl": "https://www.douyin.com/video/7725589512427965734"
+    },
+    {
+      "author": "请叫我刘小猫",
+      "duration": "02:17",
+      "likes": 683,
+      "postedAgo": "2026年12月31日",
+      "title": "System Duo 每天送你 500亿Tokens 无需任何门槛，支持DeepSeek v4.1 flash 1017级别的模型，以及Qwen4 35B A3B，这个额度基本可以说是没有上限了。背后是AMD这些大佬，反攻英伟达的号角已经吹响，大模型彻底免费时代来临。#AI编程 #AMD #人工智能 #大模型 #AI工具",
+      "awemeId": "7725357900578770212",
+      "searchUrl": "https://www.douyin.com/video/7725357900578770212"
+    },
+    {
+      "author": "小力孩AI",
+      "duration": "02:39",
+      "likes": 593,
+      "postedAgo": "12小时前",
+      "title": "祝宝宝们元旦快乐🎉｜按量模型免费玩 6 小时 #小力孩 #小力孩AI #小力孩文游 #AI文游 #元旦",
+      "awemeId": "7725512342284291328",
+      "searchUrl": "https://www.douyin.com/video/7725512342284291328"
+    },
+    {
+      "author": "一部资源",
+      "duration": "01:59",
+      "likes": 93,
+      "postedAgo": "2026年12月31日",
+      "title": "真正的免费无限量 token 来了！真免费用大模型，DeepSeek 1214 随便用，实测账单 $0.00 #DeepSeek1214 #DeepSeek #Capy #免费大模型 #免费AI #免费token #无限量token #AI编程 #子智能体 #多智能体协作 #AI实测 #程序员 #效率工具 #独立开发",
+      "awemeId": "7725461183700061440",
+      "searchUrl": "https://www.douyin.com/video/7725461183700061440"
+    },
+    {
+      "author": "Miya.AI",
+      "duration": "02:03",
+      "likes": 71,
+      "postedAgo": "2026年12月31日",
+      "title": "英伟达Nemotron4，免费开源！ 老黄亲自下场改写闭源垄断格局，看懂英伟达这步棋，闭源模型估计要慌了，下周 CES 传闻亮相的 Nemotron 4 Super，对标 Claude、速度飙 5 倍、还直接开放权重！ 前脚刚开源 NOCA 给 AI“手脚”，后脚就送大脑——黄仁勋这一套连招下来，你觉得闭源大模型还能挺多久？ #英伟达 #黄仁勋 #大模型 #人工智能 #科技热点",
+      "awemeId": "7725398032262517669",
+      "searchUrl": "https://www.douyin.com/video/7725398032262517669"
+    },
+    {
+      "author": "老秦聊Ai",
+      "duration": "01:32",
+      "likes": 49,
+      "postedAgo": "2026年12月31日",
+      "title": "国家出手免费教大家Ai了 #ai #ai时代",
+      "awemeId": "7725352041639857380",
+      "searchUrl": "https://www.douyin.com/video/7725352041639857380"
+    },
+    {
+      "author": "烟雨红楼",
+      "duration": "01:51",
+      "likes": 46,
+      "postedAgo": "8小时前",
+      "title": "白嫖2.5万星AI新闻雷达？",
+      "awemeId": "7725572674826669338",
+      "searchUrl": "https://www.douyin.com/video/7725572674826669338"
+    },
+    {
+      "author": "GitHubStore",
+      "duration": "00:17",
+      "likes": 31,
+      "postedAgo": "5小时前",
+      "title": "五任务全覆盖，商用零负担SOTA YOLO LibreYOLO26：Apache 2.0 授权的 SOTA YOLO，五任务全覆盖，商用零负担！25 个模型全部免费开源——从 T4 上 1.8ms 的轻量检测器到 COCO 57.7 mAP 的顶配版；在 100 个真实数据集微调测试中，每个尺寸都打败了 Ultralytics YOLO26！#ai #视频分析 #检测 #模型 #yolo",
+      "awemeId": "7725415115780099378",
+      "searchUrl": "https://www.douyin.com/video/7725415115780099378"
+    },
+    {
+      "author": "seven",
+      "duration": "01:34",
+      "likes": 7,
+      "postedAgo": "2026年12月31日",
+      "title": "#薅羊毛 #免费token #免费大模型 免费送永久30亿token #开发者工具",
+      "awemeId": "7725394554794306408",
+      "searchUrl": "https://www.douyin.com/video/7725394554794306408"
+    },
+    {
+      "author": "三点水",
+      "duration": "01:07",
+      "likes": 6,
+      "postedAgo": "2026年12月31日",
+      "title": "给你一年免费Token，你会去海岛上住吗？ #黄龙岛 #token#数字游民 #在抖音精选玩转财经 #千问",
+      "awemeId": "7725394326640921910",
+      "searchUrl": "https://www.douyin.com/video/7725394326640921910"
+    }
+  ],
+  "mergedAt": "2027-01-01T05:08:39.590Z",
+  "verifiedAt": "2027-01-01T05:08:39.590Z",
+  "droppedByAge": 0
+}

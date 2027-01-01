@@ -1,0 +1,176 @@
+{
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T05:09:02.549Z",
+  "counts": {
+    "new": 1,
+    "changed": 9,
+    "ended": 3,
+    "net": -2
+  },
+  "top5": [
+    {
+      "title": "华为云码道 CodeArts 免费版每日签到 50 积分延期至 2 月 28 日，新用户注册送 300 积分",
+      "detail": "华为云码道 CodeArts 每日签到和新用户注册积分活动延期至 2027 年 2 月 28 日：免费体验版每天签到 50 积分，新用户注册送 300 积分，可跑 GLM-5.3、DeepSeek-V4.1-Flash 等模型。",
+      "deal": "https://jidan.si/free/687-huawei-codearts-daily-checkin-50-register-300-credits-feb-2027",
+      "official": "",
+      "kindName": "华为云 · 客户端",
+      "access": "客户端",
+      "deadline": "2027-02-28"
+    },
+    {
+      "title": "谷歌 Google Skills 每月免费 35 学分做 AI 与云实训实验，加入 GEAR 自动到账",
+      "detail": "加入谷歌 GEAR 计划或开通 Google Skills 免费 Starter 套餐，每月自动到账 35 学分，可免费启动课程与实训实验。",
+      "deal": "https://jidan.si/free/686-google-skills-gear-35-monthly-learning-credits",
+      "official": "",
+      "kindName": "谷歌 · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    },
+    {
+      "title": "BosAgent 跨年送 10000 积分可用 GPT-6.3 Astra，新人合计 10500 分",
+      "detail": "BosAgent 跨年送 10000 积分可用 GPT-6.3 Astra，新人绑定 500 分合计 10500 分，1 月 14 日截止。",
+      "deal": "https://jidan.si/free/684-bosagent-newyear-10000-credits-gpt-6-3-astra",
+      "official": "",
+      "kindName": "BosAgent · 客户端",
+      "access": "客户端",
+      "deadline": "2027-01-14"
+    },
+    {
+      "title": "ZCode 新年送 1 亿 GLM-5.4 Token，12 月 31 日 21 点应用内领取",
+      "detail": "ZCode 新年送 1 亿 GLM-5.4 Token：北京时间 12 月 31 日 21:00 应用内弹窗领取，领完为止，1 月 4 日 9:00 前使用。",
+      "deal": "https://jidan.si/free/683-zcode-newyear-100m-glm-5-4-tokens-1231",
+      "official": "",
+      "kindName": "智谱 · 客户端",
+      "access": "客户端",
+      "deadline": "2027-01-04"
+    },
+    {
+      "title": "微信小程序成长计划三期元旦开启：10 亿 Token 加 14 亿视频 Token，DeepSeek-V4.1-Flash 可用",
+      "detail": "小程序成长计划三期 2027 年 1 月 1 日开启，文本 10 亿 Token、生图 10 万张之外新增视频模型 14 亿 Token，可用 DeepSeek-V4.1-Flash-1214 与混元 hy4，资源包申请成功后 6 个月有效。",
+      "deal": "https://jidan.si/free/681-wechat-miniprogram-grow-phase3-1b-text-1-4b-video-tokens",
+      "official": "",
+      "kindName": "微信云开发 · 客户端",
+      "access": "客户端",
+      "deadline": "2027-06-30"
+    }
+  ],
+  "all": [
+    {
+      "title": "WorkBuddy GLM-5.3-Flash 每日免费额度（至 2027-01-14）",
+      "detail": "GLM-5.3-Flash 每日免费额度（至 1 月 14 日）",
+      "deal": "https://saibodan.com/deals/workbuddy-glm53-flash-daily-free",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 11
+    },
+    {
+      "title": "腾讯云 AI 套餐与免费试用活动",
+      "detail": "同页仍在进行的上云大礼包…",
+      "deal": "https://saibodan.com/deals/tencent-cloud-act",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 5
+    },
+    {
+      "title": "阿里云开发者专属 Token Plan（¥39/月，官网目录价 ¥60）",
+      "detail": "首月 5 折价下架：卡片为「¥39/月，官网目录价 ¥60」，页首标语为「注册即享 Token Plan 低至 39 元」",
+      "deal": "https://saibodan.com/deals/aliyun-token-plan",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "腾讯混元大模型 腾讯云 TokenHub 新用户免费 100 万 tokens（语言模型与多模态理解模型，1 年有效）",
+      "detail": "TokenHub 新人免费体验包文档（最近更新时间 2026-12-24 21:08:01）今日仍写…",
+      "deal": "https://saibodan.com/deals/tencent-hunyuan-free-tokens",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 41
+    },
+    {
+      "title": "华为云码道：每日签到积分与新用户注册 300 积分（至 2027-02-28）",
+      "detail": "每日签到由「至 2026-12-31 23:59:59」延长到「至 2027-02-28 23:59:59」",
+      "deal": "https://saibodan.com/deals/huawei-codearts-daily-checkin",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "华为云码道 个人版每日签到领积分（50/100/150）",
+      "detail": "签到活动结束时间至 2027-02-28 23:59:59（UTC+8），页面更新时间 2026-12-31",
+      "deal": "https://saibodan.com/deals/huawei-codearts-daily-checkin",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "科大讯飞星火 DeepSeek-V4.1-Flash 限时 5 折（至 2027-01-31）",
+      "detail": "限时 5 折截止时间至 2027-01-31 10:00（北京时间）",
+      "deal": "https://saibodan.com/deals/xfyun-deepseek-v41-flash-50off",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 1
+    },
+    {
+      "title": "Perplexity 付费订阅用户免费使用 DeepSeek V4.1 Flash 与 Amazon Ergo 1.0 编码（至 1-31）",
+      "detail": "Perplexity 付费 Pro/Max 可在 Mac、Windows 应用与 CLI 把 DeepSeek V4.1 Flash…",
+      "deal": "https://saibodan.com/deals/perplexity-free-deepseek-ergo-coding",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 9
+    },
+    {
+      "title": "BosAgent 体验版 ¥0、无需订阅：首次设备配对赠 500 积分，每日签到再领 20 积分起",
+      "detail": "官方定价页今日把体验版标为「¥0 无需订阅」并移除 DeepSeek-V4.1-Flash / GLM-5.3-Flash 具体模型名单…",
+      "deal": "https://saibodan.com/deals/bosagent-trial-free-credits",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 11
+    },
+    {
+      "title": "aicoding.inc：注册获取 UID、扫码加群发送 UID 领 $10 试用额度（第三方 Claude / Codex API 中转）",
+      "detail": "aicoding.inc 第三方 Claude/Codex API 中转：注册获取 UID、扫码加群发送 UID，领 $10 试用额度",
+      "deal": "https://saibodan.com/deals/aicoding-inc-10-dollar-credit",
+      "official": "",
+      "kind": "changed",
+      "kindName": "调整",
+      "score": 6.1
+    },
+    {
+      "title": "WorkBuddy 上线 Hy4 Flash：免费试用，每日免费额度",
+      "detail": "这条已经结束",
+      "deal": "https://saibodan.com/deals/workbuddy-deepseek-v41-flash-holiday-free",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -992
+    },
+    {
+      "title": "移动云 MoMA 未领过的新老用户 2500 万 Tokens 免费试用（确认后 30 天）",
+      "detail": "这条已经结束",
+      "deal": "https://saibodan.com/deals/tencent-hunyuan-free-tokens",
+      "official": "https://cloud.tencent.com/product/hunyuan",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -934.8
+    },
+    {
+      "title": "PiRouter 新年免费三天：GPT-6.2 Sol 全开放免费、GPT-6.3 Astra 对 Tier 2+ 免费（12-29 至 12-31）",
+      "detail": "这条已经结束",
+      "deal": "https://saibodan.com/deals/openrouter-parallel-decisions-free",
+      "official": "",
+      "kind": "ended",
+      "kindName": "结束",
+      "score": -990
+    }
+  ]
+}
