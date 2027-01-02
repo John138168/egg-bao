@@ -939,6 +939,15 @@
   ],
   "credit": [
     {
+      "id": "696",
+      "title": "Dial 注册送 5 美元免绑卡：可领美国虚拟号码收短信接电话",
+      "sum": "Dial 注册送 5 美元额度、免绑卡，虚拟美国号码每月 1.50 美元，赠额够领号并剩 3.50 美元；入站短信和语音通话可用。",
+      "href": "https://jidan.si/free/696-dial-signup-5-usd-credit-us-virtual-number",
+      "provider": "Dial",
+      "access": "API",
+      "deadline": ""
+    },
+    {
       "id": "694",
       "title": "Ultralytics Platform 注册送 5 美元，验证工作邮箱共 25 美元 YOLO 云训练额度",
       "sum": "Ultralytics Platform 免费版注册送 5 美元 credits，验证公司或工作邮箱后共 25 美元、不过期，不用绑卡，可用于 YOLO 云训练和模型部署，另含 100GB 存储和 3 个并发云训练。",
@@ -1142,15 +1151,6 @@
       "sum": "Antigravity Apps 上线：Google AI Pro/Ultra 个人账号在 Remote Agents 里一句话部署应用到 Cloud Run，最多 10 个免费在线应用，免绑卡，带 .cloud.run 域名、数据库与 Google 登录。",
       "href": "https://jidan.si/free/649-google-antigravity-apps-10-free-hosted-apps-cloud-run",
       "provider": "Google Antigravity",
-      "access": "客户端",
-      "deadline": ""
-    },
-    {
-      "id": "648",
-      "title": "Devsky 免费 VPS 4 核 8 GB：每账号一台巴黎机免绑卡空闲 30 分钟回收",
-      "sum": "Devsky 每账号免费一台巴黎 small 虚拟机：4 vCPU、8 GB 内存、30 GB SSD，Debian 13 带 root 和 SSH，免绑卡，有负载时常开、空闲 30 分钟回收，适合跑 AI Agent 与定时任务。 空闲 30 分钟自动删除，有月订阅免回收。",
-      "href": "https://jidan.si/free/648-devsky-free-vps-4vcpu-8gb-paris-no-card",
-      "provider": "Devsky",
       "access": "客户端",
       "deadline": ""
     }

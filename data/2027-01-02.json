@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "generatedAt": "2027-01-02T05:11:58.626Z",
+  "generatedAt": "2027-01-02T14:59:46.960Z",
   "counts": {
     "new": 2,
     "changed": 0,
@@ -8,6 +8,15 @@
     "net": 2
   },
   "top5": [
+    {
+      "title": "Dial 注册送 5 美元免绑卡：可领美国虚拟号码收短信接电话",
+      "detail": "Dial 注册送 5 美元额度、免绑卡，虚拟美国号码每月 1.50 美元，赠额够领号并剩 3.50 美元；入站短信和语音通话可用。",
+      "deal": "https://jidan.si/free/696-dial-signup-5-usd-credit-us-virtual-number",
+      "official": "",
+      "kindName": "Dial · API",
+      "access": "API",
+      "deadline": ""
+    },
     {
       "title": "Ultralytics Platform 注册送 5 美元，验证工作邮箱共 25 美元 YOLO 云训练额度",
       "detail": "Ultralytics Platform 免费版注册送 5 美元 credits，验证公司或工作邮箱后共 25 美元、不过期，不用绑卡，可用于 YOLO 云训练和模型部署，另含 100GB 存储和 3 个并发云训练。",
@@ -42,15 +51,6 @@
       "official": "",
       "kindName": "Google Antigravity · 客户端",
       "access": "客户端",
-      "deadline": ""
-    },
-    {
-      "title": "mobilerun 免费版云手机：每月 60 分钟 Android + 1 GB 住宅 IP 流量免绑卡",
-      "detail": "mobilerun 免费版每月送 60 分钟 Android 云手机（或 20 分钟 iPhone）、500 AI credits 和 1 GB 住宅 IP 流量，免绑卡，注册就能开一台带住宅 IP 出口的测试云手机给 Agent 跑 App。",
-      "deal": "https://jidan.si/free/689-mobilerun-free-cloud-phone-residential-ip-60-minutes-500-ai-credits",
-      "official": "",
-      "kindName": "mobilerun · API/客户端",
-      "access": "API/客户端",
       "deadline": ""
     }
   ],
