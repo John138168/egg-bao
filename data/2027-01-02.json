@@ -1,0 +1,77 @@
+{
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T05:11:58.626Z",
+  "counts": {
+    "new": 2,
+    "changed": 0,
+    "ended": 0,
+    "net": 2
+  },
+  "top5": [
+    {
+      "title": "Ultralytics Platform 注册送 5 美元，验证工作邮箱共 25 美元 YOLO 云训练额度",
+      "detail": "Ultralytics Platform 免费版注册送 5 美元 credits，验证公司或工作邮箱后共 25 美元、不过期，不用绑卡，可用于 YOLO 云训练和模型部署，另含 100GB 存储和 3 个并发云训练。",
+      "deal": "https://jidan.si/free/694-ultralytics-platform-signup-5-usd-work-email-25-usd",
+      "official": "",
+      "kindName": "Ultralytics · API/客户端",
+      "access": "API/客户端",
+      "deadline": ""
+    },
+    {
+      "title": "CodSpeed Hobby 免费版每月 50 美元 credits 免绑卡，跑性能基准和 AI 性能 Agent",
+      "detail": "CodSpeed Hobby 免费版每月给 50 美元 credits、无需绑卡，私有仓库也能用，credits 用来在裸金属机器上跑性能基准和让 AI 性能 Agent 审查优化代码。",
+      "deal": "https://jidan.si/free/693-codspeed-hobby-free-50-usd-monthly-credits",
+      "official": "",
+      "kindName": "CodSpeed · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    },
+    {
+      "title": "Rime 免费版每月 50 美元用量免绑卡，Prism、Mist v3、Coda v2 语音模型都能用",
+      "detail": "Rime 免费版每月给 50 美元用量、无需绑卡，Prism、Mist v3、Coda v2 和 Rime STT 四个语音模型都能调用，按 Flex 价约够 1000 分钟 Coda v2 语音合成。",
+      "deal": "https://jidan.si/free/692-rime-free-50-usd-monthly-prism-mist-coda",
+      "official": "",
+      "kindName": "Rime · API",
+      "access": "API",
+      "deadline": ""
+    },
+    {
+      "title": "Antigravity 应用新年重置全部 Gemini 用量限额，打开即恢复",
+      "detail": "Antigravity 新年重置全部 Gemini 用量限额，打开应用登录即恢复，之前用满的额度可以继续用来写代码和跑 Agent 任务。",
+      "deal": "https://jidan.si/free/690-antigravity-newyear-gemini-quota-reset-jan2027",
+      "official": "",
+      "kindName": "Google Antigravity · 客户端",
+      "access": "客户端",
+      "deadline": ""
+    },
+    {
+      "title": "mobilerun 免费版云手机：每月 60 分钟 Android + 1 GB 住宅 IP 流量免绑卡",
+      "detail": "mobilerun 免费版每月送 60 分钟 Android 云手机（或 20 分钟 iPhone）、500 AI credits 和 1 GB 住宅 IP 流量，免绑卡，注册就能开一台带住宅 IP 出口的测试云手机给 Agent 跑 App。",
+      "deal": "https://jidan.si/free/689-mobilerun-free-cloud-phone-residential-ip-60-minutes-500-ai-credits",
+      "official": "",
+      "kindName": "mobilerun · API/客户端",
+      "access": "API/客户端",
+      "deadline": ""
+    }
+  ],
+  "all": [
+    {
+      "title": "Anthropic × CDW：买 Mac mini 首月 Claude Team 最高抵 200 美元",
+      "detail": "首月 Claude Team 抵 200 美元",
+      "deal": "https://saibodan.com/deals/claude-team-scientists-free-12mo",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 8
+    },
+    {
+      "title": "WorkBuddy 混元 Hy4.1 Flash 每日免费额度（至 2027-01-31）",
+      "detail": "Hy4.1 Flash 每日免费额度（至 1 月 31 日）",
+      "deal": "https://saibodan.com/deals/workbuddy-hy4-1-flash-free-jan31",
+      "official": "",
+      "kind": "new",
+      "kindName": "新增",
+      "score": 11
+    }
+  ]
+}

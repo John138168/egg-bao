@@ -8,27 +8,28 @@
 
 一个模型一条、每一条都带官方链接，不给「听说」这种货。
 
-## 最新一期 · [2027-01-01](daily/2027-01-01.md)
+## 最新一期 · [2027-01-02](daily/2027-01-02.md)
 
-> 每天自动核验全网免费 AI 额度 · 抓取 2027-01-01 13:09 (UTC+8)
+> 每天自动核验全网免费 AI 额度 · 抓取 2027-01-02 13:11 (UTC+8)
 
-**一句话**：免费额度**净流出 -2**：1 条新增，3 条结束。
+**一句话**：免费额度**净流入 +2**：2 条新增，0 条结束。
 
 ## 🥚 今日 TOP5
 
 | # | 项目 | 一句话 | 状态 | 链接 |
 |---|---|---|---|---|
-| 01 | 华为云码道 CodeArts 免费版每日签到 50 积分延期至 2 月 28 日，新用户注册送 300 积分 | 华为云码道 CodeArts 每日签到和新用户注册积分活动延期至 2027 年… | 华为云 · 客户端 | [站内](https://jidan.si/free/687-huawei-codearts-daily-checkin-50-register-300-credits-feb-2027) |
-| 02 | 谷歌 Google Skills 每月免费 35 学分做 AI 与云实训实验，加入 GEAR 自动到账 | 加入谷歌 GEAR 计划或开通 Google Skills 免费… | 谷歌 · 客户端 | [站内](https://jidan.si/free/686-google-skills-gear-35-monthly-learning-credits) |
-| 03 | BosAgent 跨年送 10000 积分可用 GPT-6.3 Astra，新人合计 10500 分 | BosAgent 跨年送 10000 积分可用 GPT-6.3 Astra… | BosAgent · 客户端 | [站内](https://jidan.si/free/684-bosagent-newyear-10000-credits-gpt-6-3-astra) |
-| 04 | ZCode 新年送 1 亿 GLM-5.4 Token，12 月 31 日 21 点应用内领取 | ZCode 新年送 1 亿 GLM-5.4 Token：北京时间 12 月… | 智谱 · 客户端 | [站内](https://jidan.si/free/683-zcode-newyear-100m-glm-5-4-tokens-1231) |
-| 05 | 微信小程序成长计划三期元旦开启：10 亿 Token 加 14 亿视频 Token，DeepSeek-V4.1-Flash 可用 | 小程序成长计划三期 2027 年 1 月 1 日开启，文本 10 亿… | 微信云开发 · 客户端 | [站内](https://jidan.si/free/681-wechat-miniprogram-grow-phase3-1b-text-1-4b-video-tokens) |
+| 01 | Ultralytics Platform 注册送 5 美元，验证工作邮箱共 25 美元 YOLO 云训练额度 | Ultralytics Platform 免费版注册送 5 美元… | Ultralytics · API/客户端 | [站内](https://jidan.si/free/694-ultralytics-platform-signup-5-usd-work-email-25-usd) |
+| 02 | CodSpeed Hobby 免费版每月 50 美元 credits 免绑卡，跑性能基准和 AI 性能 Agent | CodSpeed Hobby 免费版每月给 50 美元… | CodSpeed · 客户端 | [站内](https://jidan.si/free/693-codspeed-hobby-free-50-usd-monthly-credits) |
+| 03 | Rime 免费版每月 50 美元用量免绑卡，Prism、Mist v3、Coda v2 语音模型都能用 | Rime 免费版每月给 50 美元用量、无需绑卡，Prism、Mist… | Rime · API | [站内](https://jidan.si/free/692-rime-free-50-usd-monthly-prism-mist-coda) |
+| 04 | Antigravity 应用新年重置全部 Gemini 用量限额，打开即恢复 | Antigravity 新年重置全部 Gemini 用量限额… | Google Antigravity · 客户端 | [站内](https://jidan.si/free/690-antigravity-newyear-gemini-quota-reset-jan2027) |
+| 05 | mobilerun 免费版云手机：每月 60 分钟 Android + 1 GB 住宅 IP 流量免绑卡 | mobilerun 免费版每月送 60 分钟 Android 云手机（或 20… | mobilerun · API/客户端 | [站内](https://jidan.si/free/689-mobilerun-free-cloud-phone-residential-ip-60-minutes-500-ai-credits) |
 
 > 赛博鸡蛋榜里能领到主流大模型（DeepSeek 4.1 / GLM 5.3 / Opus 5.5 / GPT 6 / Hy4）的免费入口，大厂 / 中小厂合并一榜，今天有额度变动的排最前：
 
 
 ## 往期
 
+- [2027-01-02](daily/2027-01-02.md)
 - [2027-01-01](daily/2027-01-01.md)
 - [2026-12-31](daily/2026-12-31.md)
 - [2026-12-30](daily/2026-12-30.md)

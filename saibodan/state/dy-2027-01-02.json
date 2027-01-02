@@ -1,0 +1,105 @@
+{
+  "date": "2027-01-02",
+  "fetchedAt": "2027-01-02T05:09:06.094Z",
+  "source": "ego lite 关键词搜索 + 博主主页 + 真视频页发布时间核验（24h 硬过滤）",
+  "count": 10,
+  "droppedVsYesterday": 0,
+  "prevDate": null,
+  "items": [
+    {
+      "author": "一枫说码",
+      "duration": "04:16",
+      "likes": 119,
+      "postedAgo": "17小时前",
+      "title": "Muse AI 怎么注册？怎么领 10 亿免费 Token？ 这期实测了 Muse AI 的注册和邀请码兑换。加入后 48 小时内填好友邀请码，双方各得 10 亿 Token。视频里从谷歌邮箱验证讲到注册报错，再去设置里核对额度，最后用一张小水獭头像生成了 12 秒有声短片。 #Muse#Muse注册#AI教程#AI工具#谷歌邮箱",
+      "awemeId": "7725806021272276259",
+      "searchUrl": "https://www.douyin.com/video/7725806021272276259"
+    },
+    {
+      "author": "哈吉氖",
+      "duration": "01:00",
+      "likes": 62,
+      "postedAgo": "18小时前",
+      "title": "赛博鸡蛋!每日最高10亿token免费用 #token自由 #赛博鸡蛋 #dsh #deepseek",
+      "awemeId": "7725783441689687643",
+      "searchUrl": "https://www.douyin.com/video/7725783441689687643"
+    },
+    {
+      "author": "其帅",
+      "duration": "02:31",
+      "likes": 22,
+      "postedAgo": "19小时前",
+      "title": "免费 token 日报｜1 月 1 日：1 亿 token 免费 token 日报 1 月 1 日来了。今天 4 个：Databricks 最高送 400 美元平台额度，能用 28 天，Claude、GPT、Gemini、DeepSeek 都能调；BosAgent 跨年活动白送 1 亿 token，全程免绑卡；Muse 填邀请码 HB2DDK，双方各得 10 亿词元；腾讯 WorkBuddy 每天送免费额度，一直到 1 月 31 号。全部以官方页面为准～#免费token #羊毛雷达 #白嫖 #AI工具",
+      "awemeId": "7725771989213809930",
+      "searchUrl": "https://www.douyin.com/video/7725771989213809930"
+    },
+    {
+      "author": "栗子没想好",
+      "duration": "05:38",
+      "likes": 18,
+      "postedAgo": "2小时前",
+      "title": "WorkBuddy 无限白嫖模式启动！积分越花越多 每天什么都不用做，WorkBuddy 积分自动进账：每日签到 100 积分，猫猫旅行再加几积分，全是后台自动领的。 设置只要 5 分钟，不用写代码、不用碰命令行，给助手说一句话就行： 1. 在 WorkBuddy 专家页搜「workbuddy积分签到助手」并安装 2. 客户端左下角账户菜单 → 成长计划，完成新手任务「领取一只 Buddy」，解锁猫猫旅行并手动派一次 3. 回到助手对话框直接说：每天 11 点自动帮我领积分，签到和猫猫旅行都做 被动收入约 108 积分/天，日常用 DeepSeek v4.1 Flash 这类基础模型聊天，消耗远不到 100 积分/天，积分越攒越多。 #WorkBuddy #AI工具 #效率工具 #AI",
+      "awemeId": "7725857485696879922",
+      "searchUrl": "https://www.douyin.com/video/7725857485696879922"
+    },
+    {
+      "author": "未来接线员",
+      "duration": "00:41",
+      "likes": 17,
+      "postedAgo": "18小时前",
+      "title": "英伟达免费开放3285个3D模型 3D模型纯免费可商用 #ai视频素材 #3d模型",
+      "awemeId": "7725782465293998419",
+      "searchUrl": "https://www.douyin.com/video/7725782465293998419"
+    },
+    {
+      "author": "Fish的AI工具箱",
+      "duration": "00:29",
+      "likes": 16,
+      "postedAgo": "17小时前",
+      "title": "我一分钱没花，白嫖到3样东西！ 美国手机号、新加坡云服务器、每天1亿token。明天继续白嫖第4样，猜猜是什么？ #AI工具 #免费福利 #白嫖",
+      "awemeId": "7725802507032612136",
+      "searchUrl": "https://www.douyin.com/video/7725802507032612136"
+    },
+    {
+      "author": "🔥火炏焱📈",
+      "duration": "01:11",
+      "likes": 6,
+      "postedAgo": "19小时前",
+      "title": "2027开年免费AI额度全盘点！这3个真0元不扣钱 2027年1月1日刚核完各家官网！原定年底停的每天1亿AI字数券（Token）正式延到1月31日了，还顺带扒出2个大厂长期/新人免费方案，以及1个不开就会扣费的关键开关！ *【3个官方免费入口速查（去掉空格访问）】 *1️⃣ 七牛云（每日1亿AI字数券，延期至2027-01-31 23:59） *· 模型名：qiniu/conatus-free *· 接口地址：api . qnaigc . com / v1 *· 规则：实名即领，每天0点刷新，100万字窗口+看图+深度思考，用完即停不扣余额 *2️⃣ 智谱开放平台（长期0元主力兜底） *· 模型名：glm-4.7-flash（30B总参/3B激活，20万字窗口） *· 接口地址：open . bigmodel . cn / api / paas / v4 *· 规则：免绑卡长期免费，免费档限1并发，个人够用 *3️⃣ 阿里云百炼（新人7000万+字数券） *· 规则：70多款模型各约100万，90天有效，仅限「华北2（北京）」地域实时推理 *· ⚠️ 必开防扣费开关：控制台 → 资源管理 → 免费额度 → 开启「免费额度用完即停」 *【豆包一键接入提示词（直接复制发给豆包）】 *「帮我把兼容OpenAI格式的免费大模型接口接进我常用的客户端（或帮我写个最简Python对话脚本）。我用的是[七牛云/智谱]，接口地址是[填上面地址]，模型名是[填上面模型名]，专属通行证(API Key)我稍后自己本地填入。请一步步用大白话教我怎么粘贴，并提醒我不要泄露密钥。」 *⚠️ 排雷提醒：网传的一周付费会员公开试用、学生免费一年等活动，要么仅限受邀名额要么已截止，切勿随意绑卡。以上额度均以各平台官网实时页面为准。 *#AI免费额度 #大模型 #程序员日常 #省钱攻略 #人工智能 #豆包 #AI工具",
+      "awemeId": "7725776935418072374",
+      "searchUrl": "https://www.douyin.com/video/7725776935418072374"
+    },
+    {
+      "author": "跟着小Bud用AI",
+      "duration": "00:40",
+      "likes": 2,
+      "postedAgo": "3小时前",
+      "title": "《有 GitHub 账号的，白领 25 美元 AI 额度》 有 GitHub 账号（满 90 天）的，Perplexity 送 25 美元 Computer 额度，免费账号也能领，不绑卡，1 月 31 日截止。注意：免费版只能用轻量模式，额度只能在 Computer 里用。验证入口在 Perplexity 官网的 GitHub 验证页。#AI工具 #免费额度 #Perplexity #GitHub #AI智能体",
+      "awemeId": "7726023809957989659",
+      "searchUrl": "https://www.douyin.com/video/7726023809957989659"
+    },
+    {
+      "author": "装s把m抽的站起来大喊新世界没有奴隶",
+      "duration": "00:52",
+      "likes": 2,
+      "postedAgo": "19分钟前",
+      "title": "每日薅羊毛 #免费福利 #薅羊毛 #AI",
+      "awemeId": "7726066377433402639",
+      "searchUrl": "https://www.douyin.com/video/7726066377433402639"
+    },
+    {
+      "author": "AI省力人",
+      "id": "7725843783694273826",
+      "awemeId": "7725843783694273826",
+      "title": "几百张课件截图免费转文字，重复页眉也能跳过 AI羊毛日报第48期｜2027年1月1日晚间 整理课件和培训截图，用 Umi-OCR v2.1.5。Windows 或 Linux 64 位可用。开源版在本机离线识别，不用绑卡，不按张",
+      "likes": 0,
+      "publishedAt": "2027-01-01 22:19",
+      "ageHours": 14.7,
+      "postedAgo": "14小时前",
+      "searchUrl": "https://www.douyin.com/video/7725843783694273826"
+    }
+  ],
+  "mergedAt": "2027-01-02T05:09:06.094Z",
+  "verifiedAt": "2027-01-02T05:09:06.094Z",
+  "droppedByAge": 0
+}

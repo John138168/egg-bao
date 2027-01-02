@@ -3484,5 +3484,77 @@
     "deal": "https://saibodan.com/deals/svix-startup-credits",
     "url": "https://saibodan.com/deals/svix-startup-credits",
     "official": "https://www.svix.com/startups"
+  },
+  {
+    "title": "可灵 AI 黄金会员新客首月 6.5 折：首月 ¥43（原价 ¥66），后续 ¥58/月",
+    "deal": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
+    "url": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
+    "official": "https://app.klingai.com/cn/membership/membership-plan"
+  },
+  {
+    "title": "fal Nano Banana 3 等：订阅计划限时赠 5–250 条免费生成",
+    "deal": "https://saibodan.com/deals/fal-nano-banana-3-free-images",
+    "url": "https://saibodan.com/deals/fal-nano-banana-3-free-images",
+    "official": "https://fal.ai/nano-banana-3"
+  },
+  {
+    "title": "首月会员免费领（个人基础版 30 天，价值 28 元，需首次激活桌面端）",
+    "deal": "https://saibodan.com/deals/qwenwork-first-month-free",
+    "url": "https://saibodan.com/deals/qwenwork-first-month-free",
+    "official": "https://qwenwork.cn/campaign/new-user-gift"
+  },
+  {
+    "title": "自动代码审查 Adaptive 档费用 7 折（付费套餐，至 12-31）",
+    "deal": "https://saibodan.com/deals/github-copilot-code-review-adaptive-30off",
+    "url": "https://saibodan.com/deals/github-copilot-code-review-adaptive-30off",
+    "official": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount"
+  },
+  {
+    "title": "Anthropic Claude for Open Source：开源贡献者免费 6 个月 Claude Ultra",
+    "deal": "https://saibodan.com/deals/claude-open-source-ultra-6mo",
+    "url": "https://saibodan.com/deals/claude-open-source-ultra-6mo",
+    "official": "https://claude.com/contact-sales/claude-for-oss"
+  },
+  {
+    "title": "WorkBuddy 混元 Hy4.1 Flash 每日免费额度（至 2027-01-31）",
+    "deal": "https://saibodan.com/deals/workbuddy-hy4-1-flash-free-jan31",
+    "url": "https://saibodan.com/deals/workbuddy-hy4-1-flash-free-jan31",
+    "official": ""
+  },
+  {
+    "title": "xAI Grok 5 Beta：申请加入后 API 定价 优惠价、用量上限更高",
+    "deal": "https://saibodan.com/deals/xai-grok5-beta-halfprice",
+    "url": "https://saibodan.com/deals/xai-grok5-beta-halfprice",
+    "official": "https://x.ai/news/grok-5"
+  },
+  {
+    "title": "Anthropic × CDW：买 Mac mini 首期 Claude Team 最高抵 200 美元",
+    "deal": "https://saibodan.com/deals/claude-team-cdw-mac-mini-200",
+    "url": "https://saibodan.com/deals/claude-team-cdw-mac-mini-200",
+    "official": ""
+  },
+  {
+    "title": "千问办公首期会员免费领（个人基础版 30 天，价值，需首次激活桌面端）",
+    "deal": "https://saibodan.com/deals/qwenwork-first-month-free",
+    "url": "https://saibodan.com/deals/qwenwork-first-month-free",
+    "official": "https://qwenwork.cn/campaign/new-user-gift"
+  },
+  {
+    "title": "可灵 AI 黄金会员新客首期 优惠价：首期 ¥43（原价 ¥66），后续 ¥58/月",
+    "deal": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
+    "url": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
+    "official": ""
+  },
+  {
+    "title": "MojoAuth 初创与非营利计划：年度 Business Pro 优惠价",
+    "deal": "https://saibodan.com/deals/mojoauth-startup-50off",
+    "url": "https://saibodan.com/deals/mojoauth-startup-50off",
+    "official": "https://mojoauth.com/startup"
+  },
+  {
+    "title": "可灵 AI 黄金会员新客首期 优惠价：首期，后续",
+    "deal": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
+    "url": "https://saibodan.com/deals/kling-membership-new-user-3off-trial",
+    "official": "https://app.klingai.com/cn/membership/membership-plan"
   }
 ]
